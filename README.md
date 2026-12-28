@@ -12,9 +12,9 @@
 
 ## 下载
 
-- [GitHub Release](https://github.com/Intel-No/Pixel-Hourglass/releases) 提供两个包：
-  - **预刷固件包**：已经调试好的固件镜像，下载后让 AI 按说明烧录即可
-  - **原厂备份恢复包**：原厂主 Flash 双读备份，板子刷坏时用它恢复
+- [预刷固件包](https://github.com/Intel-No/Pixel-Hourglass/releases/download/v1.0.0/Pixel-Hourglass-firmware-v1.0.0.zip)：已经调试好的固件镜像，下载后让 AI 按包内说明烧录即可
+- [原厂备份恢复包](https://github.com/Intel-No/Pixel-Hourglass/releases/download/v1.0.0/Pixel-Hourglass-factory-backup-v1.0.0.zip)：原厂主 Flash 双读备份，板子刷坏时用它恢复
+- 全部发布见 [GitHub Release](https://github.com/Intel-No/Pixel-Hourglass/releases)
 
 ---
 
