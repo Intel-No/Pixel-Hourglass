@@ -74,6 +74,8 @@ node --version
 
 ## 构建固件
 
+> 详细的工具链下载、校验、刷机与 AI 复刻步骤见 **[docs/BUILD.md](docs/BUILD.md)**。
+
 在项目根目录：
 
 ```powershell
