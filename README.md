@@ -18,6 +18,8 @@
 - [原厂备份恢复包](https://github.com/Intel-No/Pixel-Hourglass/releases/download/v1.0.0/Pixel-Hourglass-factory-backup-v1.0.0.zip)：原厂主 Flash 双读备份，板子刷坏时用它恢复
 - 全部发布见 [GitHub Release](https://github.com/Intel-No/Pixel-Hourglass/releases)
 
+本页与 Release 页面均提供三种语言：**中文** | [English](README.en.md) | [日本語](README.ja.md)
+
 ---
 
 ## 效果一览

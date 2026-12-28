@@ -18,6 +18,8 @@
 - [出荷時バックアップ・復元パッケージ](https://github.com/Intel-No/Pixel-Hourglass/releases/download/v1.0.0/Pixel-Hourglass-factory-backup-v1.0.0.zip)：出荷時のメインフラッシュを二度読みしたバックアップです。基板を壊したときの復元に使います
 - すべてのリリースは [GitHub Release](https://github.com/Intel-No/Pixel-Hourglass/releases) をご覧ください
 
+このページとリリースページは 3 言語で利用できます：[中文](README.md) | [English](README.en.md) | **日本語**
+
 ---
 
 ## 機能

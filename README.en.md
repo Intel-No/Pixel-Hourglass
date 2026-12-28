@@ -18,6 +18,8 @@ A "pixel hourglass" clock built with a **CW32L010F8U6** microcontroller and a 2.
 - [Factory backup and restore package](https://github.com/Intel-No/Pixel-Hourglass/releases/download/v1.0.0/Pixel-Hourglass-factory-backup-v1.0.0.zip): a double-read backup of the factory main Flash, for restoring a board you have bricked
 - All releases: [GitHub Release](https://github.com/Intel-No/Pixel-Hourglass/releases)
 
+This page and the release page are available in three languages: [中文](README.md) | **English** | [日本語](README.ja.md)
+
 ---
 
 ## What it does
