@@ -1,0 +1,117 @@
+{"beijing": "2026-12-16T21:02:11.975400+08:00", "event": "probe", "info": {"product": "CMSIS-DAP_LU", "interface": "C251:F001 MI_02 HID", "protocol": "1.0", "capabilities": {"raw": "03", "swd": true, "jtag": true}, "packet_bytes": 64, "packet_count": 32, "firmware": null}, "requested_hz": 100000, "retries": 0}
+{"beijing": "2026-12-16T21:02:11.989837+08:00", "event": "dp_id", "value": "0xbc11477"}
+{"beijing": "2026-12-16T21:02:11.997930+08:00", "event": "dp_status", "value": "0x40"}
+{"beijing": "2026-12-16T21:02:12.002935+08:00", "event": "power_requested"}
+{"beijing": "2026-12-16T21:02:12.019857+08:00", "event": "ap_idr", "value": "0x4770031"}
+{"beijing": "2026-12-16T21:02:12.024865+08:00", "event": "ap_cfg", "value": "0x0"}
+{"beijing": "2026-12-16T21:02:12.034640+08:00", "event": "files", "previous": "126aca4e7bc6553d52d89974a98eef567ee4ec0e96f9c46c73fdaac76229f434", "elf": "7870ab48187c8364296318d6b14e69b682ec688c01a6648ae14c91abaef139c1", "writer": "a47ce28fe94c74c96d55fcadb966f0192a52e2810b556f5aa1cc0b95e2b93239", "expected": "825c89c59587d961e6cd313fa48d7fa9404b2c9bc0f3e875c942600672da8fe1"}
+{"beijing": "2026-12-16T21:02:12.158858+08:00", "event": "identity", "model": "CW32L010F8U6"}
+{"beijing": "2026-12-16T21:02:12.256881+08:00", "event": "SYSCTRL", "CR0": "0x0", "CR1": "0x11", "CR2": "0xc00", "AHBEN": "0x30", "APBEN2": "0x102", "APBEN1": "0x0"}
+{"beijing": "2026-12-16T21:02:12.347838+08:00", "event": "GPIOA", "DIR": "0x183", "PUR": "0x0", "AFRL": "0x3300000", "ANALOG": "0x181", "IDR": "0x188"}
+{"beijing": "2026-12-16T21:02:12.438824+08:00", "event": "GPIOB", "DIR": "0xff", "PUR": "0x8c", "AFRL": "0x0", "ANALOG": "0x73", "IDR": "0x8c"}
+{"beijing": "2026-12-16T21:02:12.503858+08:00", "event": "RTC", "CR0": "0x8b", "CR1": "0x0", "PSC": "0x3fff"}
+{"beijing": "2026-12-16T21:02:12.504001+08:00", "event": "SPI", "skipped": "clock off"}
+{"beijing": "2026-12-16T21:02:12.555896+08:00", "event": "debug", "SYSCTRL_DEBUG": "0x7e7", "DHCSR": "0x1000000", "DEMCR": "0x0", "VTOR": "0x0"}
+{"beijing": "2026-12-16T21:02:17.573921+08:00", "event": "matched", "model": "CW32L010F8U6", "load": "da2bb7543e5cf8431945319f55a04a5c9748510722942c772fe575927b9005be"}
+{"beijing": "2026-12-16T21:02:17.732913+08:00", "event": "configuration", "cr0": "0x8b", "cr1": "0x0", "prescale": "0x3fff", "ier": "0x40", "lse": "0x1c0a24", "sys1": "0x11", "sys2": "0xc00"}
+{"beijing": "2026-12-16T21:02:18.174933+08:00", "event": "display", "rtc": "2026-12-16T21:02:18+08:00", "last_success": [2026, 12, 16, 20, 44], "pending": [2026, 12, 16, 20, 45], "state": 3, "fault": 2, "since_ms": 29041, "diag": 5, "minute_event": 0, "tick": 1, "elapsed_ms": 39108, "armed": 1, "valid": 1, "mode": 2, "stage": 6, "spi": false}
+{"beijing": "2026-12-16T21:02:18.175028+08:00", "event": "matched_panel_stop", "clock": "2026-12-16T21:02:18+08:00"}
+{"beijing": "2026-12-16T21:02:18.738883+08:00", "event": "halted"}
+{"beijing": "2026-12-16T21:02:19.417936+08:00", "event": "ahben_before", "value": "0x30"}
+{"beijing": "2026-12-16T21:02:19.499873+08:00", "event": "ahben_enable_verified", "value": "0x32"}
+{"beijing": "2026-12-16T21:02:25.470039+08:00", "event": "prior_match", "bytes_checked": 12288, "level": 0, "tail": "dbe7564ac376cfaa0ca1d869f88988d81d94260ebc8cf741a382c6a2bee3077d"}
+{"beijing": "2026-12-16T21:02:26.482841+08:00", "event": "context", "pc": "0xcc", "xpsr": "0x41000000", "special": "0x1"}
+{"beijing": "2026-12-16T21:02:28.216885+08:00", "event": "writer_stop", "page": 21, "pc": "0x20000100", "result": 165}
+{"beijing": "2026-12-16T21:02:28.333879+08:00", "event": "handshake_verified"}
+{"beijing": "2026-12-16T21:02:29.299859+08:00", "event": "page_submit", "page": 20, "sha256": "cec5e1d18d994ba9e29150edf6d9b6eb9b6b8043e3fd4e19593c41099f8b62ad"}
+{"beijing": "2026-12-16T21:02:29.481841+08:00", "event": "writer_stop", "page": 20, "pc": "0x20000100", "result": 165}
+{"beijing": "2026-12-16T21:02:29.860893+08:00", "event": "page_verified", "page": 20, "locked": true}
+{"beijing": "2026-12-16T21:02:30.831877+08:00", "event": "page_submit", "page": 19, "sha256": "6f44d6ae135e5fee07f15045672967e42c8e0f811252244336653fe3b464ff7b"}
+{"beijing": "2026-12-16T21:02:31.013858+08:00", "event": "writer_stop", "page": 19, "pc": "0x20000100", "result": 165}
+{"beijing": "2026-12-16T21:02:31.393082+08:00", "event": "page_verified", "page": 19, "locked": true}
+{"beijing": "2026-12-16T21:02:32.363868+08:00", "event": "page_submit", "page": 18, "sha256": "bf1ad789367db59c6ba363fa7a1acdff7ce98e51b000a19af5169501017fbd5e"}
+{"beijing": "2026-12-16T21:02:32.546061+08:00", "event": "writer_stop", "page": 18, "pc": "0x20000100", "result": 165}
+{"beijing": "2026-12-16T21:02:32.924856+08:00", "event": "page_verified", "page": 18, "locked": true}
+{"beijing": "2026-12-16T21:02:33.895942+08:00", "event": "page_submit", "page": 17, "sha256": "6becec2d5d459194e0c05a0c059c6ef97268e17fcae608094e8151ce874216cf"}
+{"beijing": "2026-12-16T21:02:34.077848+08:00", "event": "writer_stop", "page": 17, "pc": "0x20000100", "result": 165}
+{"beijing": "2026-12-16T21:02:34.456980+08:00", "event": "page_verified", "page": 17, "locked": true}
+{"beijing": "2026-12-16T21:02:35.427896+08:00", "event": "page_submit", "page": 16, "sha256": "7c0edb04051a70dfb82c5f5550fb77096da45c3899f27d67bfaa242a1d4566a7"}
+{"beijing": "2026-12-16T21:02:35.610037+08:00", "event": "writer_stop", "page": 16, "pc": "0x20000100", "result": 165}
+{"beijing": "2026-12-16T21:02:35.988901+08:00", "event": "page_verified", "page": 16, "locked": true}
+{"beijing": "2026-12-16T21:02:36.959890+08:00", "event": "page_submit", "page": 15, "sha256": "72e89c7ca0fd1b3a6edc68bd8427f9db709d6cd98434372ee6f44163cc742093"}
+{"beijing": "2026-12-16T21:02:37.141858+08:00", "event": "writer_stop", "page": 15, "pc": "0x20000100", "result": 165}
+{"beijing": "2026-12-16T21:02:37.520891+08:00", "event": "page_verified", "page": 15, "locked": true}
+{"beijing": "2026-12-16T21:02:38.491870+08:00", "event": "page_submit", "page": 14, "sha256": "f0ef999a10c3b1556be558dc1540c025ffb25609c76fe23dbe8ef2e14e8c6d1b"}
+{"beijing": "2026-12-16T21:02:38.673882+08:00", "event": "writer_stop", "page": 14, "pc": "0x20000100", "result": 165}
+{"beijing": "2026-12-16T21:02:39.052903+08:00", "event": "page_verified", "page": 14, "locked": true}
+{"beijing": "2026-12-16T21:02:40.023896+08:00", "event": "page_submit", "page": 13, "sha256": "ab4f9117ddd89a42b5ec2980cb26960a0d288a72d6e53212c141acd3c67dbe3e"}
+{"beijing": "2026-12-16T21:02:40.205875+08:00", "event": "writer_stop", "page": 13, "pc": "0x20000100", "result": 165}
+{"beijing": "2026-12-16T21:02:40.584894+08:00", "event": "page_verified", "page": 13, "locked": true}
+{"beijing": "2026-12-16T21:02:41.555908+08:00", "event": "page_submit", "page": 12, "sha256": "a000b53dd69ee31d4b6e33388ff8afa251f1bca5c46c4140bf7241b44e5dc4a8"}
+{"beijing": "2026-12-16T21:02:41.737981+08:00", "event": "writer_stop", "page": 12, "pc": "0x20000100", "result": 165}
+{"beijing": "2026-12-16T21:02:42.117116+08:00", "event": "page_verified", "page": 12, "locked": true}
+{"beijing": "2026-12-16T21:02:43.087918+08:00", "event": "page_submit", "page": 11, "sha256": "8b4889644724abc46f5dce781d5959b4e69d9a2069137000ed46a08a5370412a"}
+{"beijing": "2026-12-16T21:02:43.269917+08:00", "event": "writer_stop", "page": 11, "pc": "0x20000100", "result": 165}
+{"beijing": "2026-12-16T21:02:43.648872+08:00", "event": "page_verified", "page": 11, "locked": true}
+{"beijing": "2026-12-16T21:02:44.619922+08:00", "event": "page_submit", "page": 10, "sha256": "4c9799e4dfa09dfca290f403c358fadfd5a4635112370e2bb4a61d9f3a694ea3"}
+{"beijing": "2026-12-16T21:02:44.801893+08:00", "event": "writer_stop", "page": 10, "pc": "0x20000100", "result": 165}
+{"beijing": "2026-12-16T21:02:45.180869+08:00", "event": "page_verified", "page": 10, "locked": true}
+{"beijing": "2026-12-16T21:02:46.151887+08:00", "event": "page_submit", "page": 9, "sha256": "a22b22827d10a1423bf202f0c127f5118430cbaf5648a221796c44447d51efc4"}
+{"beijing": "2026-12-16T21:02:46.333875+08:00", "event": "writer_stop", "page": 9, "pc": "0x20000100", "result": 165}
+{"beijing": "2026-12-16T21:02:46.712932+08:00", "event": "page_verified", "page": 9, "locked": true}
+{"beijing": "2026-12-16T21:02:47.683870+08:00", "event": "page_submit", "page": 8, "sha256": "c31f85cfadf783ba03386a345084913c3a82ade99eae8b053409cd380b413a85"}
+{"beijing": "2026-12-16T21:02:47.865857+08:00", "event": "writer_stop", "page": 8, "pc": "0x20000100", "result": 165}
+{"beijing": "2026-12-16T21:02:48.244906+08:00", "event": "page_verified", "page": 8, "locked": true}
+{"beijing": "2026-12-16T21:02:49.215869+08:00", "event": "page_submit", "page": 7, "sha256": "c21a8fafd5c3480c7ab481fa3d67cdfe8f17698a0e7ebcbd716e52a4f8ddbe83"}
+{"beijing": "2026-12-16T21:02:49.397908+08:00", "event": "writer_stop", "page": 7, "pc": "0x20000100", "result": 165}
+{"beijing": "2026-12-16T21:02:49.776920+08:00", "event": "page_verified", "page": 7, "locked": true}
+{"beijing": "2026-12-16T21:02:50.747872+08:00", "event": "page_submit", "page": 6, "sha256": "079c62e48356c396bc05b40df471de8f7f9f6525c1a2041fa165c24e26c33729"}
+{"beijing": "2026-12-16T21:02:50.929868+08:00", "event": "writer_stop", "page": 6, "pc": "0x20000100", "result": 165}
+{"beijing": "2026-12-16T21:02:51.308823+08:00", "event": "page_verified", "page": 6, "locked": true}
+{"beijing": "2026-12-16T21:02:52.279858+08:00", "event": "page_submit", "page": 5, "sha256": "71f982a0ab0792e740206101bf788572fe8b2b4706c899848d192c057d498e0b"}
+{"beijing": "2026-12-16T21:02:52.461867+08:00", "event": "writer_stop", "page": 5, "pc": "0x20000100", "result": 165}
+{"beijing": "2026-12-16T21:02:52.840833+08:00", "event": "page_verified", "page": 5, "locked": true}
+{"beijing": "2026-12-16T21:02:53.811902+08:00", "event": "page_submit", "page": 4, "sha256": "cab1d055bd473038ec8ce2f6c9f59f7dc00cb67fe4ddb9fe44e67db75c2d20c7"}
+{"beijing": "2026-12-16T21:02:53.993851+08:00", "event": "writer_stop", "page": 4, "pc": "0x20000100", "result": 165}
+{"beijing": "2026-12-16T21:02:54.372941+08:00", "event": "page_verified", "page": 4, "locked": true}
+{"beijing": "2026-12-16T21:02:55.343923+08:00", "event": "page_submit", "page": 3, "sha256": "0b7daceea5bdd527752e4d8dd09d0fd89c375155756fa47a65f0be4d51ef9f3c"}
+{"beijing": "2026-12-16T21:02:55.525982+08:00", "event": "writer_stop", "page": 3, "pc": "0x20000100", "result": 165}
+{"beijing": "2026-12-16T21:02:55.904873+08:00", "event": "page_verified", "page": 3, "locked": true}
+{"beijing": "2026-12-16T21:02:56.875932+08:00", "event": "page_submit", "page": 2, "sha256": "3f3ccb57e6218b9a8ab40d185a3df6ad8ba6b0944c7866a45aeb4bdd6cead999"}
+{"beijing": "2026-12-16T21:02:57.057896+08:00", "event": "writer_stop", "page": 2, "pc": "0x20000100", "result": 165}
+{"beijing": "2026-12-16T21:02:57.436867+08:00", "event": "page_verified", "page": 2, "locked": true}
+{"beijing": "2026-12-16T21:02:58.407876+08:00", "event": "page_submit", "page": 1, "sha256": "305510f5e1d692d18e41549a967bf0091d970e053fbe8b2b35cc631355a9b71b"}
+{"beijing": "2026-12-16T21:02:58.589966+08:00", "event": "writer_stop", "page": 1, "pc": "0x20000100", "result": 165}
+{"beijing": "2026-12-16T21:02:58.968870+08:00", "event": "page_verified", "page": 1, "locked": true}
+{"beijing": "2026-12-16T21:02:59.939857+08:00", "event": "page_submit", "page": 0, "sha256": "37280300f2ca82046ba2c63466373590eabb398275b88051d127b2cce0a111db"}
+{"beijing": "2026-12-16T21:03:00.121858+08:00", "event": "writer_stop", "page": 0, "pc": "0x20000100", "result": 165}
+{"beijing": "2026-12-16T21:03:00.500907+08:00", "event": "page_verified", "page": 0, "locked": true}
+{"beijing": "2026-12-16T21:03:08.438899+08:00", "event": "readback", "size": 16384}
+{"beijing": "2026-12-16T21:03:16.199025+08:00", "event": "readback", "size": 32768}
+{"beijing": "2026-12-16T21:03:23.958840+08:00", "event": "readback", "size": 49152}
+{"beijing": "2026-12-16T21:03:31.718935+08:00", "event": "readback", "size": 65536}
+{"beijing": "2026-12-16T21:03:31.719316+08:00", "event": "image_verified", "sha256": "825c89c59587d961e6cd313fa48d7fa9404b2c9bc0f3e875c942600672da8fe1", "tail": "dbe7564ac376cfaa0ca1d869f88988d81d94260ebc8cf741a382c6a2bee3077d", "prior_from": 10500, "unchanged_bytes": 55036}
+{"beijing": "2026-12-16T21:03:31.940893+08:00", "event": "ahben_restore_verified", "value": "0x30"}
+{"beijing": "2026-12-16T21:03:32.253849+08:00", "event": "sysresetreq_submit"}
+{"beijing": "2026-12-16T21:03:33.006881+08:00", "event": "after_reset", "dhcsr": "0x3000000"}
+{"beijing": "2026-12-16T21:03:41.088864+08:00", "event": "startup", "diagnostic": 3, "first": 3, "last": 0}
+{"beijing": "2026-12-16T21:03:41.232870+08:00", "event": "configuration", "cr0": "0x8b", "cr1": "0x0", "prescale": "0x3fff", "ier": "0x40", "lse": "0x1c0a24", "sys1": "0x11", "sys2": "0xc00"}
+{"beijing": "2026-12-16T21:03:41.639052+08:00", "event": "display", "rtc": "2026-12-16T21:02:28+08:00", "last_success": [2026, 12, 16, 21, 2], "pending": [2026, 12, 16, 21, 2], "state": 0, "fault": 0, "since_ms": 141, "diag": 3, "minute_event": 0, "tick": 4000, "elapsed_ms": 7461, "armed": 1, "valid": 1, "mode": 2, "stage": 17, "spi": false, "failures": 0, "failed_stage": 0, "attempts": 0, "reset_phase": 0}
+{"beijing": "2026-12-16T21:03:41.986880+08:00", "event": "calibration_begin", "source": "Windows UTC +08:00"}
+{"beijing": "2026-12-16T21:03:42.047066+08:00", "event": "access_closed_key_sent", "duration_ms": 60.0}
+{"beijing": "2026-12-16T21:03:42.315919+08:00", "event": "set_once", "target": "2026-12-16T21:03:42+08:00", "date": "0x3261216", "time": "0x210342"}
+{"beijing": "2026-12-16T21:03:42.459921+08:00", "event": "configuration", "cr0": "0x8b", "cr1": "0x0", "prescale": "0x3fff", "ier": "0x40", "lse": "0x1c0a24", "sys1": "0x11", "sys2": "0xc00"}
+{"beijing": "2026-12-16T21:03:44.325889+08:00", "event": "verify_time", "first": "2026-12-16T21:03:42+08:00", "second": "2026-12-16T21:03:44+08:00", "host_minus_rtc": 0.326}
+{"beijing": "2026-12-16T21:03:44.731896+08:00", "event": "display", "rtc": "2026-12-16T21:03:44+08:00", "last_success": [2026, 12, 16, 21, 2], "pending": [2026, 12, 16, 21, 2], "state": 0, "fault": 0, "since_ms": 141, "diag": 3, "minute_event": 0, "tick": 4000, "elapsed_ms": 11461, "armed": 1, "valid": 1, "mode": 2, "stage": 17, "spi": false, "failures": 0, "failed_stage": 0, "attempts": 0, "reset_phase": 0}
+{"beijing": "2026-12-16T21:03:57.174972+08:00", "event": "display", "rtc": "2026-12-16T21:03:57+08:00", "last_success": [2026, 12, 16, 21, 2], "pending": [2026, 12, 16, 21, 2], "state": 0, "fault": 0, "since_ms": 141, "diag": 3, "minute_event": 0, "tick": 4000, "elapsed_ms": 23461, "armed": 1, "valid": 1, "mode": 2, "stage": 17, "spi": false, "failures": 0, "failed_stage": 0, "attempts": 0, "reset_phase": 0}
+{"beijing": "2026-12-16T21:04:02.581899+08:00", "event": "display", "rtc": "2026-12-16T21:04:02+08:00", "last_success": [2026, 12, 16, 21, 4], "pending": [2026, 12, 16, 21, 4], "state": 0, "fault": 0, "since_ms": 27870, "diag": 3, "minute_event": 0, "tick": 4000, "elapsed_ms": 29037, "armed": 1, "valid": 1, "mode": 1, "stage": 17, "spi": false, "failures": 0, "failed_stage": 0, "attempts": 0, "reset_phase": 0}
+{"beijing": "2026-12-16T21:04:02.582019+08:00", "event": "frame_agrees", "frame": [2026, 12, 16, 21, 4], "mode": 1}
+{"beijing": "2026-12-16T21:04:14.988865+08:00", "event": "display", "rtc": "2026-12-16T21:04:14+08:00", "last_success": [2026, 12, 16, 21, 4], "pending": [2026, 12, 16, 21, 4], "state": 0, "fault": 0, "since_ms": 27870, "diag": 3, "minute_event": 0, "tick": 4000, "elapsed_ms": 41037, "armed": 1, "valid": 1, "mode": 1, "stage": 17, "spi": false, "failures": 0, "failed_stage": 0, "attempts": 0, "reset_phase": 0}
+{"beijing": "2026-12-16T21:04:27.394867+08:00", "event": "display", "rtc": "2026-12-16T21:04:27+08:00", "last_success": [2026, 12, 16, 21, 4], "pending": [2026, 12, 16, 21, 4], "state": 0, "fault": 0, "since_ms": 27870, "diag": 3, "minute_event": 0, "tick": 4000, "elapsed_ms": 53037, "armed": 1, "valid": 1, "mode": 1, "stage": 17, "spi": false, "failures": 0, "failed_stage": 0, "attempts": 0, "reset_phase": 0}
+{"beijing": "2026-12-16T21:04:39.800874+08:00", "event": "display", "rtc": "2026-12-16T21:04:39+08:00", "last_success": [2026, 12, 16, 21, 4], "pending": [2026, 12, 16, 21, 4], "state": 0, "fault": 0, "since_ms": 27870, "diag": 3, "minute_event": 0, "tick": 4000, "elapsed_ms": 65037, "armed": 1, "valid": 1, "mode": 1, "stage": 17, "spi": false, "failures": 0, "failed_stage": 0, "attempts": 0, "reset_phase": 0}
+{"beijing": "2026-12-16T21:04:52.206893+08:00", "event": "display", "rtc": "2026-12-16T21:04:52+08:00", "last_success": [2026, 12, 16, 21, 4], "pending": [2026, 12, 16, 21, 4], "state": 0, "fault": 0, "since_ms": 27870, "diag": 3, "minute_event": 0, "tick": 4000, "elapsed_ms": 77037, "armed": 1, "valid": 1, "mode": 1, "stage": 17, "spi": false, "failures": 0, "failed_stage": 0, "attempts": 0, "reset_phase": 0}
+{"beijing": "2026-12-16T21:05:02.613842+08:00", "event": "display", "rtc": "2026-12-16T21:05:02+08:00", "last_success": [2026, 12, 16, 21, 4], "pending": [2026, 12, 16, 21, 5], "state": 2, "fault": 0, "since_ms": 88129, "diag": 3, "minute_event": 0, "tick": 1, "elapsed_ms": 90352, "armed": 1, "valid": 1, "mode": 2, "stage": 10, "spi": true, "failures": 0, "failed_stage": 0, "attempts": 0, "reset_phase": 0}
+{"beijing": "2026-12-16T21:05:15.019884+08:00", "event": "display", "rtc": "2026-12-16T21:05:14+08:00", "last_success": [2026, 12, 16, 21, 5], "pending": [2026, 12, 16, 21, 5], "state": 0, "fault": 0, "since_ms": 88129, "diag": 3, "minute_event": 0, "tick": 4000, "elapsed_ms": 101347, "armed": 1, "valid": 1, "mode": 2, "stage": 17, "spi": false, "failures": 0, "failed_stage": 0, "attempts": 0, "reset_phase": 0}
+{"beijing": "2026-12-16T21:05:15.019971+08:00", "event": "frame_agrees", "frame": [2026, 12, 16, 21, 5], "mode": 2}
+{"beijing": "2026-12-16T21:05:15.024851+08:00", "event": "power_request_released"}
+{"beijing": "2026-12-16T21:05:15.026886+08:00", "event": "disconnected"}

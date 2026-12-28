@@ -1,0 +1,13 @@
+{"beijing": "2026-12-27T15:21:45.333118+08:00", "event": "waiting", "seconds": 0.0, "target": "2026-12-27T15:21:45.333105+08:00"}
+{"beijing": "2026-12-27T15:21:45.333231+08:00", "event": "probe", "info": {"product": "CMSIS-DAP_LU", "interface": "C251:F001 MI_02 HID", "protocol": "1.0", "capabilities": {"raw": "03", "swd": true, "jtag": true}, "packet_bytes": 64, "packet_count": 32, "firmware": null}, "requested_hz": 100000, "retries": 0}
+{"beijing": "2026-12-27T15:21:45.347641+08:00", "event": "dp_id", "value": "0xbc11477"}
+{"beijing": "2026-12-27T15:21:45.355692+08:00", "event": "dp_status", "value": "0x40"}
+{"beijing": "2026-12-27T15:21:45.364597+08:00", "event": "power_requested"}
+{"beijing": "2026-12-27T15:21:45.377757+08:00", "event": "ap_idr", "value": "0x4770031"}
+{"beijing": "2026-12-27T15:21:45.382662+08:00", "event": "ap_cfg", "value": "0x0"}
+{"beijing": "2026-12-27T15:21:45.629699+08:00", "event": "tick", "n": 0, "diag": 0, "tick": 1, "elapsed_ms": 131, "minute": 0, "reset": "0x1", "rtc_cr0": "0x0", "rtc_date": "0x261227", "rtc_time": "0x232136", "rtc_ier": "0x0"}
+{"beijing": "2026-12-27T15:22:45.864726+08:00", "event": "tick", "n": 1, "diag": 5, "tick": 4000, "elapsed_ms": 58324, "minute": 0, "reset": "0x1", "rtc_cr0": "0x0", "rtc_date": "0x261227", "rtc_time": "0x232136", "rtc_ier": "0x0"}
+{"beijing": "2026-12-27T15:23:46.099574+08:00", "event": "tick", "n": 2, "diag": 5, "tick": 4000, "elapsed_ms": 118324, "minute": 0, "reset": "0x1", "rtc_cr0": "0x0", "rtc_date": "0x261227", "rtc_time": "0x232136", "rtc_ier": "0x0"}
+{"beijing": "2026-12-27T15:24:46.334518+08:00", "event": "tick", "n": 3, "diag": 5, "tick": 4000, "elapsed_ms": 178324, "minute": 0, "reset": "0x1", "rtc_cr0": "0x0", "rtc_date": "0x261227", "rtc_time": "0x232136", "rtc_ier": "0x0"}
+{"beijing": "2026-12-27T15:25:46.569499+08:00", "event": "tick", "n": 4, "diag": 5, "tick": 4000, "elapsed_ms": 238324, "minute": 0, "reset": "0x1", "rtc_cr0": "0x0", "rtc_date": "0x261227", "rtc_time": "0x232136", "rtc_ier": "0x0"}
+{"beijing": "2026-12-27T15:26:46.806404+08:00", "event": "tick", "n": 5, "diag": 5, "tick": 4000, "elapsed_ms": 302324, "minute": 0, "reset": "0x1", "rtc_cr0": "0x0", "rtc_date": "0x261227", "rtc_time": "0x232136", "rtc_ier": "0x0"}

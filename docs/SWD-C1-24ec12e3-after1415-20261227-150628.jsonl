@@ -1,0 +1,9 @@
+{"beijing": "2026-12-27T15:06:28.001639+08:00", "event": "waiting", "seconds": 0.0, "target": "2026-12-27T15:06:28.001630+08:00"}
+{"beijing": "2026-12-27T15:06:28.001722+08:00", "event": "probe", "info": {"product": "CMSIS-DAP_LU", "interface": "C251:F001 MI_02 HID", "protocol": "1.0", "capabilities": {"raw": "03", "swd": true, "jtag": true}, "packet_bytes": 64, "packet_count": 32, "firmware": null}, "requested_hz": 100000, "retries": 0}
+{"beijing": "2026-12-27T15:06:28.016402+08:00", "event": "dp_id", "value": "0xbc11477"}
+{"beijing": "2026-12-27T15:06:28.024365+08:00", "event": "dp_status", "value": "0x40"}
+{"beijing": "2026-12-27T15:06:28.033415+08:00", "event": "power_requested"}
+{"beijing": "2026-12-27T15:06:28.046347+08:00", "event": "ap_idr", "value": "0x4770031"}
+{"beijing": "2026-12-27T15:06:28.051318+08:00", "event": "ap_cfg", "value": "0x0"}
+{"beijing": "2026-12-27T15:06:28.293326+08:00", "event": "tick", "n": 0, "diag": 3, "tick": 4000, "elapsed_ms": 24141, "minute": 0, "reset": "0x201", "rtc_cr0": "0x8b", "rtc_date": "0x261227", "rtc_time": "0x150628", "rtc_ier": "0x40"}
+{"beijing": "2026-12-27T15:06:34.349892+08:00", "event": "stopped", "error": "HID query timed out. No retry."}

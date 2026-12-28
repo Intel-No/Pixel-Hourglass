@@ -1,0 +1,18 @@
+{"beijing": "2026-12-27T14:43:48.723960+08:00", "event": "probe", "info": {"product": "CMSIS-DAP_LU", "interface": "C251:F001 MI_02 HID", "protocol": "1.0", "capabilities": {"raw": "03", "swd": true, "jtag": true}, "packet_bytes": 64, "packet_count": 32, "firmware": null}, "requested_hz": 100000, "retries": 0}
+{"beijing": "2026-12-27T14:43:48.738444+08:00", "event": "dp_id", "value": "0xbc11477"}
+{"beijing": "2026-12-27T14:43:48.746496+08:00", "event": "dp_status", "value": "0x40"}
+{"beijing": "2026-12-27T14:43:48.751417+08:00", "event": "power_requested"}
+{"beijing": "2026-12-27T14:43:48.765491+08:00", "event": "ap_idr", "value": "0x4770031"}
+{"beijing": "2026-12-27T14:43:48.770575+08:00", "event": "ap_cfg", "value": "0x0"}
+{"beijing": "2026-12-27T14:43:49.037451+08:00", "event": "early", "model": "CW32L010F8U6", "raw": [0, 1, 252, 0], "reset": "0x1", "apben2": "0x102"}
+{"beijing": "2026-12-27T14:43:54.377443+08:00", "event": "image", "sha256": "8475e146bfcd3eb72926602d107ddc6e4dc2e28aa27e82d9575d1d17cbe4bbbe"}
+{"beijing": "2026-12-27T14:43:54.410503+08:00", "event": "target", "beijing_target": "2026-12-27T14:44:01+08:00", "date": "0x261227", "clock": "0x144401"}
+{"beijing": "2026-12-27T14:44:01.000310+08:00", "event": "clock_submit", "target": "2026-12-27T14:44:01+08:00"}
+{"beijing": "2026-12-27T14:44:01.048555+08:00", "event": "rtc_lock_sent"}
+{"beijing": "2026-12-27T14:44:01.192552+08:00", "event": "configuration", "cr0": "0x8b", "cr1": "0x0", "prescale": "0x3fff", "ier": "0x40", "lse": "0x1c0a24", "sys1": "0x11", "sys2": "0xc00"}
+{"beijing": "2026-12-27T14:44:01.300500+08:00", "event": "readback", "rtc": "2026-12-27T14:44:01+08:00"}
+{"beijing": "2026-12-27T14:44:01.418585+08:00", "event": "sysresetreq_submit"}
+{"beijing": "2026-12-27T14:44:02.242437+08:00", "event": "after_reset", "dhcsr": "0x3000000"}
+{"beijing": "2026-12-27T14:44:07.386529+08:00", "event": "configuration", "cr0": "0x8b", "cr1": "0x0", "prescale": "0x3fff", "ier": "0x40", "lse": "0x1c0a24", "sys1": "0x11", "sys2": "0xc00"}
+{"beijing": "2026-12-27T14:44:07.391394+08:00", "event": "power_request_released"}
+{"beijing": "2026-12-27T14:44:07.393480+08:00", "event": "disconnected"}

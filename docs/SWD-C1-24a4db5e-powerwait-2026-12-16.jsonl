@@ -1,0 +1,17 @@
+{"time": "2026-12-16T21:43:32.924064+09:00", "event": "probe", "info": {"product": "CMSIS-DAP_LU", "interface": "C251:F001 MI_02 HID", "protocol": "1.0", "capabilities": {"raw": "03", "swd": true, "jtag": true}, "packet_bytes": 64, "packet_count": 32, "firmware": null}, "requested_hz": 100000, "retries": 0}
+{"time": "2026-12-16T21:43:32.938850+09:00", "event": "dp_id", "value": "0xbc11477"}
+{"time": "2026-12-16T21:43:32.946909+09:00", "event": "dp_status", "value": "0x40"}
+{"time": "2026-12-16T21:43:32.951836+09:00", "event": "power_requested"}
+{"time": "2026-12-16T21:43:32.968901+09:00", "event": "ap_idr", "value": "0x4770031"}
+{"time": "2026-12-16T21:43:32.973860+09:00", "event": "ap_cfg", "value": "0x0"}
+{"time": "2026-12-16T21:43:37.016889+09:00", "event": "matched", "model": "CW32L010F8U6", "flash8192": "7cb6daf838d6306d7fdbffdf14c1bb7bb065413aa7615a147b1c03429222b683"}
+{"time": "2026-12-16T21:43:37.121846+09:00", "event": "gpioa", "dir": "0x183", "pull": "0x0", "analog": "0x181", "idr": "0x188"}
+{"time": "2026-12-16T21:43:37.355860+09:00", "event": "panel", "data": ["0x1", "0x53c7a", "0x5156a", "0x10", "0x6", "0xe", "0x0", "0x0", "0x0", "0x3400104", "0x10000ff", "0x0"], "retry": "0x0"}
+{"time": "2026-12-16T21:43:37.607811+09:00", "event": "ui", "editor_words": ["0x0", "0x0", "0x0", "0x0", "0x0", "0x0", "0x0", "0x0", "0x0", "0x0", "0x0", "0x0", "0x0"], "panel_flags": "0x0"}
+{"time": "2026-12-16T21:43:37.805862+09:00", "event": "startup", "diag": 5, "tick": 1, "elapsed": 343162, "minute": 0, "editor": "0x0", "edge": 0, "queued": 0, "first": 3, "last": 0, "saving": 0, "hz": 4000000}
+{"time": "2026-12-16T21:43:37.949859+09:00", "event": "clocks", "sys0": "0x0", "sys1": "0x11", "sys2": "0xc00", "LSE": "0x1c0a24", "AHBEN": "0x30", "APBEN2": "0x102", "APBEN1": "0x0", "resetflag": "0x201"}
+{"time": "2026-12-16T21:43:38.111957+09:00", "event": "rtc", "cr0": "0x8b", "cr1": "0x0", "psc": "0x3fff", "ier": "0x40", "date": "0x3261216", "rtc_time": "0x204338", "time2": "0x204338", "date2": "0x3261216"}
+{"time": "2026-12-16T21:43:38.237848+09:00", "event": "buttons", "dir": "0xff", "pull": "0x8c", "analog": "0x73", "rise": "0xc", "fall": "0xc", "idr": "0x8c"}
+{"time": "2026-12-16T21:43:38.338861+09:00", "event": "display", "last_success": [2026, 12, 16, 20, 40], "pending": [2026, 12, 16, 20, 41], "state": 3, "fault": 2, "since_ms": 333095, "stage": 6, "mode": 1}
+{"time": "2026-12-16T21:43:38.343842+09:00", "event": "power_request_released"}
+{"time": "2026-12-16T21:43:38.345842+09:00", "event": "disconnected"}

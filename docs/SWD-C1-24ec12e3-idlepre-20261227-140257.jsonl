@@ -1,0 +1,9 @@
+{"beijing": "2026-12-27T14:02:57.555688+08:00", "event": "probe", "info": {"product": "CMSIS-DAP_LU", "interface": "C251:F001 MI_02 HID", "protocol": "1.0", "capabilities": {"raw": "03", "swd": true, "jtag": true}, "packet_bytes": 64, "packet_count": 32, "firmware": null}}
+{"beijing": "2026-12-27T14:02:57.578414+08:00", "event": "dp_status", "value": "0xf0000040"}
+{"beijing": "2026-12-27T14:02:57.591384+08:00", "event": "ap_idr", "value": "0x4770031"}
+{"beijing": "2026-12-27T14:02:57.596386+08:00", "event": "ap_cfg", "value": "0x0"}
+{"beijing": "2026-12-27T14:02:57.865378+08:00", "event": "ram", "fields": [["diag", 5], ["tick", 4000], ["elapsed", 1386324], ["minute", 0], ["edge", 0], ["queued", 0], ["ram64", 0], ["ram68", 0], ["rtc_check", 0], ["saving", 0]]}
+{"beijing": "2026-12-27T14:02:57.891401+08:00", "event": "gpiob_idr", "value": "0x8c"}
+{"beijing": "2026-12-27T14:02:57.917407+08:00", "event": "editor", "value": "0x106"}
+{"beijing": "2026-12-27T14:02:57.943393+08:00", "event": "panel_stage", "value": 6}
+{"beijing": "2026-12-27T14:02:57.945468+08:00", "event": "disconnected"}

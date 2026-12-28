@@ -1,0 +1,18 @@
+{"beijing": "2026-12-27T14:40:06.639070+08:00", "event": "probe", "info": {"product": "CMSIS-DAP_LU", "interface": "C251:F001 MI_02 HID", "protocol": "1.0", "capabilities": {"raw": "03", "swd": true, "jtag": true}, "packet_bytes": 64, "packet_count": 32, "firmware": null}, "requested_hz": 100000, "retries": 0}
+{"beijing": "2026-12-27T14:40:06.653577+08:00", "event": "dp_id", "value": "0xbc11477"}
+{"beijing": "2026-12-27T14:40:06.661592+08:00", "event": "dp_status", "value": "0x40"}
+{"beijing": "2026-12-27T14:40:06.666656+08:00", "event": "power_requested"}
+{"beijing": "2026-12-27T14:40:06.680595+08:00", "event": "ap_idr", "value": "0x4770031"}
+{"beijing": "2026-12-27T14:40:06.685569+08:00", "event": "ap_cfg", "value": "0x0"}
+{"beijing": "2026-12-27T14:40:06.715935+08:00", "event": "files", "previous": "d66ca292e4d34fc994feb9ff7abaadda8ed34ce4d182535f0f63ffba4746b0a2", "elf": "268c2265f5507fe64804ac1664e6f7b87a7d8d80a438faa0179c94faef6b34a5", "writer": "5cc1fe0c44986b09f12da5c60ab88a945c3bc0eb5ad1a945f402a58c0a76556f", "expected": "49a055e9a4d456877db96d2355c2368bf741fe57474f54930971d5f292bfae85", "plan": [10, 9]}
+{"beijing": "2026-12-27T14:40:06.839613+08:00", "event": "identity", "model": "CW32L010F8U6"}
+{"beijing": "2026-12-27T14:40:06.937620+08:00", "event": "SYSCTRL", "CR0": "0x0", "CR1": "0x11", "CR2": "0xc00", "AHBEN": "0x30", "APBEN2": "0x102", "APBEN1": "0x4"}
+{"beijing": "2026-12-27T14:40:07.028611+08:00", "event": "GPIOA", "DIR": "0x183", "PUR": "0x0", "AFRL": "0x3300000", "ANALOG": "0x181", "IDR": "0x18c"}
+{"beijing": "2026-12-27T14:40:07.119600+08:00", "event": "GPIOB", "DIR": "0xff", "PUR": "0x8c", "AFRL": "0x0", "ANALOG": "0x73", "IDR": "0x8c"}
+{"beijing": "2026-12-27T14:40:07.184623+08:00", "event": "RTC", "CR0": "0x0", "CR1": "0x0", "PSC": "0x3fff"}
+{"beijing": "2026-12-27T14:40:07.236580+08:00", "event": "SPI", "CR1": "0x110703", "CR2": "0x1"}
+{"beijing": "2026-12-27T14:40:07.288576+08:00", "event": "debug", "SYSCTRL_DEBUG": "0x7e7", "DHCSR": "0x3000000", "DEMCR": "0x0", "VTOR": "0x0"}
+{"beijing": "2026-12-27T14:40:07.357617+08:00", "event": "continuity", "elapsed_ms": 684, "dhcsr": "0x1000000"}
+{"beijing": "2026-12-27T14:40:07.501597+08:00", "event": "configuration", "cr0": "0x0", "cr1": "0x0", "prescale": "0x3fff", "ier": "0x0", "lse": "0x1c0a24", "sys1": "0x11", "sys2": "0xc00"}
+{"beijing": "2026-12-27T14:40:07.506609+08:00", "event": "power_request_released"}
+{"beijing": "2026-12-27T14:40:07.508608+08:00", "event": "stopped", "error": "Unexpected RTC configuration"}

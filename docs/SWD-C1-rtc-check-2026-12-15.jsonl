@@ -1,0 +1,16 @@
+{"time": "2026-12-15T20:07:34.862932+09:00", "event": "probe", "info": {"product": "CMSIS-DAP_LU", "interface": "C251:F001 MI_02 HID", "protocol": "1.0", "capabilities": {"raw": "03", "swd": true, "jtag": true}, "packet_bytes": 64, "packet_count": 32, "firmware": null}, "requested_hz": 100000, "retries": 0}
+{"time": "2026-12-15T20:07:34.878429+09:00", "event": "dp_id", "value": "0xbc11477"}
+{"time": "2026-12-15T20:07:34.886424+09:00", "event": "dp_status", "value": "0x40"}
+{"time": "2026-12-15T20:07:34.891397+09:00", "event": "power_requested"}
+{"time": "2026-12-15T20:07:34.904376+09:00", "event": "ap_idr", "value": "0x4770031"}
+{"time": "2026-12-15T20:07:34.909353+09:00", "event": "ap_cfg", "value": "0x0"}
+{"time": "2026-12-15T20:07:35.036383+09:00", "event": "identity", "model": "CW32L010F8U6"}
+{"time": "2026-12-15T20:07:35.134414+09:00", "event": "SYSCTRL", "CR0": "0x0", "CR1": "0x11", "CR2": "0xc00", "AHBEN": "0x30", "APBEN2": "0x102", "APBEN1": "0x0"}
+{"time": "2026-12-15T20:07:35.199389+09:00", "event": "startup", "index": 0, "LSE": "0x1c0a24", "CR1": "0x11", "CR2": "0xc00", "system_hz": 4000000, "diagnostic": 2}
+{"time": "2026-12-15T20:07:35.329419+09:00", "event": "rtc_check", "CR0": "0x8b", "CR1": "0x0", "PSC": "0x3fff", "IER": "0x40", "date": ["0x5270101", "0x5270101"], "time_pair": ["0x204134", "0x204134"], "date_end": "0x5270101"}
+{"time": "2026-12-15T20:07:36.657405+09:00", "event": "startup", "index": 1, "LSE": "0x1c0a24", "CR1": "0x11", "CR2": "0xc00", "system_hz": 4000000, "diagnostic": 2}
+{"time": "2026-12-15T20:07:36.787398+09:00", "event": "rtc_check", "CR0": "0x8b", "CR1": "0x0", "PSC": "0x3fff", "IER": "0x40", "date": ["0x5270101", "0x5270101"], "time_pair": ["0x204135", "0x204135"], "date_end": "0x5270101"}
+{"time": "2026-12-15T20:07:38.115355+09:00", "event": "startup", "index": 2, "LSE": "0x1c0a24", "CR1": "0x11", "CR2": "0xc00", "system_hz": 4000000, "diagnostic": 2}
+{"time": "2026-12-15T20:07:38.245337+09:00", "event": "rtc_check", "CR0": "0x8b", "CR1": "0x0", "PSC": "0x3fff", "IER": "0x40", "date": ["0x5270101", "0x5270101"], "time_pair": ["0x204137", "0x204137"], "date_end": "0x5270101"}
+{"time": "2026-12-15T20:07:38.263492+09:00", "event": "power_request_released"}
+{"time": "2026-12-15T20:07:38.265494+09:00", "event": "disconnected"}

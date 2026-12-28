@@ -1,0 +1,24 @@
+{"beijing": "2026-12-16T20:38:22.375102+08:00", "event": "probe", "info": {"product": "CMSIS-DAP_LU", "interface": "C251:F001 MI_02 HID", "protocol": "1.0", "capabilities": {"raw": "03", "swd": true, "jtag": true}, "packet_bytes": 64, "packet_count": 32, "firmware": null}, "hz": 100000, "retries": 0}
+{"beijing": "2026-12-16T20:38:22.389803+08:00", "event": "dp_id", "value": "0xbc11477"}
+{"beijing": "2026-12-16T20:38:22.397821+08:00", "event": "dp_status", "value": "0x40"}
+{"beijing": "2026-12-16T20:38:22.402931+08:00", "event": "power_requested"}
+{"beijing": "2026-12-16T20:38:22.419807+08:00", "event": "ap_idr", "value": "0x4770031"}
+{"beijing": "2026-12-16T20:38:22.424807+08:00", "event": "ap_cfg", "value": "0x0"}
+{"beijing": "2026-12-16T20:38:27.438007+08:00", "event": "matched", "model": "CW32L010F8U6", "load": "da2bb7543e5cf8431945319f55a04a5c9748510722942c772fe575927b9005be"}
+{"beijing": "2026-12-16T20:38:28.057960+08:00", "event": "waiting_for_minute", "target": "2026-12-16T20:39:00+08:00"}
+{"beijing": "2026-12-16T20:38:57.629851+08:00", "event": "draft_submit", "target": "2026-12-16T20:39:00+08:00"}
+{"beijing": "2026-12-16T20:39:00.000517+08:00", "event": "save_submit", "target": "2026-12-16T20:39:00+08:00"}
+{"beijing": "2026-12-16T20:39:01.405843+08:00", "event": "after_save", "diag": 3, "saving": 0, "field": 0, "cr0": "0x8b", "cr1": "0x0", "ier": "0x40", "date": "0x3261216", "rtc_time": "0x203901"}
+{"beijing": "2026-12-16T20:39:01.603902+08:00", "event": "configuration", "cr0": "0x8b", "cr1": "0x0", "prescale": "0x3fff", "ier": "0x40", "lse": "0x1c0a24", "sys1": "0x11", "sys2": "0xc00"}
+{"beijing": "2026-12-16T20:39:03.470134+08:00", "event": "verify_time", "first": "2026-12-16T20:39:01+08:00", "second": "2026-12-16T20:39:03+08:00", "host_minus_rtc": 0.47}
+{"beijing": "2026-12-16T20:39:03.803880+08:00", "event": "display", "rtc": "2026-12-16T20:39:03+08:00", "last_success": [2026, 12, 15, 0, 0], "pending": [2026, 12, 16, 20, 39], "state": 2, "fault": 0, "since_ms": 212571, "diag": 3, "minute_event": 0, "tick": 1, "elapsed_ms": 216078, "armed": 1, "valid": 1, "mode": 2, "stage": 10, "spi": true}
+{"beijing": "2026-12-16T20:39:16.137900+08:00", "event": "display", "rtc": "2026-12-16T20:39:16+08:00", "last_success": [2026, 12, 16, 20, 39], "pending": [2026, 12, 16, 20, 39], "state": 0, "fault": 0, "since_ms": 212571, "diag": 3, "minute_event": 0, "tick": 4000, "elapsed_ms": 225904, "armed": 1, "valid": 1, "mode": 2, "stage": 17, "spi": false}
+{"beijing": "2026-12-16T20:39:16.138006+08:00", "event": "frame_agrees", "frame": [2026, 12, 16, 20, 39], "mode": 2}
+{"beijing": "2026-12-16T20:39:28.472933+08:00", "event": "display", "rtc": "2026-12-16T20:39:28+08:00", "last_success": [2026, 12, 16, 20, 39], "pending": [2026, 12, 16, 20, 39], "state": 0, "fault": 0, "since_ms": 212571, "diag": 3, "minute_event": 0, "tick": 4000, "elapsed_ms": 237904, "armed": 1, "valid": 1, "mode": 2, "stage": 17, "spi": false}
+{"beijing": "2026-12-16T20:39:40.807864+08:00", "event": "display", "rtc": "2026-12-16T20:39:40+08:00", "last_success": [2026, 12, 16, 20, 39], "pending": [2026, 12, 16, 20, 39], "state": 0, "fault": 0, "since_ms": 212571, "diag": 3, "minute_event": 0, "tick": 4000, "elapsed_ms": 249904, "armed": 1, "valid": 1, "mode": 2, "stage": 17, "spi": false}
+{"beijing": "2026-12-16T20:39:53.141884+08:00", "event": "display", "rtc": "2026-12-16T20:39:53+08:00", "last_success": [2026, 12, 16, 20, 39], "pending": [2026, 12, 16, 20, 39], "state": 0, "fault": 0, "since_ms": 212571, "diag": 3, "minute_event": 0, "tick": 4000, "elapsed_ms": 261904, "armed": 1, "valid": 1, "mode": 2, "stage": 17, "spi": false}
+{"beijing": "2026-12-16T20:40:02.475963+08:00", "event": "display", "rtc": "2026-12-16T20:40:02+08:00", "last_success": [2026, 12, 16, 20, 39], "pending": [2026, 12, 16, 20, 40], "state": 2, "fault": 0, "since_ms": 272832, "diag": 3, "minute_event": 0, "tick": 1, "elapsed_ms": 275009, "armed": 1, "valid": 1, "mode": 2, "stage": 10, "spi": true}
+{"beijing": "2026-12-16T20:40:14.810872+08:00", "event": "display", "rtc": "2026-12-16T20:40:14+08:00", "last_success": [2026, 12, 16, 20, 40], "pending": [2026, 12, 16, 20, 40], "state": 0, "fault": 0, "since_ms": 272832, "diag": 3, "minute_event": 0, "tick": 4000, "elapsed_ms": 286091, "armed": 1, "valid": 1, "mode": 2, "stage": 17, "spi": false}
+{"beijing": "2026-12-16T20:40:14.811031+08:00", "event": "frame_agrees", "frame": [2026, 12, 16, 20, 40], "mode": 2}
+{"beijing": "2026-12-16T20:40:14.815890+08:00", "event": "power_request_released"}
+{"beijing": "2026-12-16T20:40:14.817828+08:00", "event": "disconnected"}

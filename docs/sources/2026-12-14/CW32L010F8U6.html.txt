@@ -1,0 +1,744 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <link rel="shortcut icon" href="/uploads/images/20230921/9edc308ce203b56529d712bdadda065d.ico" type="image/x-icon">
+    <title>CW32L010F8U6-武汉芯源半导体官网|专注32位MCU芯片设计    </title>
+    <meta name="keywords" content="武汉芯源半导体,芯源半导体,CW32,MCU,单片机,国产替代,微控制器,芯片设计,芯片厂商,芯片原厂,MCU原厂,武汉芯源,32位MCU,通用MCU,超低功耗MCU" />
+    <meta name="description" content="武汉芯源半导体有限公司，于2018年8月28日成立，是上市公司武汉力源信息技术股份有限公司全资子公司，专注芯片的设计、研发、销售及技术服务。武汉芯源半导体CW品牌源于Creative Wisdom首字母CW，传递&ldquo;创芯源于智慧&rdquo;的品牌理念。
+武汉芯源半导体为电子行业用户提供微处理器MCU、小容量存储芯片EEPROM、功率器件SJ-MOSFET等系列产品，具有产品质量保证、技术性能可靠、供货能力稳定三大竞争优势。
+在MCU领域目前已推出通用高性能CW32F003/030系列、安全低功耗CW32L083/031/052系列、无线射频CW32W031系列产品，广泛应用于消费电子、智能家居、物联网、工业控制、医疗电子以及汽车电子行业，未来将能够满足更多的市场需求。
+武汉芯源半导体持续进行技术革新，确保稳定可靠的供应链能力，致力于成为国产芯片产业的领航者！" />
+    <meta property="og:title"
+        content="CW32L010F8U6-">
+    <meta property="og:url" content="https://www.whxy.com/index.php/anquandigonghaoMCU/CW32L010F8U6.html?act=doc">
+    <meta property="og:description" content="武汉芯源半导体有限公司，于2018年8月28日成立，是上市公司武汉力源信息技术股份有限公司全资子公司，专注芯片的设计、研发、销售及技术服务。武汉芯源半导体CW品牌源于Creative Wisdom首字母CW，传递&ldquo;创芯源于智慧&rdquo;的品牌理念。
+武汉芯源半导体为电子行业用户提供微处理器MCU、小容量存储芯片EEPROM、功率器件SJ-MOSFET等系列产品，具有产品质量保证、技术性能可靠、供货能力稳定三大竞争优势。
+在MCU领域目前已推出通用高性能CW32F003/030系列、安全低功耗CW32L083/031/052系列、无线射频CW32W031系列产品，广泛应用于消费电子、智能家居、物联网、工业控制、医疗电子以及汽车电子行业，未来将能够满足更多的市场需求。
+武汉芯源半导体持续进行技术革新，确保稳定可靠的供应链能力，致力于成为国产芯片产业的领航者！">
+    <meta property="og:site_name"
+        content="CW32L010F8U6-">
+  
+    <meta name="renderer" content="webkit">
+    <meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1.0,user-scalable=0">
+    <link rel="stylesheet" type="text/css" href="/static/libs/layui/css/layui.css" /><script type="text/javascript" src="/static/libs/layui/layui.js"></script>
+    <link rel="stylesheet" type="text/css" href="/static/addons/cms/css/animate.min.css" />
+    <link rel="stylesheet" type="text/css" href="/static/addons/cms/css/swiper.min.css" />
+    <link rel="stylesheet" type="text/css" href="/static/addons/cms/css/iconfont.css" />
+    <link rel="stylesheet" type="text/css" href="/static/addons/cms/css/common.css" />
+    <link rel="stylesheet" href="//at.alicdn.com/t/c/font_4196721_76x8rp8c3t.css">
+        
+<link rel="stylesheet" type="text/css" href="/static/addons/cms/css/product.css" />
+
+</head>
+<body>
+    <div class="main">
+        <!--头部-->
+        <div class="header">
+    <div class="header-t">
+        <div class="content90">
+              
+            <a href="/ziliaoxiazai.html">资料下载</a>
+              
+            <a href="/yangpinshenqing.html">样品申请</a>
+              
+            <a href="https://bbs.21ic.com/iclist-1116-1.html">技术论坛</a>
+                        <a href="//en.whxy.com/">English</a>
+        </div>
+    </div>
+    <div class="header-c">
+        <div class="content90">
+            <a href="/index.php/" class="logo">
+                <img src="/uploads/images/20230914/2ad988def38a8e9ddc05d42355cb5fa6.png" alt="">
+            </a>
+            <div class="nav">
+                <ul>
+                    <li class="">
+                        <a href="/index.php/">首页</a>
+                    </li>
+                                        <li class="active">
+                        <a href="/index.php/chanpinzhongxin.html">产品中心</a>
+                                                <div class="subNav">
+                            <div class="subNavContainer">
+                                <div class="items">
+                                                                        <div class="item">
+                                        <a href="/index.php/32weiMCU.html" class="item-t">32位MCU</a>
+                                                                                <div class="item-des">
+                                                                                        <a href="/index.php/tongyonggaoxingnengMCU.html" class="item-text">
+                                                <span class="iconfont icon-youjiantou2"></span>
+                                                <span>通用高性能MCU</span>
+                                            </a>
+                                                                                        <a href="/index.php/anquandigonghaoMCU.html" class="item-text">
+                                                <span class="iconfont icon-youjiantou2"></span>
+                                                <span>安全低功耗MCU</span>
+                                            </a>
+                                                                                        <a href="/index.php/wuxianshepinMCU.html" class="item-text">
+                                                <span class="iconfont icon-youjiantou2"></span>
+                                                <span>无线射频MCU</span>
+                                            </a>
+                                                                                        
+                                        </div>
+                                                                            </div>
+                                                                        <div class="item">
+                                        <a href="/index.php/cunchuxinpian.html" class="item-t">存储芯片</a>
+                                                                                <div class="item-des">
+                                                                                        <a href="/index.php/EEPROM.html" class="item-text">
+                                                <span class="iconfont icon-youjiantou2"></span>
+                                                <span>EEPROM</span>
+                                            </a>
+                                                                                        
+                                        </div>
+                                                                            </div>
+                                                                        <div class="item">
+                                        <a href="/index.php/gonglvqijian.html" class="item-t">功率器件</a>
+                                                                                <div class="item-des">
+                                                                                        <a href="/index.php/MOSFET5KT.html" class="item-text">
+                                                <span class="iconfont icon-youjiantou2"></span>
+                                                <span>SJ-MOSFET</span>
+                                            </a>
+                                                                                        
+                                        </div>
+                                                                            </div>
+                                                                        
+                                     
+                                </div>
+                            </div>
+                        </div>
+                                                                    </li>
+                                        <li class="">
+                        <a href="/index.php/yingyongfangan.html">应用方案</a>
+                                                <div class="subNav ">
+                            <div class="items">
+                                                                <div class="item">
+                                    <a href="/index.php/xiaofeidianzi.html" target="" class="item-t">消费电子</a>
+                                </div>
+                                                                <div class="item">
+                                    <a href="/index.php/zhihuishenghuo.html" target="" class="item-t">智慧生活</a>
+                                </div>
+                                                                <div class="item">
+                                    <a href="/index.php/gongyekongzhi.html" target="" class="item-t">工业控制</a>
+                                </div>
+                                                                
+                            </div>
+                            <div class="items">
+                                                                <div class="item">
+                                    <a href="/index.php/jiaotongchuxing.html"  target="" class="item-t">交通出行</a>
+                                </div>
+                                                                <div class="item">
+                                    <a href="/index.php/xinnengyuanlingyu.html"  target="" class="item-t">新能源领域</a>
+                                </div>
+                                                                <div class="item">
+                                    <a href="/index.php/gerenjiankangyuhuli.html"  target="" class="item-t">个人健康与护理</a>
+                                </div>
+                                                                
+                            </div>
+                            <div class="items">
+                                                                <div class="item">
+                                    <a href="/index.php/diandonggongju.html" target="" class="item-t">电动工具</a>
+                                </div>
+                                                                
+                            </div>
+                        </div>
+                                                                    </li>
+                                        <li class="">
+                        <a href="/index.php/jishuzhichi.html">技术支持</a>
+                                                <div class="subNav ">
+                            <div class="items">
+                                                                <div class="item">
+                                    <a href="/index.php/ziliaoxiazai.html" target="" class="item-t">资料下载</a>
+                                </div>
+                                                                <div class="item">
+                                    <a href="/index.php/kaifagongju.html" target="" class="item-t">开发工具</a>
+                                </div>
+                                                                <div class="item">
+                                    <a href="/index.php/kaifataojian.html" target="" class="item-t">开发套件</a>
+                                </div>
+                                                                
+                            </div>
+                            <div class="items">
+                                                                <div class="item">
+                                    <a href="/index.php/changjianwenti.html"  target="" class="item-t">常见问题</a>
+                                </div>
+                                                                <div class="item">
+                                    <a href="/index.php/chanpintidaisousuo.html"  target="" class="item-t">产品替代搜索</a>
+                                </div>
+                                                                <div class="item">
+                                    <a href="https://bbs.21ic.com/iclist-1116-1.html"  target="_blank" class="item-t">技术论坛</a>
+                                </div>
+                                                                
+                            </div>
+                            <div class="items">
+                                                                
+                            </div>
+                        </div>
+                                                                    </li>
+                                        <li class="">
+                        <a href="/index.php/kaifazhefuchijihua.html">开发者扶持计划</a>
+                                            </li>
+                                        <li class="">
+                        <a href="/index.php/xinwenzixun.html">新闻资讯</a>
+                                                <div class="subNav subNav1">
+                            <div class="items">
+                                                                <div class="item">
+                                    <a href="/index.php/gongsixinwen.html" target="" class="item-t">公司新闻</a>
+                                </div>
+                                                                <div class="item">
+                                    <a href="/index.php/meitibaodao.html" target="" class="item-t">媒体报道</a>
+                                </div>
+                                                                <div class="item">
+                                    <a href="/index.php/zuixinhuodong.html" target="" class="item-t">最新活动</a>
+                                </div>
+                                                                
+                            </div>
+                            <div class="items">
+                                                                
+                            </div>
+                            <div class="items">
+                                                                
+                            </div>
+                        </div>
+                                                                    </li>
+                                        <li class="">
+                        <a href="/index.php/guanyuwomen.html">关于我们</a>
+                                                <div class="subNav subNav1">
+                            <div class="items">
+                                                                <div class="item">
+                                    <a href="/index.php/gongsijianjie.html" target="" class="item-t">公司简介</a>
+                                </div>
+                                                                <div class="item">
+                                    <a href="/index.php/qiyewenhua.html" target="" class="item-t">企业文化</a>
+                                </div>
+                                                                <div class="item">
+                                    <a href="/index.php/fazhanlicheng.html" target="" class="item-t">发展历程</a>
+                                </div>
+                                                                
+                            </div>
+                            <div class="items">
+                                                                <div class="item">
+                                    <a href="/index.php/zuzhigoujia.html"  target="" class="item-t">组织构架</a>
+                                </div>
+                                                                <div class="item">
+                                    <a href="/index.php/jingzhengyoushi.html"  target="" class="item-t">竞争优势</a>
+                                </div>
+                                                                <div class="item">
+                                    <a href="/index.php/rencaizhaopin.html"  target="" class="item-t">人才招聘</a>
+                                </div>
+                                                                
+                            </div>
+                            <div class="items">
+                                                                <div class="item">
+                                    <a href="/index.php/lianxiwomen.html" target="" class="item-t">联系我们</a>
+                                </div>
+                                                                
+                            </div>
+                        </div>
+                                                                    </li>
+                                        
+                     
+                </ul>
+            </div>
+            <div class="m-right-buttom">
+                <div class="in"><span></span></div>
+            </div>
+            <div class="searchBox">
+                <form action="/index.php/search.html">
+                    <input type="text" placeholder="搜索" name="keyword">
+                    <button class="submit" style="border:0px;"><span class="iconfont icon-sousuo"></span></button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="m-navbar">
+    <ul class="">
+        <li class="">
+            <a href="/index.php/" class=""><span>首页</span></a>
+        </li>
+                 <li class="active">
+            <a href="javascript:;" class=""><span>产品中心</span></a>
+            <div class="subNav">
+                                <a href="/index.php/32weiMCU.html">32位MCU</a>
+                                <a href="/index.php/cunchuxinpian.html">存储芯片</a>
+                                <a href="/index.php/gonglvqijian.html">功率器件</a>
+                                <a href="/index.php/yangpinshenqing.html">样品申请</a>
+                                
+            </div>
+        </li>
+                <li class="">
+            <a href="javascript:;" class=""><span>应用方案</span></a>
+            <div class="subNav">
+                                <a href="/index.php/xiaofeidianzi.html">消费电子</a>
+                                <a href="/index.php/zhihuishenghuo.html">智慧生活</a>
+                                <a href="/index.php/gongyekongzhi.html">工业控制</a>
+                                <a href="/index.php/jiaotongchuxing.html">交通出行</a>
+                                <a href="/index.php/xinnengyuanlingyu.html">新能源领域</a>
+                                <a href="/index.php/gerenjiankangyuhuli.html">个人健康与护理</a>
+                                <a href="/index.php/diandonggongju.html">电动工具</a>
+                                
+            </div>
+        </li>
+                <li class="">
+            <a href="javascript:;" class=""><span>技术支持</span></a>
+            <div class="subNav">
+                                <a href="/index.php/ziliaoxiazai.html">资料下载</a>
+                                <a href="/index.php/kaifagongju.html">开发工具</a>
+                                <a href="/index.php/kaifataojian.html">开发套件</a>
+                                <a href="/index.php/changjianwenti.html">常见问题</a>
+                                <a href="/index.php/chanpintidaisousuo.html">产品替代搜索</a>
+                                <a href="https://bbs.21ic.com/iclist-1116-1.html">技术论坛</a>
+                                
+            </div>
+        </li>
+                <li class="">
+            <a href="/index.php/kaifazhefuchijihua.html" class=""><span>开发者扶持计划</span></a>
+            <div class="subNav">
+                                
+            </div>
+        </li>
+                <li class="">
+            <a href="javascript:;" class=""><span>新闻资讯</span></a>
+            <div class="subNav">
+                                <a href="/index.php/gongsixinwen.html">公司新闻</a>
+                                <a href="/index.php/meitibaodao.html">媒体报道</a>
+                                <a href="/index.php/zuixinhuodong.html">最新活动</a>
+                                
+            </div>
+        </li>
+                <li class="">
+            <a href="javascript:;" class=""><span>关于我们</span></a>
+            <div class="subNav">
+                                <a href="/index.php/gongsijianjie.html">公司简介</a>
+                                <a href="/index.php/qiyewenhua.html">企业文化</a>
+                                <a href="/index.php/fazhanlicheng.html">发展历程</a>
+                                <a href="/index.php/zuzhigoujia.html">组织构架</a>
+                                <a href="/index.php/jingzhengyoushi.html">竞争优势</a>
+                                <a href="/index.php/rencaizhaopin.html">人才招聘</a>
+                                <a href="/index.php/lianxiwomen.html">联系我们</a>
+                                
+            </div>
+        </li>
+                <li class="">
+            <a href="javascript:;" class=""><span>视频中心</span></a>
+            <div class="subNav">
+                                <a href="/index.php/fanganjieshaoshipin.html">方案介绍视频</a>
+                                <a href="/index.php/xuexishipin.html">学习视频</a>
+                                <a href="/index.php/huodongshipin.html">活动视频</a>
+                                <a href="/index.php/chanpinjieshao.html">产品介绍</a>
+                                
+            </div>
+        </li>
+                
+         
+    </ul>
+</div>
+        <!--主体内容-->
+        <div class="banner1">
+    <div class="pic">
+        <img src="/uploads/images/20230914/b3e94032858bdfb2ebfbc830e86e1e65.jpg" alt="">
+    </div>
+    <div class="banner-box content1400">
+        <p class="en">PRODUCT CENTER</p>
+        <p class="zh">产品中心</p>
+    </div>
+</div>
+        
+<div class="innerBox">
+    <div class="content1600">
+        <div class="commonBread">
+            <a href="/chanpinzhongxin.html" >产品中心</a><span class="iconfont icon-youjiantou11"></span><a href="/32weiMCU.html" >32位MCU</a><span class="iconfont icon-youjiantou11"></span><a href="/anquandigonghaoMCU.html" >安全低功耗MCU</a><span class="iconfont icon-youjiantou11"></span><a class="active" href="javascript:;" >CW32L010F8U6</a>        </div>
+        <div class="commonNav">
+            <div class="swiper">
+                <div class="swiper-wrapper">
+                                        <a href="/index.php/32weiMCU.html" target=""
+                        class="swiper-slide active">32位MCU</a>
+                                        <a href="/index.php/cunchuxinpian.html" target=""
+                        class="swiper-slide ">存储芯片</a>
+                                        <a href="/index.php/gonglvqijian.html" target=""
+                        class="swiper-slide ">功率器件</a>
+                                        
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="product-details">
+    <div class="box1">
+        <div class="content1400">
+            <div class="box-c">
+                <div class="l">
+                    <a href="/index.php/anquandigonghaoMCU/CW32L010F8U6.html" class="">产品概述</a>
+<a href="/index.php/32weiMCU.html" class="">产品优势</a>
+<a href="/index.php/anquandigonghaoMCU/CW32L010F8U6.html?act=doc" class="active">技术文档</a>
+<a href="/index.php/anquandigonghaoMCU/CW32L010F8U6.html?act=request" class="">样品申请</a>
+<a href="/index.php/anquandigonghaoMCU/CW32L010F8U6.html?act=tools" class="">开发工具与开发板</a>
+<a href="/index.php/anquandigonghaoMCU/CW32L010F8U6.html?act=zhiliang" class="">质量与可靠性</a>
+                </div>
+                <div class="r3">
+                    <div class="r3-box1">
+                        <div class="swiper">
+                            <div class="swiper-wrapper">
+                                                                <a href="/index.php/anquandigonghaoMCU/CW32L010F8U6.html?act=doc" class="swiper-slide ">全部</a>
+                                                                <a href="/index.php/anquandigonghaoMCU/CW32L010F8U6.html?act=doc&cid=20" class="swiper-slide ">数据手册</a>
+                                                                <a href="/index.php/anquandigonghaoMCU/CW32L010F8U6.html?act=doc&cid=21" class="swiper-slide ">用户手册</a>
+                                                                <a href="/index.php/anquandigonghaoMCU/CW32L010F8U6.html?act=doc&cid=22" class="swiper-slide ">固件库</a>
+                                                                <a href="/index.php/anquandigonghaoMCU/CW32L010F8U6.html?act=doc&cid=23" class="swiper-slide ">开发板资料</a>
+                                                                <a href="/index.php/anquandigonghaoMCU/CW32L010F8U6.html?act=doc&cid=24" class="swiper-slide ">元件库及封装</a>
+                                                                <a href="/index.php/anquandigonghaoMCU/CW32L010F8U6.html?act=doc&cid=25" class="swiper-slide ">应用笔记</a>
+                                                                <a href="/index.php/anquandigonghaoMCU/CW32L010F8U6.html?act=doc&cid=56" class="swiper-slide ">开发工具</a>
+                                                                <a href="/index.php/anquandigonghaoMCU/CW32L010F8U6.html?act=doc&cid=57" class="swiper-slide ">宣传资料</a>
+                                                                
+                            </div>
+                        </div>
+                    </div>
+                    <div class="r3-box2">
+                        <table>
+                            <tr>
+                                <th>名称</th>
+                                <th>分类</th>
+                                <th>描述</th>
+                                <th>日期</th>
+                                <th>版本</th>
+                                <th>中文文档</th>
+                                <th>英文文档</th>
+                            </tr>
+                                                        <tr>
+                                <td>CW32L010</td>
+                                <td>数据手册</td>
+                                <td>CW32L010 数据手册</td>
+                                <td>2026/04/16</td>
+                                <td>1.3</td>
+                                <td>
+                                    <a href="/uploads/files/20260416/CW32L010_DataSheet_CN_V1.3.pdf" target="_blank" class="downloadBtn">
+                                        <span>中</span>
+                                        <span class="iconfont icon-el-custom-download"></span>
+                                    </a>
+                                </td>
+                                <td>
+                                    <a href="/uploads/files/20260416/CW32L010_DataSheet_EN_V1.0.pdf" target="_blank" class="downloadBtn">
+                                        <span>EN</span>
+                                        <span class="iconfont icon-el-custom-download"></span>
+                                    </a>
+                                </td>
+                            </tr>
+                                                        <tr>
+                                <td>CW32L010F8U6 PCB封装库（PADS）</td>
+                                <td>元件库及封装</td>
+                                <td>CW32L010F8U6 PCB封装库（PADS）</td>
+                                <td>2024/09/26</td>
+                                <td>1.0</td>
+                                <td>
+                                    <a href="/uploads/files/20240924/CW32L010F8U6_PCB_Footprint_V1.0.zip" target="_blank" class="downloadBtn">
+                                        <span>中</span>
+                                        <span class="iconfont icon-el-custom-download"></span>
+                                    </a>
+                                </td>
+                                <td>
+                                    <a href="" target="_blank" class="downloadBtn">
+                                        <span>EN</span>
+                                        <span class="iconfont icon-el-custom-download"></span>
+                                    </a>
+                                </td>
+                            </tr>
+                                                        <tr>
+                                <td>CW32L010F8U6元件库（PADS）</td>
+                                <td>元件库及封装</td>
+                                <td>CW32L010F8U6元件库（PADS）</td>
+                                <td>2024/09/26</td>
+                                <td>1.0</td>
+                                <td>
+                                    <a href="/uploads/files/20240924/CW32L010F8U6_ComponentLibrary_V1.0.zip" target="_blank" class="downloadBtn">
+                                        <span>中</span>
+                                        <span class="iconfont icon-el-custom-download"></span>
+                                    </a>
+                                </td>
+                                <td>
+                                    <a href="" target="_blank" class="downloadBtn">
+                                        <span>EN</span>
+                                        <span class="iconfont icon-el-custom-download"></span>
+                                    </a>
+                                </td>
+                            </tr>
+                                                        <tr>
+                                <td>CW32 电容式触摸按键设计指南</td>
+                                <td>应用笔记</td>
+                                <td>CW32 电容式触摸按键设计指南</td>
+                                <td>2023/06/16</td>
+                                <td>1.0</td>
+                                <td>
+                                    <a href="/uploads/files/20231010/CW32_CapacitiveTouchKeyDesignGuide_CN_V1.0.pdf" target="_blank" class="downloadBtn">
+                                        <span>中</span>
+                                        <span class="iconfont icon-el-custom-download"></span>
+                                    </a>
+                                </td>
+                                <td>
+                                    <a href="" target="_blank" class="downloadBtn">
+                                        <span>EN</span>
+                                        <span class="iconfont icon-el-custom-download"></span>
+                                    </a>
+                                </td>
+                            </tr>
+                                                        <tr>
+                                <td>CW32L010</td>
+                                <td>固件库</td>
+                                <td>CW32L010 固件库</td>
+                                <td>2026/11/19</td>
+                                <td>1.1.0</td>
+                                <td>
+                                    <a href="/uploads/files/20261119/CW32L010_StandardPeripheralLib_V1.1.0.zip" target="_blank" class="downloadBtn">
+                                        <span>中</span>
+                                        <span class="iconfont icon-el-custom-download"></span>
+                                    </a>
+                                </td>
+                                <td>
+                                    <a href="/uploads/files/20261119/CW32L010_StandardPeripheralLib_V1.1.0.zip" target="_blank" class="downloadBtn">
+                                        <span>EN</span>
+                                        <span class="iconfont icon-el-custom-download"></span>
+                                    </a>
+                                </td>
+                            </tr>
+                                                        <tr>
+                                <td>CW32L010</td>
+                                <td>用户手册</td>
+                                <td>CW32L010 用户手册</td>
+                                <td>2026/06/26</td>
+                                <td>1.2</td>
+                                <td>
+                                    <a href="/uploads/files/20260626/CW32L010_UserManual_CN_V1.2.pdf" target="_blank" class="downloadBtn">
+                                        <span>中</span>
+                                        <span class="iconfont icon-el-custom-download"></span>
+                                    </a>
+                                </td>
+                                <td>
+                                    <a href="/uploads/files/20260602/CW32L010_UserManual_EN_V1.0.pdf" target="_blank" class="downloadBtn">
+                                        <span>EN</span>
+                                        <span class="iconfont icon-el-custom-download"></span>
+                                    </a>
+                                </td>
+                            </tr>
+                                                        <tr>
+                                <td>使用CW32的备用电池(VBAT)功能</td>
+                                <td>应用笔记</td>
+                                <td>使用CW32的备用电池(VBAT)功能</td>
+                                <td>2023/04/14</td>
+                                <td>1.0</td>
+                                <td>
+                                    <a href="/uploads/files/20231010/CW32_BatteryBackupWithCW32_CN_V1.0.pdf" target="_blank" class="downloadBtn">
+                                        <span>中</span>
+                                        <span class="iconfont icon-el-custom-download"></span>
+                                    </a>
+                                </td>
+                                <td>
+                                    <a href="" target="_blank" class="downloadBtn">
+                                        <span>EN</span>
+                                        <span class="iconfont icon-el-custom-download"></span>
+                                    </a>
+                                </td>
+                            </tr>
+                                                        <tr>
+                                <td>CW-Programmer</td>
+                                <td>开发工具</td>
+                                <td>CW32系列芯片的烧录工具配套软件</td>
+                                <td>2026/10/15</td>
+                                <td>2.2.6</td>
+                                <td>
+                                    <a href="/uploads/files/20261015/CW_Programmer_V2.2.6.zip" target="_blank" class="downloadBtn">
+                                        <span>中</span>
+                                        <span class="iconfont icon-el-custom-download"></span>
+                                    </a>
+                                </td>
+                                <td>
+                                    <a href="/uploads/files/20261015/CW_Programmer_V2.2.6.zip" target="_blank" class="downloadBtn">
+                                        <span>EN</span>
+                                        <span class="iconfont icon-el-custom-download"></span>
+                                    </a>
+                                </td>
+                            </tr>
+                                                        
+                             
+                        </table>
+                        <div class="pagination">
+                            <ul id="pages"><li class="disabled"><a>&laquo;</a></li> <li class="active"><a>1</a></li><li><a href="/index.php/anquandigonghaoMCU/CW32L010F8U6.html?act=doc&amp;page=2">2</a></li><li><a href="/index.php/anquandigonghaoMCU/CW32L010F8U6.html?act=doc&amp;page=3">3</a></li> <li><a href="/index.php/anquandigonghaoMCU/CW32L010F8U6.html?act=doc&amp;page=2">&raquo;</a></li></ul>                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+        <!--尾部-->
+        <div class="footer">
+    <div class="content90">
+        <div class="footer-t">
+            <div class="footer-l">
+                <a href="/index.php/" class="logo">
+                    <img src="/uploads/images/20230914/2ad988def38a8e9ddc05d42355cb5fa6.png" alt="">
+                </a>
+                <a href="https://list.szlcsc.com/brand/13404.html?spm=sc.gbn.xh30.zy.p___sc.hm.hd.ss&lcsc_vid=T1lcAVYDEVdWA1NVQFJZA11eQwRcAwUDEwNeU1xXQlAxVlNQT1BXV1FWQ1FfVztW" target="_blank" class="onlineShopping">
+                    <div class="icon">
+                        <span class="iconfont icon-shangcheng11"></span>
+                    </div>
+                    <span>在线商城</span>
+                </a>
+            </div>
+            <div class="footer-c">
+                <ul>
+                                        <li>
+                        <p class="li-title">产品中心</p>
+                        <div class="li-des">
+                                                        <a href="/index.php/32weiMCU.html">32位MCU</a>
+                                                        <a href="/index.php/cunchuxinpian.html">存储芯片</a>
+                                                        <a href="/index.php/gonglvqijian.html">功率器件</a>
+                                                        
+                        </div>
+                    </li>
+                                        <li>
+                        <p class="li-title">应用方案</p>
+                        <div class="li-des">
+                                                        <a href="/index.php/xiaofeidianzi.html">消费电子</a>
+                                                        <a href="/index.php/zhihuishenghuo.html">智慧生活</a>
+                                                        <a href="/index.php/gongyekongzhi.html">工业控制</a>
+                                                        <a href="/index.php/jiaotongchuxing.html">交通出行</a>
+                                                        <a href="/index.php/xinnengyuanlingyu.html">新能源领域</a>
+                                                        <a href="/index.php/gerenjiankangyuhuli.html">个人健康与护理</a>
+                                                        <a href="/index.php/diandonggongju.html">电动工具</a>
+                                                        
+                        </div>
+                    </li>
+                                        <li>
+                        <p class="li-title">技术支持</p>
+                        <div class="li-des">
+                                                        <a href="/index.php/ziliaoxiazai.html">资料下载</a>
+                                                        <a href="/index.php/kaifagongju.html">开发工具</a>
+                                                        <a href="/index.php/kaifataojian.html">开发套件</a>
+                                                        <a href="/index.php/changjianwenti.html">常见问题</a>
+                                                        <a href="/index.php/chanpintidaisousuo.html">产品替代搜索</a>
+                                                        <a href="https://bbs.21ic.com/iclist-1116-1.html">技术论坛</a>
+                                                        
+                        </div>
+                    </li>
+                                        <li>
+                        <p class="li-title">新闻资讯</p>
+                        <div class="li-des">
+                                                        <a href="/index.php/gongsixinwen.html">公司新闻</a>
+                                                        <a href="/index.php/meitibaodao.html">媒体报道</a>
+                                                        <a href="/index.php/zuixinhuodong.html">最新活动</a>
+                                                        
+                        </div>
+                    </li>
+                                        <li>
+                        <p class="li-title">关于我们</p>
+                        <div class="li-des">
+                                                        <a href="/index.php/gongsijianjie.html">公司简介</a>
+                                                        <a href="/index.php/qiyewenhua.html">企业文化</a>
+                                                        <a href="/index.php/fazhanlicheng.html">发展历程</a>
+                                                        <a href="/index.php/zuzhigoujia.html">组织构架</a>
+                                                        <a href="/index.php/jingzhengyoushi.html">竞争优势</a>
+                                                        <a href="/index.php/rencaizhaopin.html">人才招聘</a>
+                                                        <a href="/index.php/lianxiwomen.html">联系我们</a>
+                                                        
+                        </div>
+                    </li>
+                                        
+                     
+                </ul>
+            </div>
+            <div class="footer-r">
+                  
+                <div class="ewm-box">
+                    <img src="/uploads/images/20230921/4932188debe9c20bc8c4de45b1fe10e4.png" alt="">
+                    <p class="ewm-text layui-pre">添加官方客服
+快速申请样品</p>
+                </div>
+                  
+                <div class="ewm-box">
+                    <img src="/uploads/files/20230921/0156539ebf1ade87c84930306aa26e30.jpg" alt="">
+                    <p class="ewm-text layui-pre">关注官方微信公众号
+随时掌握最新动态</p>
+                </div>
+                            </div>
+        </div>
+        <div class="footer-b">
+            版权所有©2021 武汉芯源半导体有限公司  &nbsp; &nbsp;<a href="https://beian.miit.gov.cn/" target="_blank"><img src="/static/addons/cms/img/TB1jwakrbH1gK0jSZFwXXc7aXXa-20-20.png"
+                alt="">&nbsp;鄂公网安备 42018502005668号   |   鄂ICP备2022001247号</a>&nbsp; 
+        </div>
+    </div>
+</div>
+<div class="fixedRight">
+    <ul>
+        <li>
+            <a href="javascript:;">
+                <div class="icon"><span class="iconfont icon-custom-service"></span></div>
+                <p class="text">服务热线</p>
+            </a>
+            <div class="subBox subBox1">
+                <div class="subBox1-t">
+                    <p class="text-title">全国咨询电话：</p>
+                    <div class="text-des">
+                        <p>18002584030(微信同号)</p>
+                    </div>
+                </div>
+                <div class="subBox1-t">
+                    <p class="text-title">商务合作：</p>
+                    <div class="text-des">
+                        <p class="layui-pre">胡女士：13689515916（微信同号）
+janney@icchain.com</p>
+                    </div>
+                </div>
+            </div>
+        </li>
+        <li>
+            <a href="javascript:;">
+                <div class="icon"><span class="iconfont icon-weixin"></span></div>
+                <p class="text">微信咨询</p>
+            </a>
+            <div class="subBox subBox1">
+                <div class="subBox1-t">
+                    <img src="/uploads/images/20230921/b925343198b406b4f9850e4e895ddf8b.jpg" alt="">
+                </div>
+            </div>
+        </li>
+        <li>
+            <a href="/index.php/yangpinshenqing.html" target="_blank">
+                <div class="icon"><span class="iconfont icon-yangpinshenqing"></span></div>
+                <p class="text">样品申请</p>
+            </a>
+        </li>
+    </ul>
+</div>
+    </div>
+    <!--底部js-->
+    <script>
+    layui.config({
+        version: '155714399886',
+        base: '/static/libs/layui_exts/'
+    }).extend({
+        cms: '../../addons/cms/mods/index',
+        yzn: 'yzn/yzn',
+        yznForm: 'yznForm/yznForm',
+        notice: 'notice/notice.min',
+        dragsort: 'dragsort/dragsort.min',
+        webuploader: 'webuploader/webuploader',
+    }).use('cms');
+</script>
+
+<script src="/static/addons/cms/js/jquery-1.11.3.min.js" type="text/javascript" charset="utf-8"></script>
+<script src="/static/addons/cms/js/swiper.animate.min.js" type="text/javascript" charset="utf-8"></script>
+<script src="/static/addons/cms/js/swiper.min.js" type="text/javascript" charset="utf-8"></script>
+<script src="/static/addons/cms/js/wow.min.js" type="text/javascript" charset="utf-8"></script>
+<script src="/static/addons/cms/js/jquery.waypoints.min.js" type="text/javascript" charset="utf-8"></script>
+<script src="/static/addons/cms/js/jquery.countup.min.js" type="text/javascript" charset="utf-8"></script>
+<script src="/static/addons/cms/js/common.js" type="text/x-javascript" charset="UTF-8"></script>
+    
+
+
+</body>
+<!--第三方代码-->
+<script>
+var _hmt = _hmt || [];
+(function() {
+  var hm = document.createElement("script");
+  hm.src = "https://hm.baidu.com/hm.js?1adb1b0a191bb72160efda19b0232067";
+  var s = document.getElementsByTagName("script")[0]; 
+  s.parentNode.insertBefore(hm, s);
+})();
+</script></html>

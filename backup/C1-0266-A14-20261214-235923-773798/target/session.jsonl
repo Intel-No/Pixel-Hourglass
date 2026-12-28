@@ -1,0 +1,8 @@
+{"time": "2026-12-14T23:59:23.817789+09:00", "event": "start", "board": "C1-0266 Rev A1.4", "probe": "{\"capabilities\": {\"jtag\": true, \"raw\": \"03\", \"swd\": true}, \"firmware\": null, \"interface\": \"C251:F001 MI_02 HID\", \"packet_bytes\": 64, \"packet_count\": 32, \"product\": \"CMSIS-DAP_LU\", \"protocol\": \"1.0\"}", "tool": "Pixel Hourglass CW32 read 1.0 / 100 kHz / 0 retries", "backup": true}
+{"time": "2026-12-14T23:59:23.860460+09:00", "event": "dp_id", "value": "0xbc11477"}
+{"time": "2026-12-14T23:59:23.896480+09:00", "event": "product", "address": "0x1007e0", "raw": "435733324c3031304638553600000000"}
+{"time": "2026-12-14T23:59:23.922522+09:00", "event": "flash_bytes", "address": "0x1007d8", "raw": "00000100"}
+{"time": "2026-12-14T23:59:23.953441+09:00", "event": "ram_bytes", "address": "0x1007d6", "raw": "0010"}
+{"time": "2026-12-14T23:59:23.984402+09:00", "event": "pin_count", "address": "0x1007d5", "raw": "14"}
+{"time": "2026-12-14T23:59:24.015461+09:00", "event": "ahben", "address": "0x40004030", "raw": "30000000"}
+{"time": "2026-12-14T23:59:24.015684+09:00", "event": "stopped", "error": "ValueError"}

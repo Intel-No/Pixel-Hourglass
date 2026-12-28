@@ -1,0 +1,16 @@
+{"beijing": "2026-12-27T15:05:44.280909+08:00", "event": "probe", "info": {"product": "CMSIS-DAP_LU", "interface": "C251:F001 MI_02 HID", "protocol": "1.0", "capabilities": {"raw": "03", "swd": true, "jtag": true}, "packet_bytes": 64, "packet_count": 32, "firmware": null}, "requested_hz": 100000, "retries": 0}
+{"beijing": "2026-12-27T15:05:44.295345+08:00", "event": "dp_id", "value": "0xbc11477"}
+{"beijing": "2026-12-27T15:05:44.303353+08:00", "event": "dp_status", "value": "0x40"}
+{"beijing": "2026-12-27T15:05:44.308348+08:00", "event": "power_requested"}
+{"beijing": "2026-12-27T15:05:44.321395+08:00", "event": "ap_idr", "value": "0x4770031"}
+{"beijing": "2026-12-27T15:05:44.326385+08:00", "event": "ap_cfg", "value": "0x0"}
+{"beijing": "2026-12-27T15:05:44.352515+08:00", "event": "target", "beijing_target": "2026-12-27T15:06:01+08:00", "date": "0x261227", "clock": "0x150601"}
+{"beijing": "2026-12-27T15:06:01.000186+08:00", "event": "clock_submit", "target": "2026-12-27T15:06:01+08:00"}
+{"beijing": "2026-12-27T15:06:01.048364+08:00", "event": "rtc_lock_sent"}
+{"beijing": "2026-12-27T15:06:01.192486+08:00", "event": "configuration", "cr0": "0x8b", "cr1": "0x0", "prescale": "0x3fff", "ier": "0x40", "lse": "0x1c0a24", "sys1": "0x11", "sys2": "0xc00"}
+{"beijing": "2026-12-27T15:06:01.300393+08:00", "event": "readback", "rtc": "2026-12-27T15:06:01+08:00"}
+{"beijing": "2026-12-27T15:06:01.328371+08:00", "event": "sysresetreq_submit"}
+{"beijing": "2026-12-27T15:06:02.151437+08:00", "event": "after_reset", "dhcsr": "0x3000000"}
+{"beijing": "2026-12-27T15:06:07.296400+08:00", "event": "configuration", "cr0": "0x8b", "cr1": "0x0", "prescale": "0x3fff", "ier": "0x40", "lse": "0x1c0a24", "sys1": "0x11", "sys2": "0xc00"}
+{"beijing": "2026-12-27T15:06:07.301429+08:00", "event": "power_request_released"}
+{"beijing": "2026-12-27T15:06:07.303434+08:00", "event": "disconnected"}

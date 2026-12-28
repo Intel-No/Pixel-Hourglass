@@ -1,0 +1,47 @@
+python -B -I tools/build_arm.py --bringup
+In file included from D:\yunze\Documents\Codex\project\Pixel-Hourglass\build\cw32\sdk\Libraries\inc/cw32l010_rtc.h:37,
+                 from D:\yunze\Documents\Codex\project\Pixel-Hourglass\build\cw32\sdk\Libraries\src\cw32l010_rtc.c:28:
+D:\yunze\Documents\Codex\project\Pixel-Hourglass\build\cw32\sdk\Libraries\src\cw32l010_rtc.c: In function 'RTC_AWT_PSC_set':
+D:\yunze\Documents\Codex\project\Pixel-Hourglass\build\cw32\sdk\Libraries\inc/cw32l010_rtc.h:227:66: warning: comparison is always true due to limited range of data type [-Wtype-limits]
+  227 | #define IS_RTC_AWT_PSC1(val)                    ((uint32_t)(val) <= 0x000000FFUL)
+      |                                                                  ^~
+D:\yunze\Documents\Codex\project\Pixel-Hourglass\build\cw32\sdk\Libraries\inc/base_types.h:121:34: note: in definition of macro 'assert_param'
+  121 |     #define assert_param(expr) ((expr) ? (void)0U : assert_failed((uint8_t *)__FILE__, __LINE__))
+      |                                  ^~~~
+D:\yunze\Documents\Codex\project\Pixel-Hourglass\build\cw32\sdk\Libraries\src\cw32l010_rtc.c:765:18: note: in expansion of macro 'IS_RTC_AWT_PSC1'
+  765 |     assert_param(IS_RTC_AWT_PSC1(PSC1A));
+      |                  ^~~~~~~~~~~~~~~
+arm-none-eabi-gcc.exe (Arm GNU Toolchain 14.3.Rel1 (Build arm-14.174)) 14.3.1 20250623
+Application objects only (bytes, before linking)
+text	   data	    bss	    dec	    hex	filename
+    468	      0	      0	    468	    1d4	core.o
+    458	      0	      0	    458	    1ca	font.o
+    386	      0	      0	    386	    182	hourglass.o
+    778	      0	      0	    778	    30a	refresh.o
+   1279	      0	      0	   1279	    4ff	ui.o
+    484	      0	      0	    484	    1e4	app.o
+    702	      0	      0	    702	    2be	editor.o
+CW32 header layout and HAL include check passed
+Local waveform SHA-256: 43b34f2e116cd516d2fb5ed1419ad6fd84e8f2265a13848581d96997d1d0854b
+Local waveform SHA-256: c3ed760e71325cef23c52a4115c8ff4023f5e6763be42f77075db60b5ce16b20
+C1-0266 Rev A1.4 board objects
+text	   data	    bss	    dec	    hex	filename
+    344	      0	      0	    344	    158	c1_0266.o
+    688	      0	      0	    688	    2b0	c1_pixels.o
+   2875	      0	      0	   2875	    b3b	c1_panel.o
+CW32L010 library compile checks: digitalsign, gpio, spi, rtc, pwr, sysctrl
+Relocatable link passed. Runtime symbols: __aeabi_idiv, __aeabi_idivmod, __gnu_thumb1_case_uqi, memcpy, memset
+text	   data	    bss	    dec	    hex	filename
+   4555	      0	      0	   4555	   11cb	check_app.rel
+Verified Arm v6S-M / Thumb-1 archive: libpixel_hourglass.a
+C1-0266 runtime link passed, no unresolved symbols
+text	   data	    bss	    dec	    hex	filename
+   9008	      0	      0	   9008	   2330	check_c1_panel.rel
+Load bytes: 10620 last page: 20 tail outside image: 132
+Load SHA-256: b3558a87323550e269de389b8400d3e40fe724d14ebfb995e984ea8f844473f4
+ELF SHA-256: e243aedd41096d9fc546443be3a8c4a66e9dc61bf330597ec948e3dba008131c
+Review symbol addresses for this ELF: {'c1_diagnostic': '0x20000008', 'c1_rtc_first': '0x200000b8', 'c1_rtc_last': '0x200000b4', 'app': '0x2000004c', 'panel': '0x200000cc', 'editor': '0x20000018', 'minute': '0x20000014', 'elapsed_ms': '0x20000010', 'tick_ms': '0x2000000c'}
+text	   data	    bss	    dec	    hex	filename
+  10612	      8	    480	  11100	   2b5c	c1-history.pending.elf
+48 vectors verified, stack headroom before runtime: 3608
+Bench ELF only: c1-history.elf (C1 A1.4 recovery frame history). No USB access.

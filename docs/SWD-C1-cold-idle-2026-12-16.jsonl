@@ -1,0 +1,16 @@
+{"time": "2026-12-16T21:27:33.251067+09:00", "event": "probe", "info": {"product": "CMSIS-DAP_LU", "interface": "C251:F001 MI_02 HID", "protocol": "1.0", "capabilities": {"raw": "03", "swd": true, "jtag": true}, "packet_bytes": 64, "packet_count": 32, "firmware": null}, "requested_hz": 100000, "retries": 0}
+{"time": "2026-12-16T21:27:33.265894+09:00", "event": "dp_id", "value": "0xbc11477"}
+{"time": "2026-12-16T21:27:33.273794+09:00", "event": "dp_status", "value": "0x40"}
+{"time": "2026-12-16T21:27:33.278798+09:00", "event": "power_requested"}
+{"time": "2026-12-16T21:27:33.291818+09:00", "event": "ap_idr", "value": "0x4770031"}
+{"time": "2026-12-16T21:27:33.296832+09:00", "event": "ap_cfg", "value": "0x0"}
+{"time": "2026-12-16T21:27:33.428812+09:00", "event": "identity", "model": "CW32L010F8U6"}
+{"time": "2026-12-16T21:27:33.526826+09:00", "event": "SYSCTRL", "CR0": "0x0", "CR1": "0x1", "CR2": "0xc00", "AHBEN": "0x30", "APBEN2": "0x102", "APBEN1": "0x0"}
+{"time": "2026-12-16T21:27:33.617903+09:00", "event": "GPIOA", "DIR": "0x1ff", "PUR": "0x0", "AFRL": "0x0", "ANALOG": "0x1ff", "IDR": "0x180"}
+{"time": "2026-12-16T21:27:33.708876+09:00", "event": "GPIOB", "DIR": "0xff", "PUR": "0x80", "AFRL": "0x0", "ANALOG": "0x7f", "IDR": "0x80"}
+{"time": "2026-12-16T21:27:33.773852+09:00", "event": "RTC", "CR0": "0x0", "CR1": "0x0", "PSC": "0x3fff"}
+{"time": "2026-12-16T21:27:33.773973+09:00", "event": "SPI", "skipped": "clock off"}
+{"time": "2026-12-16T21:27:33.825862+09:00", "event": "debug", "SYSCTRL_DEBUG": "0x7e7", "DHCSR": "0x3000000", "DEMCR": "0x0", "VTOR": "0x0"}
+{"time": "2026-12-16T21:27:33.874849+09:00", "event": "reset", "reason": "0x1", "stop": 2}
+{"time": "2026-12-16T21:27:33.879884+09:00", "event": "power_request_released"}
+{"time": "2026-12-16T21:27:33.881883+09:00", "event": "disconnected"}

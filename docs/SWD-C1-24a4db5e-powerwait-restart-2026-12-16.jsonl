@@ -1,0 +1,16 @@
+{"time": "2026-12-16T21:44:25.361181+09:00", "event": "probe", "info": {"product": "CMSIS-DAP_LU", "interface": "C251:F001 MI_02 HID", "protocol": "1.0", "capabilities": {"raw": "03", "swd": true, "jtag": true}, "packet_bytes": 64, "packet_count": 32, "firmware": null}, "requested_hz": 100000, "retries": 0}
+{"time": "2026-12-16T21:44:25.375935+09:00", "event": "dp_id", "value": "0xbc11477"}
+{"time": "2026-12-16T21:44:25.383855+09:00", "event": "dp_status", "value": "0x40"}
+{"time": "2026-12-16T21:44:25.388925+09:00", "event": "power_requested"}
+{"time": "2026-12-16T21:44:25.405850+09:00", "event": "ap_idr", "value": "0x4770031"}
+{"time": "2026-12-16T21:44:25.410842+09:00", "event": "ap_cfg", "value": "0x0"}
+{"time": "2026-12-16T21:44:30.424001+09:00", "event": "matched", "model": "CW32L010F8U6", "load": "da2bb7543e5cf8431945319f55a04a5c9748510722942c772fe575927b9005be"}
+{"time": "2026-12-16T21:44:30.582879+09:00", "event": "configuration", "cr0": "0x8b", "cr1": "0x0", "prescale": "0x3fff", "ier": "0x40", "lse": "0x1c0a24", "sys1": "0x11", "sys2": "0xc00"}
+{"time": "2026-12-16T21:44:30.863899+09:00", "event": "stopped_panel", "rtc": "2026-12-16T20:44:30+08:00", "last_success": [2026, 12, 16, 20, 40], "pending": [2026, 12, 16, 20, 41], "state": 3, "fault": 2, "since_ms": 333095}
+{"time": "2026-12-16T21:44:31.071854+09:00", "event": "sysresetreq_submit"}
+{"time": "2026-12-16T21:44:31.844850+09:00", "event": "reset", "dhcsr": "0x3000000"}
+{"time": "2026-12-16T21:44:36.989897+09:00", "event": "configuration", "cr0": "0x8b", "cr1": "0x0", "prescale": "0x3fff", "ier": "0x40", "lse": "0x1c0a24", "sys1": "0x11", "sys2": "0xc00"}
+{"time": "2026-12-16T21:44:37.323953+09:00", "event": "display", "rtc": "2026-12-16T20:44:37+08:00", "last_success": [2026, 12, 16, 20, 44], "pending": [2026, 12, 16, 20, 44], "state": 0, "fault": 0, "since_ms": 141, "diag": 3, "minute_event": 0, "tick": 4000, "elapsed_ms": 3458, "armed": 1, "valid": 1, "mode": 2, "stage": 17, "spi": false}
+{"time": "2026-12-16T21:44:37.324082+09:00", "event": "full_confirmed", "clock": "2026-12-16T20:44:37+08:00", "mode": 2}
+{"time": "2026-12-16T21:44:37.328866+09:00", "event": "power_request_released"}
+{"time": "2026-12-16T21:44:37.330825+09:00", "event": "disconnected"}

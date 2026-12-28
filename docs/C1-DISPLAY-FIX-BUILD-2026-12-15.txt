@@ -1,0 +1,46 @@
+python -B -I tools/build_arm.py --bringup
+arm-none-eabi-gcc.exe (Arm GNU Toolchain 14.3.Rel1 (Build arm-14.174)) 14.3.1 20250623
+Application objects only (bytes, before linking)
+text	   data	    bss	    dec	    hex	filename
+    464	      0	      0	    464	    1d0	core.o
+    426	      0	      0	    426	    1aa	font.o
+    386	      0	      0	    386	    182	hourglass.o
+    778	      0	      0	    778	    30a	refresh.o
+   1055	      0	      0	   1055	    41f	ui.o
+    484	      0	      0	    484	    1e4	app.o
+CW32 header layout and HAL include check passed
+Local waveform SHA-256: 43b34f2e116cd516d2fb5ed1419ad6fd84e8f2265a13848581d96997d1d0854b
+Local waveform SHA-256: c3ed760e71325cef23c52a4115c8ff4023f5e6763be42f77075db60b5ce16b20
+C1-0266 Rev A1.4 board objects
+text	   data	    bss	    dec	    hex	filename
+    344	      0	      0	    344	    158	c1_0266.o
+    484	      0	      0	    484	    1e4	c1_pixels.o
+   2415	      0	      0	   2415	    96f	c1_panel.o
+CW32L010 library compile checks: digitalsign, gpio, spi, rtc, pwr, sysctrl
+Relocatable link passed. Runtime symbols: __aeabi_idiv, __aeabi_idivmod, memcpy, memset
+text	   data	    bss	    dec	    hex	filename
+   3593	      0	      0	   3593	    e09	check_app.rel
+Verified Arm v6S-M / Thumb-1 archive: libpixel_hourglass.a
+C1-0266 runtime link passed, no unresolved symbols
+text	   data	    bss	    dec	    hex	filename
+   7382	      0	      0	   7382	   1cd6	check_c1_panel.rel
+Load bytes: 7572 last page: 14 tail outside image: 108
+Load SHA-256: 5ae82f36259e7c8f9f6cdfd4a35a27fde5ca4b02fa8330e5ed27ea6b3d991fa5
+ELF SHA-256: d327f95e3bed835f9c15642e1edbdffbcfae7de0e703d8e93be63402caed22e7
+Review symbol addresses for this ELF: {'c1_diagnostic': '0x20000008', 'c1_rtc_first': '0x20000084', 'c1_rtc_last': '0x20000080', 'app': '0x20000018'}
+text	   data	    bss	    dec	    hex	filename
+   7564	      8	    392	   7964	   1f1c	c1-display-fix.pending.elf
+48 vectors verified, stack headroom before runtime: 3696
+Bench ELF only: c1-display-fix.elf (retained RTC required). No USB access.
+In file included from [project]\build\cw32\sdk\Libraries\inc/cw32l010_rtc.h:37,
+                 from [project]\build\cw32\sdk\Libraries\src\cw32l010_rtc.c:28:
+[project]\build\cw32\sdk\Libraries\src\cw32l010_rtc.c: In function 'RTC_AWT_PSC_set':
+[project]\build\cw32\sdk\Libraries\inc/cw32l010_rtc.h:227:66: warning: comparison is always true due to limited range of data type [-Wtype-limits]
+  227 | #define IS_RTC_AWT_PSC1(val)                    ((uint32_t)(val) <= 0x000000FFUL)
+      |                                                                  ^~
+[project]\build\cw32\sdk\Libraries\inc/base_types.h:121:34: note: in definition of macro 'assert_param'
+  121 |     #define assert_param(expr) ((expr) ? (void)0U : assert_failed((uint8_t *)__FILE__, __LINE__))
+      |                                  ^~~~
+[project]\build\cw32\sdk\Libraries\src\cw32l010_rtc.c:765:18: note: in expansion of macro 'IS_RTC_AWT_PSC1'
+  765 |     assert_param(IS_RTC_AWT_PSC1(PSC1A));
+      |                  ^~~~~~~~~~~~~~~

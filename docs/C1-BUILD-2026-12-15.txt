@@ -1,0 +1,131 @@
+python -B tools/build_arm.py
+In file included from build\cw32\sdk\Libraries\inc/cw32l010_rtc.h:37,
+                 from build\cw32\sdk\Libraries\src\cw32l010_rtc.c:28:
+build\cw32\sdk\Libraries\src\cw32l010_rtc.c: In function 'RTC_AWT_PSC_set':
+build\cw32\sdk\Libraries\inc/cw32l010_rtc.h:227:66: warning: comparison is always true due to limited range of data type [-Wtype-limits]
+  227 | #define IS_RTC_AWT_PSC1(val)                    ((uint32_t)(val) <= 0x000000FFUL)
+      |                                                                  ^~
+build\cw32\sdk\Libraries\inc/base_types.h:121:34: note: in definition of macro 'assert_param'
+  121 |     #define assert_param(expr) ((expr) ? (void)0U : assert_failed((uint8_t *)__FILE__, __LINE__))
+      |                                  ^~~~
+build\cw32\sdk\Libraries\src\cw32l010_rtc.c:765:18: note: in expansion of macro 'IS_RTC_AWT_PSC1'
+  765 |     assert_param(IS_RTC_AWT_PSC1(PSC1A));
+      |                  ^~~~~~~~~~~~~~~
+arm-none-eabi-gcc.exe (Arm GNU Toolchain 14.3.Rel1 (Build arm-14.174)) 14.3.1 20250623
+Application objects only (bytes, before linking)
+text	   data	    bss	    dec	    hex	filename
+    464	      0	      0	    464	    1d0	core.o
+    426	      0	      0	    426	    1aa	font.o
+    386	      0	      0	    386	    182	hourglass.o
+    778	      0	      0	    778	    30a	refresh.o
+   1055	      0	      0	   1055	    41f	ui.o
+    484	      0	      0	    484	    1e4	app.o
+CW32 header layout and HAL include check passed
+C1-0266 Rev A1.4 board objects
+text	   data	    bss	    dec	    hex	filename
+    344	      0	      0	    344	    158	c1_0266.o
+    466	      0	      0	    466	    1d2	c1_pixels.o
+CW32L010 library compile checks: digitalsign, gpio, spi, rtc, pwr, sysctrl
+Relocatable link passed. Runtime symbols: __aeabi_idiv, __aeabi_idivmod, memcpy, memset
+text	   data	    bss	    dec	    hex	filename
+   3593	      0	      0	   3593	    e09	check_app.rel
+Verified Arm v6S-M / Thumb-1 archive: libpixel_hourglass.a
+C1-0266 runtime link passed, no unresolved symbols
+text	   data	    bss	    dec	    hex	filename
+   4909	      0	      0	   4909	   132d	check_c1_0266.rel
+No boot image, no USB or device access.
+Exit 0
+
+python -B tools/build_arm.py --bringup
+In file included from build\cw32\sdk\Libraries\inc/cw32l010_rtc.h:37,
+                 from build\cw32\sdk\Libraries\src\cw32l010_rtc.c:28:
+build\cw32\sdk\Libraries\src\cw32l010_rtc.c: In function 'RTC_AWT_PSC_set':
+build\cw32\sdk\Libraries\inc/cw32l010_rtc.h:227:66: warning: comparison is always true due to limited range of data type [-Wtype-limits]
+  227 | #define IS_RTC_AWT_PSC1(val)                    ((uint32_t)(val) <= 0x000000FFUL)
+      |                                                                  ^~
+build\cw32\sdk\Libraries\inc/base_types.h:121:34: note: in definition of macro 'assert_param'
+  121 |     #define assert_param(expr) ((expr) ? (void)0U : assert_failed((uint8_t *)__FILE__, __LINE__))
+      |                                  ^~~~
+build\cw32\sdk\Libraries\src\cw32l010_rtc.c:765:18: note: in expansion of macro 'IS_RTC_AWT_PSC1'
+  765 |     assert_param(IS_RTC_AWT_PSC1(PSC1A));
+      |                  ^~~~~~~~~~~~~~~
+arm-none-eabi-gcc.exe (Arm GNU Toolchain 14.3.Rel1 (Build arm-14.174)) 14.3.1 20250623
+Application objects only (bytes, before linking)
+text	   data	    bss	    dec	    hex	filename
+    464	      0	      0	    464	    1d0	core.o
+    426	      0	      0	    426	    1aa	font.o
+    386	      0	      0	    386	    182	hourglass.o
+    778	      0	      0	    778	    30a	refresh.o
+   1055	      0	      0	   1055	    41f	ui.o
+    484	      0	      0	    484	    1e4	app.o
+CW32 header layout and HAL include check passed
+Local waveform SHA-256: 43b34f2e116cd516d2fb5ed1419ad6fd84e8f2265a13848581d96997d1d0854b
+Local waveform SHA-256: c3ed760e71325cef23c52a4115c8ff4023f5e6763be42f77075db60b5ce16b20
+C1-0266 Rev A1.4 board objects
+text	   data	    bss	    dec	    hex	filename
+    344	      0	      0	    344	    158	c1_0266.o
+    466	      0	      0	    466	    1d2	c1_pixels.o
+   2415	      0	      0	   2415	    96f	c1_panel.o
+CW32L010 library compile checks: digitalsign, gpio, spi, rtc, pwr, sysctrl
+Relocatable link passed. Runtime symbols: __aeabi_idiv, __aeabi_idivmod, memcpy, memset
+text	   data	    bss	    dec	    hex	filename
+   3593	      0	      0	   3593	    e09	check_app.rel
+Verified Arm v6S-M / Thumb-1 archive: libpixel_hourglass.a
+C1-0266 runtime link passed, no unresolved symbols
+text	   data	    bss	    dec	    hex	filename
+   7364	      0	      0	   7364	   1cc4	check_c1_panel.rel
+text	   data	    bss	    dec	    hex	filename
+   8068	      8	    384	   8460	   210c	c1-retained-rtc.pending.elf
+48 vectors verified, stack headroom before runtime: 3704
+Bench ELF only: c1-retained-rtc.elf (retained RTC required). No USB access.
+Exit 0
+
+node tests/run.cjs --optimized --c1-pixels
+PASS 1449 native frame comparisons, 1152 minute updates, bounds and capacity
+Exit 0
+
+ELF and input integrity
+Bench ELF SHA-256 041a3e35935a757c19905fd5cde5a680b2680ebe65e2673e95563e70b2fd19ce
+Type:                              EXEC (Executable file)
+Machine:                           ARM
+Entry point address:               0x175
+LOAD           0x001000 0x00000000 0x00000000 0x01f84 0x01f84 R E 0x1000
+LOAD           0x003000 0x20000000 0x00001f84 0x00008 0x00188 RW  0x1000
+00000000 000000c0 R c1_vectors
+000000d8 00000018 T SysTick_Handler
+00000174 00000188 T Reset_Handler
+00000354 0000003c T RTC_IRQHandler
+00001b73 00000230 t c1_wave
+00001f84 A __data_load
+20000008 00000004 B c1_diagnostic
+20000018 00000108 b panel
+20000120 00000068 b app
+20000188 B __bss_end
+20001000 R __stack_top
+Waveform source vs linked ELF match, 560 bytes
+Original pair unchanged, both = 0f92f36672594320223d3a23815bd04f864b1163875ef61d41a2460bd0c80c71
+SWD snapshot 7a21339e579dc01cbb85a786ad4bfef89a2c312b4e6e068c81ee3162d70ca724
+Sources:
+c1_0266.c a1e6d99870e02ebb30a45ff7897b2d3ecfb016fc93cf0566893bcd92efbbb43f
+c1_0266.h 1bb485b7c5d204fdaa56e37044b83f13d95f690a508124fa88a4a5e2dddd1141
+c1_0266.ld 9d30385ff5e38393680b18c2594cb89aaf24a368ffe00005b66d5771eb06fd7c
+c1_bringup.c 3e48b582cb94b98e6feca430023822b7fd7144ebc484c3ed7b24fefaff4e8b38
+c1_panel.c c3523db3647cb29a364dedf07e7fecb7abc01d823f65f7f6c7dbcd12f4caf7d4
+c1_panel.h 925807bc66994f33e90a9c84c1c960597ed97abe9199a56fe976941d965a162d
+c1_pixels.c e4c52423f11850e91b55400f4c149005429d42052ab9fa09163b9da8a382f5f8
+c1_pixels.h 072d38defa49077f45c0a3199baf212677f53c1cef5433e8783ad0b43ce3bfc6
+build_arm.py fcaf773e82566f9277c04a96c4dc402706ef64a9e130c1d0988a76587a96909f
+c1_snapshot.py 7d9fc529cf2d298dd3b7ff1d26747e1439a6f6072dc406feb914afb44ab41a8c
+c1_waveforms.py fd5fa9b353d8565636eb411326dcf47a454d77f0aa71f8b81800e5d2c969a29b
+dap_info_windows.py 4962414ef352ecc4635a32dfa4a9dfe401b3ce39631395d5fa9bbe9180d17120
+Exit 0
+
+ELF span vs original
+ELF occupied bytes 8076 last inclusive 0x1f8b
+Main pages touched by ELF [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]
+Different pages in covered range [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]
+Uncovered tail in last page 116 bytes; factory tail nonblank: True
+Bytes occupied in security word region by candidate 0
+Backup ZIP hash still matches
+NO device access or programming.
+Exit 0

@@ -1,0 +1,13 @@
+{"beijing": "2026-12-27T13:53:44.449079+08:00", "event": "probe", "info": {"product": "CMSIS-DAP_LU", "interface": "C251:F001 MI_02 HID", "protocol": "1.0", "capabilities": {"raw": "03", "swd": true, "jtag": true}, "packet_bytes": 64, "packet_count": 32, "firmware": null}, "requested_hz": 100000, "retries": 0}
+{"beijing": "2026-12-27T13:53:44.463910+08:00", "event": "dp_id", "value": "0xbc11477"}
+{"beijing": "2026-12-27T13:53:44.471793+08:00", "event": "dp_status", "value": "0x40"}
+{"beijing": "2026-12-27T13:53:44.476827+08:00", "event": "power_requested"}
+{"beijing": "2026-12-27T13:53:44.490834+08:00", "event": "ap_idr", "value": "0x4770031"}
+{"beijing": "2026-12-27T13:53:44.495841+08:00", "event": "ap_cfg", "value": "0x0"}
+{"beijing": "2026-12-27T13:53:44.762802+08:00", "event": "early", "model": "CW32L010F8U6", "raw": [5, 4000, 830324, 0], "reset": "0x1", "apben2": "0x102"}
+{"beijing": "2026-12-27T13:53:50.102891+08:00", "event": "image", "sha256": "8475e146bfcd3eb72926602d107ddc6e4dc2e28aa27e82d9575d1d17cbe4bbbe"}
+{"beijing": "2026-12-27T13:53:50.455909+08:00", "event": "sysctrl", "0x0": "0x0", "0x4": "0x11", "0x8": "0xc00", "0xc": "0x0", "0x24": "0x1c0a24", "0x30": "0x30", "0x34": "0x102", "0x38": "0x0", "0x3c": "0x0", "0x40": "0x7f", "0x44": "0xff", "0x48": "0x3ff", "0x4c": "0x1"}
+{"beijing": "2026-12-27T13:53:50.715804+08:00", "event": "rtc", "0x0": "0x0", "0x4": "0x0", "0x8": "0x0", "0xc": "0x0", "0x14": "0x1261221", "0x18": "0x291817", "0x30": "0x0", "0x34": "0x0", "0x40": "0x3fff", "0x44": "0x0"}
+{"beijing": "2026-12-27T13:53:50.793840+08:00", "event": "lvd", "0x0": "0x0", "0x4": "0x0", "0x8": "0x0"}
+{"beijing": "2026-12-27T13:53:51.079894+08:00", "event": "gpioa", "0x0": "0x183", "0x4": "0x0", "0x8": "0x0", "0xc": "0x0", "0x10": "0x0", "0x14": "0x0", "0x18": "0x3300000", "0x1c": "0x181", "0x20": "0x0", "0x24": "0x0", "0x50": "0x188"}
+{"beijing": "2026-12-27T13:53:57.123659+08:00", "event": "stopped", "error": "HID query timed out. No retry."}

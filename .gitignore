@@ -1,0 +1,33 @@
+# ---- 本机生成物（不上传） ----
+/build/
+*.exe
+*.dll
+*.o
+*.obj
+*.map
+*.pyc
+__pycache__/
+.pytest_cache/
+.mypy_cache/
+.venv/
+venv/
+
+# ---- 终端/编辑器 ----
+.vscode/
+.idea/
+*.swp
+*~
+
+# ---- 操作系统 ----
+Thumbs.db
+Desktop.ini
+.DS_Store
+
+# ---- 敏感/隐私（不上传） ----
+# 含个人信息的购买截图、商家回复截图
+docs/references/*purchase*.png
+docs/references/*vendor*.png
+docs/references/*buy*.png
+
+# ---- 保留 ----
+# firmware/ tools/ tests/ prototype/ docs/ Photos/ backup/README.md

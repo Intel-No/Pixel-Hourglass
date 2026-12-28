@@ -1,0 +1,11 @@
+{"time": "2026-12-16T21:45:18.159209+09:00", "event": "probe", "info": {"product": "CMSIS-DAP_LU", "interface": "C251:F001 MI_02 HID", "protocol": "1.0", "capabilities": {"raw": "03", "swd": true, "jtag": true}, "packet_bytes": 64, "packet_count": 32, "firmware": null}, "requested_hz": 100000, "retries": 0}
+{"time": "2026-12-16T21:45:18.173818+09:00", "event": "dp_id", "value": "0xbc11477"}
+{"time": "2026-12-16T21:45:18.181852+09:00", "event": "dp_status", "value": "0x40"}
+{"time": "2026-12-16T21:45:18.186866+09:00", "event": "power_requested"}
+{"time": "2026-12-16T21:45:18.199828+09:00", "event": "ap_idr", "value": "0x4770031"}
+{"time": "2026-12-16T21:45:18.204866+09:00", "event": "ap_cfg", "value": "0x0"}
+{"time": "2026-12-16T21:45:23.218122+09:00", "event": "matched", "model": "CW32L010F8U6", "load": "da2bb7543e5cf8431945319f55a04a5c9748510722942c772fe575927b9005be"}
+{"time": "2026-12-16T21:45:23.376837+09:00", "event": "configuration", "cr0": "0x8b", "cr1": "0x0", "prescale": "0x3fff", "ier": "0x40", "lse": "0x1c0a24", "sys1": "0x11", "sys2": "0xc00"}
+{"time": "2026-12-16T21:45:23.675922+09:00", "event": "gesture", "rtc": "2026-12-16T20:45:23+08:00", "diag": 5, "editor": "0x0", "pending_key": 0, "mode": 2, "stage": 6, "visible": 0, "level": 12, "last_success": [2026, 12, 16, 20, 44], "pending": [2026, 12, 16, 20, 45], "state": 3, "fault": 2, "since_ms": 29041}
+{"time": "2026-12-16T21:45:23.680833+09:00", "event": "power_request_released"}
+{"time": "2026-12-16T21:45:23.682857+09:00", "event": "disconnected"}

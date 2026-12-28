@@ -1,0 +1,11 @@
+{"time": "2026-12-16T21:21:10.312240+09:00", "event": "probe", "info": {"product": "CMSIS-DAP_LU", "interface": "C251:F001 MI_02 HID", "protocol": "1.0", "capabilities": {"raw": "03", "swd": true, "jtag": true}, "packet_bytes": 64, "packet_count": 32, "firmware": null}, "requested_hz": 100000, "retries": 0}
+{"time": "2026-12-16T21:21:10.327838+09:00", "event": "dp_id", "value": "0xbc11477"}
+{"time": "2026-12-16T21:21:10.335793+09:00", "event": "dp_status", "value": "0x40"}
+{"time": "2026-12-16T21:21:10.340799+09:00", "event": "power_requested"}
+{"time": "2026-12-16T21:21:10.353793+09:00", "event": "ap_idr", "value": "0x4770031"}
+{"time": "2026-12-16T21:21:10.358914+09:00", "event": "ap_cfg", "value": "0x0"}
+{"time": "2026-12-16T21:21:14.401954+09:00", "event": "matched", "model": "CW32L010F8U6", "flash8192": "de350ca4491b2bd1c4f06d3633ef0d4dc41df6f29604f79f17bf59fa15e6dd13"}
+{"time": "2026-12-16T21:21:14.614809+09:00", "event": "startup", "diag": 2, "tick": 1, "elapsed": 2000, "minute": 0, "editor": "0x0", "edge": 0, "queued": 0, "first": 2, "last": 2, "saving": 0, "hz": 4000000}
+{"time": "2026-12-16T21:21:14.758833+09:00", "event": "clocks", "sys0": "0x0", "sys1": "0x1", "sys2": "0xc00", "LSE": "0xa22", "AHBEN": "0x30", "APBEN2": "0x102", "APBEN1": "0x0", "resetflag": "0x1"}
+{"time": "2026-12-16T21:21:14.929816+09:00", "event": "power_request_released"}
+{"time": "2026-12-16T21:21:14.931843+09:00", "event": "stopped", "error": "TypeError"}

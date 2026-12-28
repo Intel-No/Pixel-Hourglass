@@ -1,0 +1,14 @@
+{"time": "2026-12-15T20:09:24.767076+09:00", "event": "probe", "info": {"product": "CMSIS-DAP_LU", "interface": "C251:F001 MI_02 HID", "protocol": "1.0", "capabilities": {"raw": "03", "swd": true, "jtag": true}, "packet_bytes": 64, "packet_count": 32, "firmware": null}, "requested_hz": 100000, "retries": 0}
+{"time": "2026-12-15T20:09:24.782408+09:00", "event": "dp_id", "value": "0xbc11477"}
+{"time": "2026-12-15T20:09:24.790414+09:00", "event": "dp_status", "value": "0x40"}
+{"time": "2026-12-15T20:09:24.795446+09:00", "event": "power_requested"}
+{"time": "2026-12-15T20:09:24.808372+09:00", "event": "ap_idr", "value": "0x4770031"}
+{"time": "2026-12-15T20:09:24.813438+09:00", "event": "ap_cfg", "value": "0x0"}
+{"time": "2026-12-15T20:09:28.857510+09:00", "event": "match", "model": "CW32L010F8U6", "sha256_8192": "f197c835a540e9608ea0d3247986f4eb40dfdc24ac71554d914cea09a6f383db"}
+{"time": "2026-12-15T20:09:29.394438+09:00", "event": "context", "r4": "0x20000008", "r13": "0x20000fa8", "r15": "0xcc", "r16": "0x41000000", "r20": "0x1"}
+{"time": "2026-12-15T20:09:29.520388+09:00", "event": "pc_verified", "pc": "0x196"}
+{"time": "2026-12-15T20:09:29.556353+09:00", "event": "released", "check_started": true}
+{"time": "2026-12-15T20:09:32.676403+09:00", "event": "sample", "diagnostic": 3, "elapsed_ms": 2526, "last_success": [2027, 1, 1, 20, 43], "pending": [2027, 1, 1, 20, 43], "state": 0, "fault": 1}
+{"time": "2026-12-15T20:09:32.676781+09:00", "event": "runtime_stop", "diagnostic": 3}
+{"time": "2026-12-15T20:09:32.682446+09:00", "event": "power_request_released"}
+{"time": "2026-12-15T20:09:32.684375+09:00", "event": "disconnected"}

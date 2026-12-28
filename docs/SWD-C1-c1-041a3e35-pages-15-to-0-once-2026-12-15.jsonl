@@ -1,0 +1,81 @@
+{"time": "2026-12-15T00:46:48.175523+09:00", "event": "probe", "info": {"product": "CMSIS-DAP_LU", "interface": "C251:F001 MI_02 HID", "protocol": "1.0", "capabilities": {"raw": "03", "swd": true, "jtag": true}, "packet_bytes": 64, "packet_count": 32, "firmware": null}, "requested_hz": 100000, "retries": 0}
+{"time": "2026-12-15T00:46:48.190520+09:00", "event": "dp_id", "value": "0xbc11477"}
+{"time": "2026-12-15T00:46:48.198905+09:00", "event": "dp_status", "value": "0x40"}
+{"time": "2026-12-15T00:46:48.203544+09:00", "event": "power_requested"}
+{"time": "2026-12-15T00:46:48.220503+09:00", "event": "ap_idr", "value": "0x4770031"}
+{"time": "2026-12-15T00:46:48.225520+09:00", "event": "ap_cfg", "value": "0x0"}
+{"time": "2026-12-15T00:46:48.357494+09:00", "event": "identity", "model": "CW32L010F8U6"}
+{"time": "2026-12-15T00:46:48.455581+09:00", "event": "SYSCTRL", "CR0": "0x0", "CR1": "0x151", "CR2": "0xc08", "AHBEN": "0x30", "APBEN2": "0x112", "APBEN1": "0x0"}
+{"time": "2026-12-15T00:46:48.546447+09:00", "event": "GPIOA", "DIR": "0x183", "PUR": "0x0", "AFRL": "0x3300000", "ANALOG": "0x1ff", "IDR": "0x180"}
+{"time": "2026-12-15T00:46:48.637436+09:00", "event": "GPIOB", "DIR": "0xff", "PUR": "0x8c", "AFRL": "0x0", "ANALOG": "0x73", "IDR": "0x8c"}
+{"time": "2026-12-15T00:46:48.702460+09:00", "event": "RTC", "CR0": "0x8b", "CR1": "0x0", "PSC": "0x3fff"}
+{"time": "2026-12-15T00:46:48.702634+09:00", "event": "SPI", "skipped": "clock off"}
+{"time": "2026-12-15T00:46:48.754447+09:00", "event": "debug", "SYSCTRL_DEBUG": "0x7e7", "DHCSR": "0x40000", "DEMCR": "0x0", "VTOR": "0x0"}
+{"time": "2026-12-15T00:46:48.832451+09:00", "event": "iwdt", "CR": "0x27", "ARR": "0x9c", "SR": "0x0", "WINR": "0xfff", "CNT": "0x9c"}
+{"time": "2026-12-15T00:46:48.833998+09:00", "event": "files", "factory": "0f92f36672594320223d3a23815bd04f864b1163875ef61d41a2460bd0c80c71", "elf": "041a3e35935a757c19905fd5cde5a680b2680ebe65e2673e95563e70b2fd19ce", "writer": "0456aec2a3c61734ff84f8478f18172b767b19d381e6cf373dfd4d6fad55bc7f", "expected": "652a86846f155a8eade61ed874befd387029442b5469b8b49070d6e31e5edb79"}
+{"time": "2026-12-15T00:46:49.365489+09:00", "event": "halted"}
+{"time": "2026-12-15T00:46:49.844486+09:00", "event": "ahben_before", "value": "0x30"}
+{"time": "2026-12-15T00:46:49.926479+09:00", "event": "ahben_enable_verified", "value": "0x32"}
+{"time": "2026-12-15T00:46:54.441553+09:00", "event": "factory_match", "bytes_checked": 9216, "level": 0, "tail116": "b12a487e4b523fd983c646ac1ce6728504dbe210d89693696981bb17108a9ef4"}
+{"time": "2026-12-15T00:46:55.454483+09:00", "event": "context", "pc": "0x5738", "xpsr": "0x1000000", "special": "0x0"}
+{"time": "2026-12-15T00:46:57.188572+09:00", "event": "writer_stop", "page": 16, "pc": "0x200000fe", "result": 165}
+{"time": "2026-12-15T00:46:57.305577+09:00", "event": "handshake_verified"}
+{"time": "2026-12-15T00:46:58.271557+09:00", "event": "page_submit", "page": 15, "sha256": "bb287512e87dec49b782eda3e4f2b282c8de84573b7ab05e25f85fbd556ad21e"}
+{"time": "2026-12-15T00:46:58.453454+09:00", "event": "writer_stop", "page": 15, "pc": "0x200000fe", "result": 165}
+{"time": "2026-12-15T00:46:58.832569+09:00", "event": "page_verified", "page": 15, "locked": true}
+{"time": "2026-12-15T00:46:59.803496+09:00", "event": "page_submit", "page": 14, "sha256": "d2a627a62de4a4bb3a3d0955f1c53fc4a10c996fe4ad40c2ad547dc04f92f3ae"}
+{"time": "2026-12-15T00:46:59.985451+09:00", "event": "writer_stop", "page": 14, "pc": "0x200000fe", "result": 165}
+{"time": "2026-12-15T00:47:00.364538+09:00", "event": "page_verified", "page": 14, "locked": true}
+{"time": "2026-12-15T00:47:01.335527+09:00", "event": "page_submit", "page": 13, "sha256": "54539f349c3e98fe94bc35a8d4dce806a755ca40fd5bc414822334cadd671be9"}
+{"time": "2026-12-15T00:47:01.517471+09:00", "event": "writer_stop", "page": 13, "pc": "0x200000fe", "result": 165}
+{"time": "2026-12-15T00:47:01.896507+09:00", "event": "page_verified", "page": 13, "locked": true}
+{"time": "2026-12-15T00:47:02.867472+09:00", "event": "page_submit", "page": 12, "sha256": "0d73a4fe25b404d7109b4ad6f3e0f47ac34d57bce4ab1f7a1caf8a600e72169c"}
+{"time": "2026-12-15T00:47:03.049476+09:00", "event": "writer_stop", "page": 12, "pc": "0x200000fe", "result": 165}
+{"time": "2026-12-15T00:47:03.428460+09:00", "event": "page_verified", "page": 12, "locked": true}
+{"time": "2026-12-15T00:47:04.399490+09:00", "event": "page_submit", "page": 11, "sha256": "735c410cbb32aed97f6cb641c10cf6baea200866667a25e668affa7d28ebb2bf"}
+{"time": "2026-12-15T00:47:04.581504+09:00", "event": "writer_stop", "page": 11, "pc": "0x200000fe", "result": 165}
+{"time": "2026-12-15T00:47:04.960535+09:00", "event": "page_verified", "page": 11, "locked": true}
+{"time": "2026-12-15T00:47:05.931524+09:00", "event": "page_submit", "page": 10, "sha256": "3f83e14e32e6106379cb89e0258d75f4fe18ab648322e5498eb05d095987bc25"}
+{"time": "2026-12-15T00:47:06.113481+09:00", "event": "writer_stop", "page": 10, "pc": "0x200000fe", "result": 165}
+{"time": "2026-12-15T00:47:06.492491+09:00", "event": "page_verified", "page": 10, "locked": true}
+{"time": "2026-12-15T00:47:07.464527+09:00", "event": "page_submit", "page": 9, "sha256": "8f4513c3c0a4e123f5c549c0afb3c0d94007ab9ace5736998ed89fe613084034"}
+{"time": "2026-12-15T00:47:07.646490+09:00", "event": "writer_stop", "page": 9, "pc": "0x200000fe", "result": 165}
+{"time": "2026-12-15T00:47:08.025629+09:00", "event": "page_verified", "page": 9, "locked": true}
+{"time": "2026-12-15T00:47:08.996494+09:00", "event": "page_submit", "page": 8, "sha256": "06e58be4fc12b17f70b30af0673fa54632ea2b2f006c5378d33c0c3f5fb6cf2f"}
+{"time": "2026-12-15T00:47:09.178456+09:00", "event": "writer_stop", "page": 8, "pc": "0x200000fe", "result": 165}
+{"time": "2026-12-15T00:47:09.557581+09:00", "event": "page_verified", "page": 8, "locked": true}
+{"time": "2026-12-15T00:47:10.528506+09:00", "event": "page_submit", "page": 7, "sha256": "1793855e94ce4f0f7c28858afbd905ddc443dd37ad381ad225ac08363a8236a2"}
+{"time": "2026-12-15T00:47:10.710521+09:00", "event": "writer_stop", "page": 7, "pc": "0x200000fe", "result": 165}
+{"time": "2026-12-15T00:47:11.089509+09:00", "event": "page_verified", "page": 7, "locked": true}
+{"time": "2026-12-15T00:47:12.060440+09:00", "event": "page_submit", "page": 6, "sha256": "8ce7ee2b05de2738afa0caf5fbfd96bb7b376b4a35a82d0b45a4265d7feabe3e"}
+{"time": "2026-12-15T00:47:12.242455+09:00", "event": "writer_stop", "page": 6, "pc": "0x200000fe", "result": 165}
+{"time": "2026-12-15T00:47:12.621485+09:00", "event": "page_verified", "page": 6, "locked": true}
+{"time": "2026-12-15T00:47:13.593524+09:00", "event": "page_submit", "page": 5, "sha256": "38a8074bf8d392ecf40ef56a644569ee7d5f5434f7abf04646aa6afa943386ac"}
+{"time": "2026-12-15T00:47:13.775428+09:00", "event": "writer_stop", "page": 5, "pc": "0x200000fe", "result": 165}
+{"time": "2026-12-15T00:47:14.154450+09:00", "event": "page_verified", "page": 5, "locked": true}
+{"time": "2026-12-15T00:47:15.125553+09:00", "event": "page_submit", "page": 4, "sha256": "44cb9f1dbbb9c9ce429354fabd73182d79ba08e2988cfe9e518e3c8a7b9b5654"}
+{"time": "2026-12-15T00:47:15.307463+09:00", "event": "writer_stop", "page": 4, "pc": "0x200000fe", "result": 165}
+{"time": "2026-12-15T00:47:15.686473+09:00", "event": "page_verified", "page": 4, "locked": true}
+{"time": "2026-12-15T00:47:16.657500+09:00", "event": "page_submit", "page": 3, "sha256": "c2779f54a021a4ba23596ab338416e4a7da2044cec0cd367bb9f33bfb6eb7f3a"}
+{"time": "2026-12-15T00:47:16.839535+09:00", "event": "writer_stop", "page": 3, "pc": "0x200000fe", "result": 165}
+{"time": "2026-12-15T00:47:17.218470+09:00", "event": "page_verified", "page": 3, "locked": true}
+{"time": "2026-12-15T00:47:18.189520+09:00", "event": "page_submit", "page": 2, "sha256": "2dbba649f3031dc2ba6486b24190d8adffc56ef6f61b299161693d3d90519c32"}
+{"time": "2026-12-15T00:47:18.371510+09:00", "event": "writer_stop", "page": 2, "pc": "0x200000fe", "result": 165}
+{"time": "2026-12-15T00:47:18.750498+09:00", "event": "page_verified", "page": 2, "locked": true}
+{"time": "2026-12-15T00:47:19.721598+09:00", "event": "page_submit", "page": 1, "sha256": "73ca6cfe938d04ba54c9aa6c4b73447640ee8c4064cb9c8be0ebfc171da3c66f"}
+{"time": "2026-12-15T00:47:19.903470+09:00", "event": "writer_stop", "page": 1, "pc": "0x200000fe", "result": 165}
+{"time": "2026-12-15T00:47:20.282473+09:00", "event": "page_verified", "page": 1, "locked": true}
+{"time": "2026-12-15T00:47:21.253484+09:00", "event": "page_submit", "page": 0, "sha256": "b70d054de71a021c32a89dc97940616fd7e261f58b7ea277a3591fab98303739"}
+{"time": "2026-12-15T00:47:21.435424+09:00", "event": "writer_stop", "page": 0, "pc": "0x200000fe", "result": 165}
+{"time": "2026-12-15T00:47:21.814505+09:00", "event": "page_verified", "page": 0, "locked": true}
+{"time": "2026-12-15T00:47:29.752678+09:00", "event": "readback", "size": 16384}
+{"time": "2026-12-15T00:47:37.512460+09:00", "event": "readback", "size": 32768}
+{"time": "2026-12-15T00:47:45.272540+09:00", "event": "readback", "size": 49152}
+{"time": "2026-12-15T00:47:53.095030+09:00", "event": "readback", "size": 65536}
+{"time": "2026-12-15T00:47:53.096209+09:00", "event": "image_verified", "sha256": "652a86846f155a8eade61ed874befd387029442b5469b8b49070d6e31e5edb79", "tail116": "b12a487e4b523fd983c646ac1ce6728504dbe210d89693696981bb17108a9ef4", "original_from": 8076, "unchanged_bytes": 57460}
+{"time": "2026-12-15T00:47:53.318799+09:00", "event": "ahben_restore_verified", "value": "0x30"}
+{"time": "2026-12-15T00:47:53.632458+09:00", "event": "sysresetreq_submit"}
+{"time": "2026-12-15T00:47:54.388999+09:00", "event": "after_reset", "dhcsr": "0x3000000"}
+{"time": "2026-12-15T00:48:02.512573+09:00", "event": "running_sample", "dhcsr": "0x1000000", "system_hz": 4000000, "diagnostic": 2, "minute_event": 0, "tick_ms": 0, "elapsed_ms": 0, "last_success": [0, 0, 0, 0, 0], "pending": [0, 0, 0, 0, 0], "state": 0, "fault": 0}
+{"time": "2026-12-15T00:48:02.517518+09:00", "event": "power_request_released"}
+{"time": "2026-12-15T00:48:02.519452+09:00", "event": "disconnected"}

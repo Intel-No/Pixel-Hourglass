@@ -1,0 +1,13 @@
+{"beijing": "2026-12-27T15:28:22.312755+08:00", "event": "probe", "info": {"product": "CMSIS-DAP_LU", "interface": "C251:F001 MI_02 HID", "protocol": "1.0", "capabilities": {"raw": "03", "swd": true, "jtag": true}, "packet_bytes": 64, "packet_count": 32, "firmware": null}, "requested_hz": 100000, "retries": 0, "boundary": false}
+{"beijing": "2026-12-27T15:28:22.327393+08:00", "event": "dp_id", "value": "0xbc11477"}
+{"beijing": "2026-12-27T15:28:22.335320+08:00", "event": "dp_status", "value": "0x40"}
+{"beijing": "2026-12-27T15:28:22.340311+08:00", "event": "power_requested"}
+{"beijing": "2026-12-27T15:28:22.354377+08:00", "event": "ap_idr", "value": "0x4770031"}
+{"beijing": "2026-12-27T15:28:22.359323+08:00", "event": "ap_cfg", "value": "0x0"}
+{"beijing": "2026-12-27T15:28:22.626356+08:00", "event": "early", "model": "CW32L010F8U6", "raw": [0, 1, 252, 0], "reset": "0x1", "apben2": "0x102"}
+{"beijing": "2026-12-27T15:28:27.966404+08:00", "event": "image", "sha256": "00c870c6c2c498e95891db76f00c453d9dba82a679a65e6096d21db3909d7f19"}
+{"beijing": "2026-12-27T15:28:28.621371+08:00", "event": "sample", "last_success": [0, 0, 0, 0, 0], "pending": [2026, 12, 27, 15, 27], "state": 2, "fault": 0, "since_ms": 261, "diag": 3, "tick": 1, "elapsed_ms": 5718, "minute": 0, "nvic_enable": "0x40", "nvic_pending": "0x0", "reset": "0x1", "lse": "0x1c0a24", "editor": "0x106", "saving": 0, "rtc_check": 0, "spi": true, "wait_entry": "0x1fd", "panel_status": "0xb81", "stage": 6, "mode": 2, "command": "0x4", "wait_ms": 324, "failures": 0, "failed_stage": 0, "recoveries": 0, "failed_at": 0, "reset_phase": 0, "clock": ["0x0", "0x0", "0x0", "0x3fff"], "stopped_calendar": ["0x261227", "0x232731", "0x261227", "0x232731"]}
+{"beijing": "2026-12-27T15:28:34.262264+08:00", "event": "sample", "last_success": [0, 0, 0, 0, 0], "pending": [2026, 12, 27, 15, 27], "state": 3, "fault": 2, "since_ms": 261, "diag": 5, "tick": 4000, "elapsed_ms": 10324, "minute": 0, "nvic_enable": "0x40", "nvic_pending": "0x0", "reset": "0x1", "lse": "0x1c0a24", "editor": "0x106", "saving": 0, "rtc_check": 0, "spi": false, "wait_entry": "0x1fd", "panel_status": "0xb81", "stage": 6, "mode": 2, "command": "0x4", "wait_ms": 324, "failures": 1, "failed_stage": 6, "recoveries": 0, "failed_at": 10324, "reset_phase": 0, "clock": ["0x0", "0x0", "0x0", "0x3fff"], "stopped_calendar": ["0x261227", "0x232731", "0x261227", "0x232731"]}
+{"beijing": "2026-12-27T15:28:34.262350+08:00", "event": "clock_stopped"}
+{"beijing": "2026-12-27T15:28:34.267368+08:00", "event": "power_request_released"}
+{"beijing": "2026-12-27T15:28:34.269393+08:00", "event": "disconnected"}

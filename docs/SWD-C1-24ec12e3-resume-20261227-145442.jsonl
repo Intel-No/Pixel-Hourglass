@@ -1,0 +1,16 @@
+{"beijing": "2026-12-27T14:54:42.807433+08:00", "event": "probe", "info": {"product": "CMSIS-DAP_LU", "interface": "C251:F001 MI_02 HID", "protocol": "1.0", "capabilities": {"raw": "03", "swd": true, "jtag": true}, "packet_bytes": 64, "packet_count": 32, "firmware": null}, "requested_hz": 100000, "retries": 0}
+{"beijing": "2026-12-27T14:54:42.821876+08:00", "event": "dp_id", "value": "0xbc11477"}
+{"beijing": "2026-12-27T14:54:42.829906+08:00", "event": "dp_status", "value": "0xf0000040"}
+{"beijing": "2026-12-27T14:54:42.842913+08:00", "event": "ap_idr", "value": "0x4770031"}
+{"beijing": "2026-12-27T14:54:42.848901+08:00", "event": "ap_cfg", "value": "0x0"}
+{"beijing": "2026-12-27T14:54:43.110874+08:00", "event": "early", "model": "CW32L010F8U6", "raw": [5, 4000, 122324, 0], "reset": "0x1", "apben2": "0x102"}
+{"beijing": "2026-12-27T14:54:48.451940+08:00", "event": "image", "sha256": "00c870c6c2c498e95891db76f00c453d9dba82a679a65e6096d21db3909d7f19"}
+{"beijing": "2026-12-27T14:54:48.484985+08:00", "event": "target", "beijing_target": "2026-12-27T14:55:01+08:00", "date": "0x261227", "clock": "0x145501"}
+{"beijing": "2026-12-27T14:55:01.000725+08:00", "event": "clock_submit", "target": "2026-12-27T14:55:01+08:00"}
+{"beijing": "2026-12-27T14:55:01.049071+08:00", "event": "rtc_lock_sent"}
+{"beijing": "2026-12-27T14:55:01.192893+08:00", "event": "configuration", "cr0": "0x8b", "cr1": "0x0", "prescale": "0x3fff", "ier": "0x40", "lse": "0x1c0a24", "sys1": "0x11", "sys2": "0xc00"}
+{"beijing": "2026-12-27T14:55:01.300984+08:00", "event": "readback", "rtc": "2026-12-27T14:55:01+08:00"}
+{"beijing": "2026-12-27T14:55:01.329034+08:00", "event": "sysresetreq_submit"}
+{"beijing": "2026-12-27T14:55:02.152951+08:00", "event": "after_reset", "dhcsr": "0x3000000"}
+{"beijing": "2026-12-27T14:55:07.297042+08:00", "event": "configuration", "cr0": "0x8b", "cr1": "0x0", "prescale": "0x3fff", "ier": "0x40", "lse": "0x1c0a24", "sys1": "0x11", "sys2": "0xc00"}
+{"beijing": "2026-12-27T14:55:07.299023+08:00", "event": "disconnected"}

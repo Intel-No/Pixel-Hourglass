@@ -1,0 +1,9 @@
+{"beijing": "2026-12-27T14:46:20.816738+08:00", "event": "probe", "info": {"product": "CMSIS-DAP_LU", "interface": "C251:F001 MI_02 HID", "protocol": "1.0", "capabilities": {"raw": "03", "swd": true, "jtag": true}, "packet_bytes": 64, "packet_count": 32, "firmware": null}, "requested_hz": 100000, "retries": 0}
+{"beijing": "2026-12-27T14:46:20.831319+08:00", "event": "dp_id", "value": "0xbc11477"}
+{"beijing": "2026-12-27T14:46:20.839278+08:00", "event": "dp_status", "value": "0x40"}
+{"beijing": "2026-12-27T14:46:20.844404+08:00", "event": "power_requested"}
+{"beijing": "2026-12-27T14:46:20.858269+08:00", "event": "ap_idr", "value": "0x4770031"}
+{"beijing": "2026-12-27T14:46:20.863288+08:00", "event": "ap_cfg", "value": "0x0"}
+{"beijing": "2026-12-27T14:46:20.896445+08:00", "event": "files", "previous": "d66ca292e4d34fc994feb9ff7abaadda8ed34ce4d182535f0f63ffba4746b0a2", "elf": "268c2265f5507fe64804ac1664e6f7b87a7d8d80a438faa0179c94faef6b34a5", "writer": "5cc1fe0c44986b09f12da5c60ab88a945c3bc0eb5ad1a945f402a58c0a76556f", "expected": "49a055e9a4d456877db96d2355c2368bf741fe57474f54930971d5f292bfae85", "plan": [10, 9]}
+{"beijing": "2026-12-27T14:46:20.901313+08:00", "event": "power_request_released"}
+{"beijing": "2026-12-27T14:46:20.903307+08:00", "event": "stopped", "error": "name 'inspect' is not defined"}

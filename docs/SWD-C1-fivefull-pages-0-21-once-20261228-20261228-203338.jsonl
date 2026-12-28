@@ -1,0 +1,22 @@
+{"beijing": "2026-12-28T20:33:38.272290+08:00", "event": "probe", "info": {"product": "CMSIS-DAP_LU", "interface": "C251:F001 MI_02 HID", "protocol": "1.0", "capabilities": {"raw": "03", "swd": true, "jtag": true}, "packet_bytes": 64, "packet_count": 32, "firmware": null}, "requested_hz": 100000, "retries": 0}
+{"beijing": "2026-12-28T20:33:38.286767+08:00", "event": "dp_id", "value": "0xbc11477"}
+{"beijing": "2026-12-28T20:33:38.294749+08:00", "event": "dp_status", "value": "0xf0000040"}
+{"beijing": "2026-12-28T20:33:38.307763+08:00", "event": "ap_idr", "value": "0x4770031"}
+{"beijing": "2026-12-28T20:33:38.313753+08:00", "event": "ap_cfg", "value": "0x0"}
+{"beijing": "2026-12-28T20:33:38.349876+08:00", "event": "files", "previous": "49a055e9a4d456877db96d2355c2368bf741fe57474f54930971d5f292bfae85", "elf": "a4ec498cdf7ed164f6a2ad61370c4679e37919731f8bdd9e5cecbbe64ec784b3", "writer": "5cc1fe0c44986b09f12da5c60ab88a945c3bc0eb5ad1a945f402a58c0a76556f", "expected": "190067742f99803e6716182f27363f2d29c1f505c9914e511eea643a015810ba", "plan": [21, 20, 19, 18, 17, 16, 15, 14, 13, 12, 11, 10, 9, 8, 7, 6, 5, 4, 3, 2, 1, 0]}
+{"beijing": "2026-12-28T20:33:38.473717+08:00", "event": "identity", "model": "CW32L010F8U6"}
+{"beijing": "2026-12-28T20:33:38.571748+08:00", "event": "SYSCTRL", "CR0": "0x0", "CR1": "0x11", "CR2": "0xc00", "AHBEN": "0x30", "APBEN2": "0x102", "APBEN1": "0x0"}
+{"beijing": "2026-12-28T20:33:38.662740+08:00", "event": "GPIOA", "DIR": "0x183", "PUR": "0x0", "AFRL": "0x3300000", "ANALOG": "0x1ff", "IDR": "0x180"}
+{"beijing": "2026-12-28T20:33:38.753738+08:00", "event": "GPIOB", "DIR": "0xff", "PUR": "0x8c", "AFRL": "0x0", "ANALOG": "0x73", "IDR": "0x8c"}
+{"beijing": "2026-12-28T20:33:38.818788+08:00", "event": "RTC", "CR0": "0x8b", "CR1": "0x0", "PSC": "0x3fff"}
+{"beijing": "2026-12-28T20:33:38.818951+08:00", "event": "SPI", "skipped": "clock off"}
+{"beijing": "2026-12-28T20:33:38.870754+08:00", "event": "debug", "SYSCTRL_DEBUG": "0x7e7", "DHCSR": "0x1000000", "DEMCR": "0x0", "VTOR": "0x0"}
+{"beijing": "2026-12-28T20:34:09.938938+08:00", "event": "prior_complete", "sha256": "49a055e9a4d456877db96d2355c2368bf741fe57474f54930971d5f292bfae85", "full_bytes": 65536}
+{"beijing": "2026-12-28T20:34:10.274930+08:00", "event": "halted"}
+{"beijing": "2026-12-28T20:34:10.551829+08:00", "event": "ahben_before", "value": "0x30"}
+{"beijing": "2026-12-28T20:34:10.633822+08:00", "event": "ahben_enable_verified", "value": "0x32"}
+{"beijing": "2026-12-28T20:34:16.603776+08:00", "event": "prior_match", "bytes_checked": 12288, "level": 0, "tail": "143d122250afabcf27fab5502cf2be6df0c664a4583a3943ad0faa1df9b32289"}
+{"beijing": "2026-12-28T20:34:17.616757+08:00", "event": "context", "pc": "0x284", "xpsr": "0x61000000", "special": "0x0"}
+{"beijing": "2026-12-28T20:34:21.848910+08:00", "event": "ahben_restore_verified", "value": "0x30"}
+{"beijing": "2026-12-28T20:34:21.909715+08:00", "event": "released_before_erase"}
+{"beijing": "2026-12-28T20:34:21.911694+08:00", "event": "stopped", "error": "Only handshake, 10, 9 once"}

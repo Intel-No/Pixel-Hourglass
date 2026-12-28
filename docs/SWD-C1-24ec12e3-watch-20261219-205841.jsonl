@@ -1,0 +1,13 @@
+{"beijing": "2026-12-19T20:58:41.735530+08:00", "event": "probe", "info": {"product": "CMSIS-DAP_LU", "interface": "C251:F001 MI_02 HID", "protocol": "1.0", "capabilities": {"raw": "03", "swd": true, "jtag": true}, "packet_bytes": 64, "packet_count": 32, "firmware": null}, "requested_hz": 100000, "retries": 0, "boundary": false}
+{"beijing": "2026-12-19T20:58:41.750067+08:00", "event": "dp_id", "value": "0xbc11477"}
+{"beijing": "2026-12-19T20:58:41.758057+08:00", "event": "dp_status", "value": "0x40"}
+{"beijing": "2026-12-19T20:58:41.763051+08:00", "event": "power_requested"}
+{"beijing": "2026-12-19T20:58:41.780099+08:00", "event": "ap_idr", "value": "0x4770031"}
+{"beijing": "2026-12-19T20:58:41.785065+08:00", "event": "ap_cfg", "value": "0x0"}
+{"beijing": "2026-12-19T20:58:42.052056+08:00", "event": "early", "model": "CW32L010F8U6", "raw": [5, 4000, 747327, 0], "reset": "0x1", "apben2": "0x102"}
+{"beijing": "2026-12-19T20:58:47.392117+08:00", "event": "image", "sha256": "8475e146bfcd3eb72926602d107ddc6e4dc2e28aa27e82d9575d1d17cbe4bbbe"}
+{"beijing": "2026-12-19T20:58:47.975061+08:00", "event": "sample", "last_success": [0, 0, 0, 0, 0], "pending": [2026, 12, 19, 20, 45], "state": 4, "fault": 2, "since_ms": 441305, "diag": 5, "tick": 4000, "elapsed_ms": 751327, "minute": 0, "reset": "0x1", "lse": "0x1c0a24", "editor": "0x106", "saving": 0, "rtc_check": 0, "spi": false, "stage": 6, "mode": 2, "command": "0x4", "wait_ms": 441327, "failures": 2, "failed_stage": 6, "recoveries": 1, "failed_at": 451327, "reset_phase": 0, "clock": ["0x0", "0x0", "0x0", "0x3fff"], "stopped_calendar": ["0x6261219", "0x284502", "0x6261219", "0x284502"]}
+{"beijing": "2026-12-19T20:58:53.543063+08:00", "event": "sample", "last_success": [0, 0, 0, 0, 0], "pending": [2026, 12, 19, 20, 45], "state": 4, "fault": 2, "since_ms": 441305, "diag": 5, "tick": 4000, "elapsed_ms": 759327, "minute": 0, "reset": "0x1", "lse": "0x1c0a24", "editor": "0x106", "saving": 0, "rtc_check": 0, "spi": false, "stage": 6, "mode": 2, "command": "0x4", "wait_ms": 441327, "failures": 2, "failed_stage": 6, "recoveries": 1, "failed_at": 451327, "reset_phase": 0, "clock": ["0x0", "0x0", "0x0", "0x3fff"], "stopped_calendar": ["0x6261219", "0x284502", "0x6261219", "0x284502"]}
+{"beijing": "2026-12-19T20:58:53.543166+08:00", "event": "clock_stopped"}
+{"beijing": "2026-12-19T20:58:53.548079+08:00", "event": "power_request_released"}
+{"beijing": "2026-12-19T20:58:53.550071+08:00", "event": "disconnected"}

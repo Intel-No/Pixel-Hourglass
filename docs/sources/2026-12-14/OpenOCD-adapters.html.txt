@@ -1,0 +1,2027 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+<html>
+<!-- 
+This User's Guide documents
+release 0.12.0+dev,
+dated 14 December 2026,
+of the Open On-Chip Debugger (OpenOCD).
+
+Copyright (C) 2008-2025 The OpenOCD Project
+Copyright (C) 2007-2008 Spencer Oliver spen@spen-soft.co.uk
+Copyright (C) 2008-2010 Oyvind Harboe oyvind.harboe@zylin.com
+Copyright (C) 2008 Duane Ellis openocd@duaneellis.com
+Copyright (C) 2009-2010 David Brownell
+
+Permission is granted to copy, distribute and/or modify this document
+under the terms of the GNU Free Documentation License, Version 1.2 or
+any later version published by the Free Software Foundation; with no
+Invariant Sections, no Front-Cover Texts, and no Back-Cover Texts. A
+copy of the license is included in the section entitled "GNU Free
+Documentation License". -->
+<!-- Created by GNU Texinfo 6.7, http://www.gnu.org/software/texinfo/ -->
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<title>Debug Adapter Configuration (OpenOCD User&rsquo;s Guide)</title>
+
+<meta name="description" content="Debug Adapter Configuration (OpenOCD User&rsquo;s Guide)">
+<meta name="keywords" content="Debug Adapter Configuration (OpenOCD User&rsquo;s Guide)">
+<meta name="resource-type" content="document">
+<meta name="distribution" content="global">
+<meta name="Generator" content="makeinfo">
+<link href="index.html" rel="start" title="Top">
+<link href="OpenOCD-Concept-Index.html" rel="index" title="OpenOCD Concept Index">
+<link href="index.html#SEC_Contents" rel="contents" title="Table of Contents">
+<link href="index.html" rel="up" title="Top">
+<link href="Reset-Configuration.html" rel="next" title="Reset Configuration">
+<link href="Server-Configuration.html" rel="prev" title="Server Configuration">
+<style type="text/css">
+<!--
+a.summary-letter {text-decoration: none}
+blockquote.indentedblock {margin-right: 0em}
+div.display {margin-left: 3.2em}
+div.example {margin-left: 3.2em}
+div.lisp {margin-left: 3.2em}
+kbd {font-style: oblique}
+pre.display {font-family: inherit}
+pre.format {font-family: inherit}
+pre.menu-comment {font-family: serif}
+pre.menu-preformatted {font-family: serif}
+span.nolinebreak {white-space: nowrap}
+span.roman {font-family: initial; font-weight: normal}
+span.sansserif {font-family: sans-serif; font-weight: normal}
+ul.no-bullet {list-style: none}
+-->
+</style>
+
+
+</head>
+
+<body lang="en">
+<span id="Debug-Adapter-Configuration"></span><div class="header">
+<p>
+Next: <a href="Reset-Configuration.html" accesskey="n" rel="next">Reset Configuration</a>, Previous: <a href="Server-Configuration.html" accesskey="p" rel="prev">Server Configuration</a>, Up: <a href="index.html" accesskey="u" rel="up">Top</a> &nbsp; [<a href="index.html#SEC_Contents" title="Table of contents" rel="contents">Contents</a>][<a href="OpenOCD-Concept-Index.html" title="Index" rel="index">Index</a>]</p>
+</div>
+<hr>
+<span id="Debug-Adapter-Configuration-1"></span><h2 class="chapter">8 Debug Adapter Configuration</h2>
+<span id="index-config-file_002c-interface"></span>
+<span id="index-interface-config-file"></span>
+
+<p>Correctly installing OpenOCD includes making your operating system give
+OpenOCD access to debug adapters. Once that has been done, Tcl commands
+are used to select which one is used, and to configure how it is used.
+</p>
+<blockquote>
+<p><b>Note:</b> Because OpenOCD started out with a focus purely on JTAG, you may find
+places where it wrongly presumes JTAG is the only transport protocol
+in use. Be aware that recent versions of OpenOCD are removing that
+limitation. JTAG remains more functional than most other transports.
+Other transports do not support boundary scan operations, or may be
+specific to a given chip vendor. Some might be usable only for
+programming flash memory, instead of also for debugging.
+</p></blockquote>
+
+<p>Debug Adapters/Interfaces/Dongles are normally configured
+through commands in an interface configuration
+file which is sourced by your <samp>openocd.cfg</samp> file, or
+through a command line <samp>-f interface/....cfg</samp> option.
+</p>
+<div class="example">
+<pre class="example">source [find interface/olimex-jtag-tiny.cfg]
+</pre></div>
+
+<p>These commands tell
+OpenOCD what type of JTAG adapter you have, and how to talk to it.
+A few cases are so simple that you only need to say what driver to use:
+</p>
+<div class="example">
+<pre class="example"># jlink interface
+adapter driver jlink
+</pre></div>
+
+<p>Most adapters need a bit more configuration than that.
+</p>
+
+<span id="Adapter-Configuration"></span><h3 class="section">8.1 Adapter Configuration</h3>
+
+<p>The <code>adapter driver</code> command tells OpenOCD what type of debug adapter you are
+using. Depending on the type of adapter, you may need to use one or
+more additional commands to further identify or configure the adapter.
+</p>
+<dl>
+<dt id="index-adapter-driver">Config Command: <strong>adapter driver</strong> <em>name</em></dt>
+<dd><p>Use the adapter driver <var>name</var> to connect to the
+target.
+</p></dd></dl>
+
+<dl>
+<dt id="index-adapter-list">Command: <strong>adapter list</strong></dt>
+<dd><p>List the debug adapter drivers that have been built into
+the running copy of OpenOCD.
+</p>
+<p>The output is formatted as a Tcl dictionary indexed by the adapter name
+and containing the transports in a Tcl list.
+</p><div class="example">
+<pre class="example">dummy  { jtag }
+ftdi   { jtag swd }
+</pre></div>
+<p>This format is easily handled by Tcl scripts:
+</p><div class="example">
+<pre class="example">dict get [adapter list] ftdi
+</pre></div>
+</dd></dl>
+
+<span id="adapter-gpio"></span><dl>
+<dt id="index-adapter-gpio-_005b-tdo-_007c-tdi-_007c-tms-_007c-tck-_007c-trst-_007c-swdio-_007c-swdio_005fdir-_007c-swclk-_007c-srst-_007c-led-_007c-user0-_005b-gpio_005fnumber-_007c-_002dchip-chip_005fnumber-_007c-_002dactive_002dhigh-_007c-_002dactive_002dlow-_007c-_002dpush_002dpull-_007c-_002dopen_002ddrain-_007c-_002dopen_002dsource-_007c-_002dpull_002dnone-_007c-_002dpull_002dup-_007c-_002dpull_002ddown-_007c-_002dinit_002dinactive-_007c-_002dinit_002dactive-_007c-_002dinit_002dinput-_002dexit_002dinactive-_007c-_002dexit_002dactive-_007c-_002dexit_002dinput-_007c-_002dexit_002dno_002dchange-_005d-_005d">Config Command: <strong>adapter gpio [     <samp>tdo</samp> | <samp>tdi</samp> | <samp>tms</samp> | <samp>tck</samp> | <samp>trst</samp> |     <samp>swdio</samp> | <samp>swdio_dir</samp> | <samp>swclk</samp> | <samp>srst</samp> |     <samp>led</samp> | <samp>user0</samp>     [         gpio_number | <samp>-chip</samp> chip_number |         <samp>-active-high</samp> | <samp>-active-low</samp> |         <samp>-push-pull</samp> | <samp>-open-drain</samp> | <samp>-open-source</samp> |         <samp>-pull-none</samp> | <samp>-pull-up</samp> | <samp>-pull-down</samp> |         <samp>-init-inactive</samp> | <samp>-init-active</samp> | <samp>-init-input</samp>         <samp>-exit-inactive</samp> | <samp>-exit-active</samp> | <samp>-exit-input</samp> | <samp>-exit-no-change</samp>     ] ]</strong></dt>
+<dd>
+<p>Define the GPIO mapping that the adapter will use. The following signals can be
+defined:
+</p>
+<ul class="no-bullet">
+<li>- <samp>tdo</samp>, <samp>tdi</samp>, <samp>tms</samp>, <samp>tck</samp>, <samp>trst</samp>:
+JTAG transport signals
+</li><li>- <samp>swdio</samp>, <samp>swclk</samp>: SWD transport signals
+</li><li>- <samp>swdio_dir</samp>: optional swdio buffer control signal
+</li><li>- <samp>srst</samp>: system reset signal
+</li><li>- <samp>led</samp>: optional activity led
+</li><li>- <samp>user0</samp>: optional, user-specific signal
+
+</li></ul>
+
+<p>Some adapters require that the GPIO chip number is set in addition to the GPIO
+number. The configuration options enable signals to be defined as active-high or
+active-low. The output drive mode can be set to push-pull, open-drain or
+open-source. Most adapters will have to emulate open-drain or open-source drive
+modes by switching between an input and output. Input and output signals can be
+instructed to use a pull-up or pull-down resistor, assuming it is supported by
+the adaptor driver and hardware. The initial state of outputs may also be set,
+&quot;active&quot; state means 1 for active-high outputs and 0 for active-low outputs.
+Bidirectional signals may also be initialized as an input. If the swdio signal
+is buffered the buffer direction can be controlled with the swdio_dir signal;
+the active state means that the buffer should be set as an output with respect
+to the adapter. The command options are cumulative with later commands able to
+override settings defined by earlier ones. The two commands <code>gpio led 7
+-active-high</code> and <code>gpio led -chip 1 -active-low</code> sent sequentially are
+equivalent to issuing the single command <code>gpio led 7 -chip 1
+-active-low</code>. It is not permissible to set the drive mode or initial state for
+signals which are inputs. The drive mode for the srst and trst signals must be
+set with the <code>adapter reset_config</code> command. It is not permissible to
+set the initial state of swdio_dir as it is derived from the initial state of
+swdio. Accordingly, the final state before the adapter terminates its operation,
+so-called “exit state”, can be set. By default the state and configuration of an
+output pin is not changed when the driver terminates its operation. The
+command <code>adapter gpio</code> prints the current configuration for all GPIOs
+while the command <code>adapter gpio gpio_name</code> prints the current configuration
+for gpio_name. Not all adapters support this generic GPIO mapping, some require
+their own commands to define the GPIOs used. Adapters that support the generic
+mapping may not support all of the listed options.
+</p></dd></dl>
+
+<dl>
+<dt id="index-adapter-name">Command: <strong>adapter name</strong></dt>
+<dd><p>Returns the name of the debug adapter driver being used.
+</p></dd></dl>
+
+<dl>
+<dt id="index-adapter-usb-vid_005fpid">Config Command: <strong>adapter usb vid_pid</strong> <em>(vid pid)+</em></dt>
+<dd><p>Specifies the USB vendor and product IDs of the adapter to use.
+Currently, up to 16 [<var>vid</var>, <var>pid</var>] pairs may be given, e.g.
+</p><div class="example">
+<pre class="example">adapter usb vid_pid 0xc251 0xf001 0x0d28 0x0204
+</pre></div>
+</dd></dl>
+
+<dl>
+<dt id="index-adapter-usb-location">Config Command: <strong>adapter usb location</strong> <em>[&lt;bus&gt;-&lt;port&gt;[.&lt;port&gt;]...]</em></dt>
+<dd><p>Displays or specifies the physical USB port of the adapter to use. The path
+roots at <var>bus</var> and walks down the physical ports, with each
+<var>port</var> option specifying a deeper level in the bus topology, the last
+<var>port</var> denoting where the target adapter is actually plugged.
+The USB bus topology can be queried with the command <em>lsusb -t</em> or <em>dmesg</em>.
+</p>
+<p>This command is only available if your libusb1 is at least version 1.0.16.
+</p></dd></dl>
+
+<dl>
+<dt id="index-adapter-usb-product_005fname">Config Command: <strong>adapter usb product_name</strong> <em>name</em></dt>
+<dd><p>Specifies the USB product name (the <em>iProduct</em> string) of the adapter to use.
+If this is not set, the product name is not used during device selection.
+</p></dd></dl>
+
+<dl>
+<dt id="index-adapter-serial">Config Command: <strong>adapter serial</strong> <em>serial_string</em></dt>
+<dd><p>Specifies the <var>serial_string</var> of the adapter to use.
+If this command is not specified, serial strings are not checked.
+Only the following adapter drivers use the serial string from this command:
+arm-jtag-ew, cmsis_dap, esp_usb_jtag, ft232r, ftdi, hla (stlink, ti-icdi), jlink, kitprog, opendus,
+openjtag, osbdm, presto, rlink, st-link, usb_blaster (ublast2), usbprog, vsllink, xds110.
+</p>
+<p>For jlink adapters, the <var>serial_string</var> is also compared
+against the adapter&rsquo;s nickname.
+</p></dd></dl>
+
+<span id="Interface-Drivers"></span><h3 class="section">8.2 Interface Drivers</h3>
+
+<p>Each of the interface drivers listed here must be explicitly
+enabled when OpenOCD is configured, in order to be made
+available at run time.
+</p>
+<dl>
+<dt id="index-amt_005fjtagaccel">Interface Driver: <strong>amt_jtagaccel</strong></dt>
+<dd><p><b>Note: This adapter is deprecated and support will be removed in the next release!</b>
+</p>
+<p>Amontec Chameleon in its JTAG Accelerator configuration,
+connected to a PC&rsquo;s EPP mode parallel port.
+This defines some driver-specific commands:
+</p>
+<dl>
+<dt id="index-parport-port">Config Command: <strong>parport port</strong> <em>number</em></dt>
+<dd><p>Specifies either the address of the I/O port (default: 0x378 for LPT1) or
+the number of the <samp>/dev/parport</samp> device.
+</p></dd></dl>
+
+<dl>
+<dt id="index-rtck">Config Command: <strong>rtck</strong> <em>[<samp>enable</samp>|<samp>disable</samp>]</em></dt>
+<dd><p>Displays status of RTCK option.
+Optionally sets that option first.
+</p></dd></dl>
+</dd></dl>
+
+<dl>
+<dt id="index-angie">Interface Driver: <strong>angie</strong></dt>
+<dd><p>This is the NanoXplore&rsquo;s ANGIE USB-JTAG Adapter.
+</p></dd></dl>
+
+<dl>
+<dt id="index-arm_002djtag_002dew">Interface Driver: <strong>arm-jtag-ew</strong></dt>
+<dd><p>Olimex ARM-JTAG-EW USB adapter
+This has one driver-specific command:
+</p>
+<dl>
+<dt id="index-armjtagew_005finfo">Command: <strong>armjtagew_info</strong></dt>
+<dd><p>Logs some status
+</p></dd></dl>
+</dd></dl>
+
+<dl>
+<dt id="index-at91rm9200">Interface Driver: <strong>at91rm9200</strong></dt>
+<dd><p>Supports bitbanged JTAG from the local system,
+presuming that system is an Atmel AT91rm9200
+and a specific set of GPIOs is used.
+</p></dd></dl>
+
+<dl>
+<dt id="index-ch347">Interface Driver: <strong>ch347</strong></dt>
+<dd><p>Driver for WCH CH347F and CH347T chips.
+When using the CH347T, it must be configured to operate in mode 3 (UART + JTAG).
+</p>
+<p><b>WARNING:</b> WCH CH347T chips have rather poor performance
+with respect to the USB HS connection. Upgrade firmware to the latest version!
+</p><ul>
+<li> Chip version 2.41:
+<ul class="no-bullet">
+<li>- JTAG timing is very weird, some clock pulses are
+much shorter then the requested clock frequency.
+</li><li>- SWD is not implemented.
+</li></ul>
+</li><li> Chip version 4.41:
+<ul class="no-bullet">
+<li>- SWD clock is limited to 1 MHz maximum.
+</li><li>- SWD reading AP reg CH347 erroneously drives
+SWDIO to H for 392 ns after the last ACK bit. Some devices get so upset
+that send wrong data with parity error. A resistor in the SWDIO circuit
+mitigates the problem.
+</li><li>- A long SWD operation causes that USB host disconnects the adapter.
+</li></ul>
+</li><li> Chip version 5.44:
+<ul class="no-bullet">
+<li>- Maximal SWD clock speed is 5 MHz
+</li><li>- A long SWD operation causes that USB host disconnects the adapter.
+</li></ul>
+</li></ul>
+
+<p>The driver supports activity LED through the generic
+command <a href="#adapter-gpio"><code>adapter gpio led</code></a>.
+Also SRST and TRST signals can be configured as
+<a href="#adapter-gpio"><code>adapter gpio srst|trst</code></a>.
+</p>
+<p><b>CH347T</b> mode 3 <b>GPIOs:</b>
+</p><table>
+<tr><td width="10%"><b>GPIO</b></td><td width="8%"><b>pin#</b></td><td width="12%"><b>function</b></td><td width="70%"><b>note</b></td></tr>
+<tr><td width="10%">GPIO0</td><td width="8%">6</td><td width="12%">TCK</td><td width="70%">Fixed function in JTAG and SWD, do not reconfigure</td></tr>
+<tr><td width="10%">GPIO1</td><td width="8%">7</td><td width="12%">TDO</td><td width="70%">Can be configured in SWD mode</td></tr>
+<tr><td width="10%">GPIO2</td><td width="8%">5</td><td width="12%">TMS</td><td width="70%">Fixed function in JTAG and SWD, do not reconfigure</td></tr>
+<tr><td width="10%">GPIO3</td><td width="8%">11</td><td width="12%">-</td><td width="70%">Free GPIO, can be configured</td></tr>
+<tr><td width="10%">GPIO4</td><td width="8%">15</td><td width="12%">ACT</td><td width="70%">USB connected active low, usually LED connected, can be reconfigured</td></tr>
+<tr><td width="10%">GPIO5</td><td width="8%">9</td><td width="12%">TRST</td><td width="70%">TRST by default, can be reconfigured</td></tr>
+<tr><td width="10%">GPIO6</td><td width="8%">2</td><td width="12%">CTS1</td><td width="70%">Can be reconfigured, may be readable from UART1</td></tr>
+<tr><td width="10%">GPIO7</td><td width="8%">13</td><td width="12%">RTS1</td><td width="70%">With boot time sampling, can be reconfigured if UART1 is not used</td></tr>
+</table>
+
+<p><b>CH347F GPIOs:</b>
+</p><table>
+<tr><td width="10%"><b>GPIO</b></td><td width="8%"><b>pin#</b></td><td width="12%"><b>function</b></td><td width="70%"><b>note</b></td></tr>
+<tr><td width="10%">GPIO0</td><td width="8%">17</td><td width="12%">CTS0</td><td width="70%">Can be reconfigured, pin may be readable from UART0</td></tr>
+<tr><td width="10%">GPIO1</td><td width="8%">18</td><td width="12%">RTS0</td><td width="70%">With boot time sampling, can be configured if UART0 is not used</td></tr>
+<tr><td width="10%">GPIO2</td><td width="8%">10</td><td width="12%">DTR0</td><td width="70%">With boot time sampling, can be configured if UART0 is not used</td></tr>
+<tr><td width="10%">GPIO3</td><td width="8%">9</td><td width="12%">TRST</td><td width="70%">TRST by default, can be reconfigured</td></tr>
+<tr><td width="10%">GPIO4</td><td width="8%">23</td><td width="12%">TCK</td><td width="70%">Fixed function in JTAG and SWD, do not reconfigure</td></tr>
+<tr><td width="10%">GPIO5</td><td width="8%">24</td><td width="12%">TDO</td><td width="70%">Can be configured in SWD mode</td></tr>
+<tr><td width="10%">GPIO6</td><td width="8%">25</td><td width="12%">TDI</td><td width="70%">Can be configured in SWD mode</td></tr>
+<tr><td width="10%">GPIO7</td><td width="8%">26</td><td width="12%">TMS</td><td width="70%">Fixed function in JTAG and SWD, do not reconfigure</td></tr>
+<tr><td width="10%"></td><td width="8%"></td><td width="12%"></td><td width="70%"></td></tr>
+<tr><td width="10%">SRST</td><td width="8%">8</td><td width="12%">ACT</td><td width="70%">USB connected active low function after CH347F power up,
+LED connected on CH347F EV board.
+	<br> SRST in OpenOCD by default, can be reconfigured as gpio 8, push-pull only.
+	<br> <b>Warning:</b> CH347F drives the pin low since USB bus initialisation
+and holds a wired target in reset until reconfigured by OpenOCD.</td></tr>
+</table>
+
+<p>The real GPIOs (not CH347F dedicated SRST pin, aliased as gpio 8) configured
+for SRST and TRST signals follow the drive mode of
+<a href="Reset-Configuration.html#reset_005fconfig"><code>reset_config</code></a>.
+</p>
+<p>CH347T in SWD mode with activity LED and SRST signal on TRST pin:
+</p><div class="example">
+<pre class="example">adapter gpio srst 5
+adapter gpio led 4 -active-low -exit-active
+</pre></div>
+
+<p>CH347T in any mode with default TRST and SRST on GPIO 6 pin:
+</p><div class="example">
+<pre class="example">adapter gpio srst 6
+</pre></div>
+
+<p>CH347F in any mode with crossed TRST and SRST, TRST pin is open-drain capable
+therefore more suitable for SRST signal:
+</p><div class="example">
+<pre class="example">adapter gpio srst 3
+adapter gpio trst 8
+</pre></div>
+
+<p>CH347F evaluation board in any mode with activity LED, default TRST and
+SRST moved to GPIO0:
+</p><div class="example">
+<pre class="example">adapter gpio srst 0
+adapter gpio led 8 -active-low -exit-active
+</pre></div>
+</dd></dl>
+
+<dl>
+<dt id="index-cklink">Interface Driver: <strong>cklink</strong></dt>
+<dd><p>Driver for the T-Head CK-Link Lite V2 JTAG probe and Bouffalo Lab
+BL616/BL702 clones, including the built-in debugger on Bouffalo BL618
+evaluation boards. Communication is over USB bulk endpoints using a
+T-Head DebugServer-compatible framed command protocol.
+</p>
+<p>The driver only supports JTAG transport and a single-TAP chain. The
+probe runs at a fixed clock; <code>adapter speed</code> requests are
+accepted but ignored (with a one-time warning). <code>JTAG_TMS</code> and
+<code>JTAG_PATHMOVE</code> are not supported by this probe&rsquo;s protocol.
+</p>
+<p>By default the driver matches 0x42bf/0xb210 (Bouffalo) and
+0x32bf/0xb210 (T-Head). The built-in list can be overridden via
+<code>adapter usb vid_pid</code>.
+</p></dd></dl>
+
+<dl>
+<dt id="index-cmsis_002ddap">Interface Driver: <strong>cmsis-dap</strong></dt>
+<dd><p>ARM CMSIS-DAP compliant based adapter v1 (USB HID based)
+or v2 (USB bulk or TCP/IP).
+</p>
+<dl>
+<dt id="index-cmsis_002ddap-backend">Config Command: <strong>cmsis-dap backend</strong> <em>[<samp>auto</samp>|<samp>usb_bulk</samp>|<samp>hid</samp>|<samp>tcp</samp>]</em></dt>
+<dd><p>Specifies how to communicate with the adapter:
+</p>
+<ul class="no-bullet">
+<li>- <samp>hid</samp> Use USB HID generic reports - CMSIS-DAP v1
+</li><li>- <samp>usb_bulk</samp> Use USB bulk - CMSIS-DAP v2
+</li><li>- <samp>tcp</samp> Use TCP/IP instead of USB
+</li><li>- <samp>auto</samp> First try USB bulk CMSIS-DAP v2, if not found try USB HID
+CMSIS-DAP v1, if not found try TCP (if <code>cmsis-dap tcp host</code> is
+configured). This is the default if <code>cmsis-dap backend</code> is not
+specified.
+</li></ul>
+</dd></dl>
+
+<dl>
+<dt id="index-cmsis_002ddap-usb-interface">Config Command: <strong>cmsis-dap usb interface</strong> <em>number</em></dt>
+<dd><p>Specifies the <var>number</var> of the USB interface to use in v2 mode (USB bulk).
+In most cases need not to be specified and interfaces are searched by
+interface string or for user class interface.
+</p></dd></dl>
+
+<dl>
+<dt id="index-cmsis_002ddap-tcp-host">Config Command: <strong>cmsis-dap tcp host</strong> <em>hostname</em></dt>
+<dd><p>Specifies the <var>hostname</var> or IP address of the remote programmer. For use
+with &rsquo;tcp&rsquo; backend only.
+</p><div class="example">
+<pre class="example">cmsis-dap backend tcp
+cmsis-dap tcp host 192.168.1.4
+</pre></div>
+</dd></dl>
+
+<dl>
+<dt id="index-cmsis_002ddap-tcp-port">Config Command: <strong>cmsis-dap tcp port</strong> <em>port</em></dt>
+<dd><p>Specifies the TCP <var>port</var> number used by the remote programmer for DAP
+commands. The default port is 4441. For use with &rsquo;tcp&rsquo; backend only.
+</p><div class="example">
+<pre class="example">cmsis-dap backend tcp
+cmsis-dap tcp host 192.168.1.4
+cmsis-dap tcp port 4441
+</pre></div>
+</dd></dl>
+
+<dl>
+<dt id="index-cmsis_002ddap-tcp-min_005ftimeout">Config Command: <strong>cmsis-dap tcp min_timeout</strong> <em>milliseconds</em></dt>
+<dd><p>Sets a lower bound on the requested timeout in <var>milliseconds</var> to wait for
+response packets from the remote programmer when using the &rsquo;tcp&rsquo; backend. The
+user may want to use a larger value on slower networks, to avoid getting
+command mismatch errors. Default value is 150 milliseconds. For use with &rsquo;tcp&rsquo;
+backend only.
+</p><div class="example">
+<pre class="example">cmsis-dap tcp min_timeout 200
+</pre></div>
+</dd></dl>
+
+<dl>
+<dt id="index-cmsis_002ddap-quirk">Command: <strong>cmsis-dap quirk</strong> <em>[<samp>enable</samp>|<samp>disable</samp>]</em></dt>
+<dd><p>Enables or disables the following workarounds of known CMSIS-DAP adapter
+quirks:
+</p><ul class="no-bullet">
+<li>- disconnect and re-connect before sending a switch sequence
+</li><li>- packets pipelining is suppressed, only one packet at a time is
+submitted to the adapter
+</li></ul>
+<p>The quirk workarounds are disabled by default.
+The command without a parameter displays current setting.
+</p></dd></dl>
+
+<dl>
+<dt id="index-cmsis_002ddap-info">Command: <strong>cmsis-dap info</strong></dt>
+<dd><p>Display various device information, like hardware version, firmware version, current bus status.
+</p></dd></dl>
+
+<dl>
+<dt id="index-cmsis_002ddap-cmd">Command: <strong>cmsis-dap cmd</strong> <em>number number ...</em></dt>
+<dd><p>Execute an arbitrary CMSIS-DAP command. Use for adapter testing or for handling
+of an adapter vendor specific command from a Tcl script.
+</p>
+<p>Take given numbers as bytes, assemble a CMSIS-DAP protocol command packet
+from them and send it to the adapter. The first 4 bytes of the adapter response
+are logged.
+See <a href="https://arm-software.github.io/CMSIS_5/DAP/html/group__DAP__Commands__gr.html">https://arm-software.github.io/CMSIS_5/DAP/html/group__DAP__Commands__gr.html</a>
+</p></dd></dl>
+</dd></dl>
+
+<dl>
+<dt id="index-dummy">Interface Driver: <strong>dummy</strong></dt>
+<dd><p>A dummy software-only driver for debugging.
+</p></dd></dl>
+
+<dl>
+<dt id="index-ep93xx">Interface Driver: <strong>ep93xx</strong></dt>
+<dd><p>Cirrus Logic EP93xx based single-board computer bit-banging (in development)
+</p></dd></dl>
+
+<dl>
+<dt id="index-ftdi">Interface Driver: <strong>ftdi</strong></dt>
+<dd><p>This driver is for adapters using the MPSSE (Multi-Protocol Synchronous Serial
+Engine) mode built into many FTDI chips, such as the FT2232, FT4232 and FT232H.
+</p>
+<p>The driver is using libusb-1.0 in asynchronous mode to talk to the FTDI device,
+bypassing intermediate libraries like libftdi.
+</p>
+<p>Support for new FTDI based adapters can be added completely through
+configuration files, without the need to patch and rebuild OpenOCD.
+</p>
+<p>The driver uses a signal abstraction to enable Tcl configuration files to
+define outputs for one or several FTDI GPIO. These outputs can then be
+controlled using the <code>ftdi set_signal</code> command. Special signal names
+are reserved for nTRST, nSRST and LED (for blink) so that they, if defined,
+will be used for their customary purpose. Inputs can be read using the
+<code>ftdi get_signal</code> command.
+</p>
+<p>To support SWD, a signal named SWD_EN must be defined. It is set to 1 when the
+SWD protocol is selected. When set, the adapter should route the SWDIO pin to
+the data input. An SWDIO_OE signal, if defined, will be set to 1 or 0 as
+required by the protocol, to tell the adapter to drive the data output onto
+the SWDIO pin or keep the SWDIO pin Hi-Z, respectively.
+</p>
+<p>Depending on the type of buffer attached to the FTDI GPIO, the outputs have to
+be controlled differently. In order to support tristateable signals such as
+nSRST, both a data GPIO and an output-enable GPIO can be specified for each
+signal. The following output buffer configurations are supported:
+</p>
+<ul class="no-bullet">
+<li>- Push-pull with one FTDI output as (non-)inverted data line
+</li><li>- Open drain with one FTDI output as (non-)inverted output-enable
+</li><li>- Tristate with one FTDI output as (non-)inverted data line and another
+      FTDI output as (non-)inverted output-enable
+</li><li>- Unbuffered, using the FTDI GPIO as a tristate output directly by
+      switching data and direction as necessary
+</li></ul>
+
+<p>These interfaces have several commands, used to configure the driver
+before initializing the JTAG scan chain:
+</p>
+<dl>
+<dt id="index-ftdi-channel">Config Command: <strong>ftdi channel</strong> <em>channel</em></dt>
+<dd><p>Selects the channel of the FTDI device to use for MPSSE operations. Most
+adapters use the default, channel 0, but there are exceptions.
+</p></dd></dl>
+
+<dl>
+<dt id="index-ftdi-layout_005finit">Config Command: <strong>ftdi layout_init</strong> <em>data direction</em></dt>
+<dd><p>Specifies the initial values of the FTDI GPIO data and direction registers.
+Each value is a 16-bit number corresponding to the concatenation of the high
+and low FTDI GPIO registers. The values should be selected based on the
+schematics of the adapter, such that all signals are set to safe levels with
+minimal impact on the target system. Avoid floating inputs, conflicting outputs
+and initially asserted reset signals.
+</p></dd></dl>
+
+<dl>
+<dt id="index-ftdi-layout_005fexit">Config Command: <strong>ftdi layout_exit</strong> <em>(data direction)|<samp>init</samp>|<samp>no-change</samp></em></dt>
+<dd><p>Specifies the values of the FTDI GPIO data and direction registers that are
+written when OpenOCD closes the adapter, in the format of
+<code>ftdi layout_init</code>. With <samp>init</samp> the values of
+<code>ftdi layout_init</code> are written again. With <samp>no-change</samp>, the
+default, the pins are left as they are, so the adapter keeps driving its
+outputs after OpenOCD exits.
+</p>
+<p>The values should be selected based on the schematics of the adapter, such
+that all signals are set to safe levels after OpenOCD exits. Avoid floating
+inputs, conflicting outputs and asserted reset signals. For example, the
+following command makes all pins inputs, so that another adapter connected to
+the same target can drive it:
+</p>
+<div class="example">
+<pre class="example">ftdi layout_exit 0x0000 0x0000
+</pre></div>
+</dd></dl>
+
+<dl>
+<dt id="index-ftdi-oscan1_005fmode">Command: <strong>ftdi oscan1_mode</strong> <em>on|off</em></dt>
+<dd><p>Enable or disable OScan1 mode. This mode is intended for use with an adapter,
+such as the ARM-JTAG-SWD by Olimex, that sits in between the FTDI chip and the
+target. The cJTAG prococol is composed of two wires: TCKC (clock) and TMSC (data).
+TMSC is a bidirectional signal which is time-multiplexed alternating TDI, TMS and
+TDO. The multiplexing is achieved by a tri-state buffer which puts TMSC in Hi-Z
+when the device is supposed to take the control of the line (TDO phase).
+</p>
+<p>The ARM-JTAG-SWD adapter uses standard TRST and TMS signals to control TMSC
+direction. TRST is used by the adapter as selector for the multiplexers which set
+the JTAG probe in 2-wire mode. Whatever signal is used for this purpose, it must
+be defined with the name JTAG_SEL using <code>ftdi layout_signal</code>. JTAG_SEL is
+set to 0 during OScan1 initialization.
+</p>
+<p>Some JTAG probes like the Digilent JTAG-HS2, support cJTAG by using a
+separate pin to control when TMS is driven onto TMSC. You can use such
+probes by defining the signal TMSC_EN using
+<code>ftdi layout_signal TMSC_EN -data &lt;mask&gt;</code>.
+</p>
+<p><b>Issue:</b> Because the initialization sequence is sent directly from the adapter
+driver the TAPC state is not followed in the JTAG layer. The fixed sequence leaves
+the device TAPC in <small>RUN/IDLE</small> state whereas the JTAG layer state tracing
+is out of sync at <small>RESET</small>. Moreover state move from <small>RESET</small> directly
+to <small>DRSHIFT</small> stays for another 3 TCK periods at <small>RESET</small>: it may
+act as another TLR and reset just configured OScan1 mode to the base
+IEEE 1149.1 4-wire mode.
+</p>
+<p>A workaround which synchronizes TAPC state with JTAG layer state tracing:
+<code>jtag configure kx.cpu -event post-reset &quot;runtest 1&quot;</code>
+</p></dd></dl>
+
+<dl>
+<dt id="index-ftdi-jscan3_005fmode">Command: <strong>ftdi jscan3_mode</strong> <em>on|off</em></dt>
+<dd><p>Enable or disable JScan3 mode. This mode uses the classic 4-wire JTAG protocol
+in chips whose JTAG port is only compliant with the cJTAG standard (IEEE 1149.7).
+</p>
+<p>Since cJTAG needs a 2-wire escape sequence to select the operating mode,
+a cJTAG adapter like ARM-JTAG-SWD by Olimex is still required. This means
+that a cJTAG probe configuration script must be used too.
+</p>
+<p>See also the issue in <code>ftdi oscan1_mone</code>, may be relevant
+for JScan3 mode as well.
+</p></dd></dl>
+
+<dl>
+<dt id="index-ftdi-layout_005fsignal">Command: <strong>ftdi layout_signal</strong> <em>name [<samp>-data</samp>|<samp>-ndata</samp> data_mask] [<samp>-input</samp>|<samp>-ninput</samp> input_mask] [<samp>-oe</samp>|<samp>-noe</samp> oe_mask] [<samp>-alias</samp>|<samp>-nalias</samp> name]</em></dt>
+<dd><p>Creates a signal with the specified <var>name</var>, controlled by one or more FTDI
+GPIO pins via a range of possible buffer connections. The masks are FTDI GPIO
+register bitmasks to tell the driver the connection and type of the output
+buffer driving the respective signal. <var>data_mask</var> is the bitmask for the
+pin(s) connected to the data input of the output buffer. <samp>-ndata</samp> is
+used with inverting data inputs and <samp>-data</samp> with non-inverting inputs.
+The <samp>-oe</samp> (or <samp>-noe</samp>) option tells where the output-enable (or
+not-output-enable) input to the output buffer is connected. The options
+<samp>-input</samp> and <samp>-ninput</samp> specify the bitmask for pins to be read
+with the method <code>ftdi get_signal</code>.
+</p>
+<p>Both <var>data_mask</var> and <var>oe_mask</var> need not be specified. For example, a
+simple open-collector transistor driver would be specified with <samp>-oe</samp>
+only. In that case the signal can only be set to drive low or to Hi-Z and the
+driver will complain if the signal is set to drive high. Which means that if
+it&rsquo;s a reset signal, <code>reset_config</code> must be specified as
+<samp>srst_open_drain</samp>, not <samp>srst_push_pull</samp>.
+</p>
+<p>A special case is provided when <samp>-data</samp> and <samp>-oe</samp> is set to the
+same bitmask. Then the FTDI pin is considered being connected straight to the
+target without any buffer. The FTDI pin is then switched between output and
+input as necessary to provide the full set of low, high and Hi-Z
+characteristics. In all other cases, the pins specified in a signal definition
+are always driven by the FTDI.
+</p>
+<p>If <samp>-alias</samp> or <samp>-nalias</samp> is used, the signal is created
+identical (or with data inverted) to an already specified signal
+<var>name</var>.
+</p></dd></dl>
+
+<dl>
+<dt id="index-ftdi-set_005fsignal">Command: <strong>ftdi set_signal</strong> <em>name <samp>0</samp>|<samp>1</samp>|<samp>z</samp></em></dt>
+<dd><p>Set a previously defined signal to the specified level.
+</p><ul class="no-bullet">
+<li>- <samp>0</samp>, drive low
+</li><li>- <samp>1</samp>, drive high
+</li><li>- <samp>z</samp>, set to high-impedance
+</li></ul>
+</dd></dl>
+
+<dl>
+<dt id="index-ftdi-get_005fsignal">Command: <strong>ftdi get_signal</strong> <em>name</em></dt>
+<dd><p>Get the value of a previously defined signal.
+</p></dd></dl>
+
+<dl>
+<dt id="index-ftdi-tdo_005fsample_005fedge">Command: <strong>ftdi tdo_sample_edge</strong> <em><samp>rising</samp>|<samp>falling</samp></em></dt>
+<dd><p>Configure TCK edge at which the adapter samples the value of the TDO signal
+</p>
+<p>Due to signal propagation delays, sampling TDO on rising TCK can become quite
+peculiar at high JTAG clock speeds. However, FTDI chips offer a possibility to sample
+TDO on falling edge of TCK. With some board/adapter configurations, this may increase
+stability at higher JTAG clocks.
+</p><ul class="no-bullet">
+<li>- <samp>rising</samp>, sample TDO on rising edge of TCK - this is the default
+</li><li>- <samp>falling</samp>, sample TDO on falling edge of TCK
+</li></ul>
+</dd></dl>
+
+<p>For example adapter definitions, see the configuration files shipped in the
+<samp>interface/ftdi</samp> directory.
+</p>
+</dd></dl>
+
+<dl>
+<dt id="index-ft232r">Interface Driver: <strong>ft232r</strong></dt>
+<dd><p>This driver is implementing synchronous bitbang mode of an FTDI FT232R,
+FT230X, FT231X and similar USB UART bridge ICs by reusing RS232 signals as GPIO.
+It currently doesn&rsquo;t support using CBUS pins as GPIO.
+</p>
+<p>List of connections (default physical pin numbers for FT232R in 28-pin SSOP package):
+</p><ul class="no-bullet">
+<li>- RXD(5) - TDI
+</li><li>- TXD(1) - TCK
+</li><li>- RTS(3) - TDO
+</li><li>- CTS(11) - TMS
+</li><li>- DTR(2) - TRST
+</li><li>- DCD(10) - SRST
+</li></ul>
+
+<p>User can change default pinout by supplying configuration
+commands with GPIO numbers or RS232 signal names.
+GPIO numbers correspond to bit numbers in FTDI GPIO register.
+They differ from physical pin numbers.
+For details see actual FTDI chip datasheets.
+Every JTAG line must be configured to unique GPIO number
+different than any other JTAG line, even those lines
+that are sometimes not used like TRST or SRST.
+</p>
+<p>FT232R
+</p><ul class="no-bullet">
+<li>- bit 7 - RI
+</li><li>- bit 6 - DCD
+</li><li>- bit 5 - DSR
+</li><li>- bit 4 - DTR
+</li><li>- bit 3 - CTS
+</li><li>- bit 2 - RTS
+</li><li>- bit 1 - RXD
+</li><li>- bit 0 - TXD
+</li></ul>
+
+<p>These interfaces have several commands, used to configure the driver
+before initializing the JTAG scan chain:
+</p>
+<dl>
+<dt id="index-ft232r-jtag_005fnums">Config Command: <strong>ft232r jtag_nums</strong> <em><var>tck</var> <var>tms</var> <var>tdi</var> <var>tdo</var></em></dt>
+<dd><p>Set four JTAG GPIO numbers at once.
+If not specified, default 0 3 1 2 or TXD CTS RXD RTS is used.
+</p></dd></dl>
+
+<dl>
+<dt id="index-ft232r-tck_005fnum">Config Command: <strong>ft232r tck_num</strong> <em><var>tck</var></em></dt>
+<dd><p>Set TCK GPIO number. If not specified, default 0 or TXD is used.
+</p></dd></dl>
+
+<dl>
+<dt id="index-ft232r-tms_005fnum">Config Command: <strong>ft232r tms_num</strong> <em><var>tms</var></em></dt>
+<dd><p>Set TMS GPIO number. If not specified, default 3 or CTS is used.
+</p></dd></dl>
+
+<dl>
+<dt id="index-ft232r-tdi_005fnum">Config Command: <strong>ft232r tdi_num</strong> <em><var>tdi</var></em></dt>
+<dd><p>Set TDI GPIO number. If not specified, default 1 or RXD is used.
+</p></dd></dl>
+
+<dl>
+<dt id="index-ft232r-tdo_005fnum">Config Command: <strong>ft232r tdo_num</strong> <em><var>tdo</var></em></dt>
+<dd><p>Set TDO GPIO number. If not specified, default 2 or RTS is used.
+</p></dd></dl>
+
+<dl>
+<dt id="index-ft232r-trst_005fnum">Config Command: <strong>ft232r trst_num</strong> <em><var>trst</var></em></dt>
+<dd><p>Set TRST GPIO number. If not specified, default 4 or DTR is used.
+</p></dd></dl>
+
+<dl>
+<dt id="index-ft232r-srst_005fnum">Config Command: <strong>ft232r srst_num</strong> <em><var>srst</var></em></dt>
+<dd><p>Set SRST GPIO number. If not specified, default 6 or DCD is used.
+</p></dd></dl>
+
+<dl>
+<dt id="index-ft232r-restore_005fserial">Config Command: <strong>ft232r restore_serial</strong> <em><var>word</var></em></dt>
+<dd><p>Restore serial port after JTAG. This USB bitmode control word
+(16-bit) will be sent before quit. Lower byte should
+set GPIO direction register to a &quot;sane&quot; state:
+0x15 for TXD RTS DTR as outputs (1), others as inputs (0). Higher
+byte is usually 0 to disable bitbang mode.
+When kernel driver reattaches, serial port should continue to work.
+Value 0xFFFF disables sending control word and serial port,
+then kernel driver will not reattach.
+If not specified, default 0xFFFF is used.
+</p></dd></dl>
+
+</dd></dl>
+
+<dl>
+<dt id="index-remote_005fbitbang">Interface Driver: <strong>remote_bitbang</strong></dt>
+<dd><p>Drive JTAG and SWD from a remote process. This sets up a UNIX or TCP socket
+connection with a remote process and sends ASCII encoded bitbang requests to
+that process instead of directly driving JTAG and SWD.
+</p>
+<p>The remote_bitbang driver is useful for debugging software running on
+processors which are being simulated.
+</p>
+<dl>
+<dt id="index-remote_005fbitbang-port">Config Command: <strong>remote_bitbang port</strong> <em>number</em></dt>
+<dd><p>Specifies the TCP port of the remote process to connect to or 0 to use UNIX
+sockets instead of TCP.
+</p></dd></dl>
+
+<dl>
+<dt id="index-remote_005fbitbang-host">Config Command: <strong>remote_bitbang host</strong> <em>hostname</em></dt>
+<dd><p>Specifies the hostname of the remote process to connect to using TCP, or the
+name of the UNIX socket to use if remote_bitbang port is 0.
+</p></dd></dl>
+
+<dl>
+<dt id="index-remote_005fbitbang-use_005fremote_005fsleep">Config Command: <strong>remote_bitbang use_remote_sleep</strong> <em>(on|off)</em></dt>
+<dd><p>If this option is enabled, delays will not be executed locally but instead
+forwarded to the remote host. This is useful if the remote host performs its
+own request queuing rather than executing requests immediately.
+</p>
+<p>This is disabled by default. This option must only be enabled if the given
+remote_bitbang host supports receiving the delay information.
+</p></dd></dl>
+
+<p>For example, to connect remotely via TCP to the host foobar you might have
+something like:
+</p>
+<div class="example">
+<pre class="example">adapter driver remote_bitbang
+remote_bitbang port 3335
+remote_bitbang host foobar
+</pre></div>
+
+<p>And if you also wished to enable remote sleeping:
+</p>
+<div class="example">
+<pre class="example">adapter driver remote_bitbang
+remote_bitbang port 3335
+remote_bitbang host foobar
+remote_bitbang use_remote_sleep on
+</pre></div>
+
+<p>To connect to another process running locally via UNIX sockets with socket
+named mysocket:
+</p>
+<div class="example">
+<pre class="example">adapter driver remote_bitbang
+remote_bitbang port 0
+remote_bitbang host mysocket
+</pre></div>
+</dd></dl>
+
+<dl>
+<dt id="index-usb_005fblaster">Interface Driver: <strong>usb_blaster</strong></dt>
+<dd><p>USB JTAG/USB-Blaster compatibles over one of the userspace libraries
+for FTDI chips.
+</p>
+<p>Use <code>adapter usb vid_pid</code> to specify the vendor and product ID of the
+FT245 device. If not specified, default values are used.
+</p>
+<p>For example, Altera USB-Blaster (default):
+</p><div class="example">
+<pre class="example">adapter usb vid_pid 0x09FB 0x6001
+</pre></div>
+<p>The following VID/PID is for Kolja Waschk&rsquo;s USB JTAG:
+</p><div class="example">
+<pre class="example">adapter usb vid_pid 0x16C0 0x06AD
+</pre></div>
+
+<p>Note that the second VID/PID pair passed to <code>adapter usb vid_pid</code> is
+used to detect uninitialized devices.
+</p>
+<p>This driver has several commands, used for configuration before initializing the
+JTAG scan chain:
+</p>
+<dl>
+<dt id="index-usb_005fblaster-pin">Command: <strong>usb_blaster pin</strong> <em>(<samp>pin6</samp>|<samp>pin8</samp>) (<samp>0</samp>|<samp>1</samp>|<samp>s</samp>|<samp>t</samp>)</em></dt>
+<dd><p>Sets the state or function of the unused GPIO pins on USB-Blasters
+(pins 6 and 8 on the female JTAG header). These pins can be used as
+SRST and/or TRST provided the appropriate connections are made on the
+target board.
+</p>
+<p>For example, to use pin 6 as SRST:
+</p><div class="example">
+<pre class="example">usb_blaster pin pin6 s
+reset_config srst_only
+</pre></div>
+</dd></dl>
+
+<dl>
+<dt id="index-usb_005fblaster-lowlevel_005fdriver">Config Command: <strong>usb_blaster lowlevel_driver</strong> <em>(<samp>ftdi</samp>|<samp>ublast2</samp>)</em></dt>
+<dd><p>Chooses the low level access method for the adapter. If not specified,
+<samp>ftdi</samp> is selected unless it wasn&rsquo;t enabled during the
+configure stage. USB-Blaster II needs <samp>ublast2</samp>.
+</p></dd></dl>
+
+<dl>
+<dt id="index-usb_005fblaster-firmware">Config Command: <strong>usb_blaster firmware</strong> <em><var>path</var></em></dt>
+<dd><p>This command specifies <var>path</var> to access USB-Blaster II firmware
+image. To be used with USB-Blaster II only.
+</p></dd></dl>
+
+</dd></dl>
+
+<dl>
+<dt id="index-gw16012">Interface Driver: <strong>gw16012</strong></dt>
+<dd><p><b>Note: This adapter is deprecated and support will be removed in the next release!</b>
+</p>
+<p>Gateworks GW16012 JTAG programmer.
+This has one driver-specific command:
+</p>
+<dl>
+<dt id="index-parport-port-1">Config Command: <strong>parport port</strong> <em>[port_number]</em></dt>
+<dd><p>Display either the address of the I/O port
+(default: 0x378 for LPT1) or the number of the <samp>/dev/parport</samp> device.
+If a parameter is provided, first switch to use that port.
+This is a write-once setting.
+</p></dd></dl>
+</dd></dl>
+
+<dl>
+<dt id="index-jlink">Interface Driver: <strong>jlink</strong></dt>
+<dd><p>SEGGER J-Link family of USB adapters. It currently supports JTAG and SWD
+transports.
+</p>
+<blockquote>
+<p><b>Compatibility Note:</b> SEGGER released many firmware versions for the many hardware versions they
+produced. OpenOCD was extensively tested and intended to run on all of them,
+but some combinations were reported as incompatible. As a general
+recommendation, it is advisable to use the latest firmware version
+available for each hardware version. However the current V8 is a moving
+target, and SEGGER firmware versions released after the OpenOCD was
+released may not be compatible. In such cases it is recommended to
+revert to the last known functional version. For 0.5.0, this is from
+&quot;Feb  8 2012 14:30:39&quot;, packed with 4.42c. For 0.6.0, the last known
+version is from &quot;May  3 2012 18:36:22&quot;, packed with 4.46f.
+</p></blockquote>
+
+<dl>
+<dt id="index-jlink-hwstatus">Command: <strong>jlink hwstatus</strong></dt>
+<dd><p>Display various hardware related information, for example target voltage and pin
+states.
+</p></dd></dl>
+<dl>
+<dt id="index-jlink-freemem">Command: <strong>jlink freemem</strong></dt>
+<dd><p>Display free device internal memory.
+</p></dd></dl>
+<dl>
+<dt id="index-jlink-jtag">Command: <strong>jlink jtag</strong> <em>[<samp>2</samp>|<samp>3</samp>]</em></dt>
+<dd><p>Set the JTAG command version to be used. Without argument, show the actual JTAG
+command version.
+</p></dd></dl>
+<dl>
+<dt id="index-jlink-targetpower">Command: <strong>jlink targetpower</strong> <em>[<samp>0</samp>|<samp>1</samp>|<samp>on</samp>|<samp>off</samp>]</em></dt>
+<dd><p>Switch the 5&nbsp;V target power supply on or off.
+Without argument, show the state of the target power supply.
+The target power supply is usually connected to pin 19 of the 20-pin connector.
+</p></dd></dl>
+<dl>
+<dt id="index-jlink-config">Command: <strong>jlink config</strong></dt>
+<dd><p>Display the device configuration.
+</p></dd></dl>
+<dl>
+<dt id="index-jlink-config-targetpower">Command: <strong>jlink config targetpower</strong> <em>[<samp>on</samp>|<samp>off</samp>]</em></dt>
+<dd><p>Set the target power state on JTAG-pin 19. Without argument, show the target
+power state.
+</p></dd></dl>
+<dl>
+<dt id="index-jlink-config-mac">Command: <strong>jlink config mac</strong> <em>[<samp>ff:ff:ff:ff:ff:ff</samp>]</em></dt>
+<dd><p>Set the MAC address of the device. Without argument, show the MAC address.
+</p></dd></dl>
+<dl>
+<dt id="index-jlink-config-ip">Command: <strong>jlink config ip</strong> <em>[<samp>A.B.C.D</samp>(<samp>/E</samp>|<samp>F.G.H.I</samp>)]</em></dt>
+<dd><p>Set the IP configuration of the device, where A.B.C.D is the IP address, E the
+bit of the subnet mask and F.G.H.I the subnet mask. Without arguments, show the
+IP configuration.
+</p></dd></dl>
+<dl>
+<dt id="index-jlink-config-usb">Command: <strong>jlink config usb</strong> <em>[<samp>0</samp> to <samp>3</samp>]</em></dt>
+<dd><p>Set the USB address of the device. This will also change the USB Product ID
+(PID) of the device. Without argument, show the USB address.
+</p></dd></dl>
+<dl>
+<dt id="index-jlink-config-reset">Command: <strong>jlink config reset</strong></dt>
+<dd><p>Reset the current configuration.
+</p></dd></dl>
+<dl>
+<dt id="index-jlink-config-write">Command: <strong>jlink config write</strong></dt>
+<dd><p>Write the current configuration to the internal persistent storage.
+</p></dd></dl>
+<dl>
+<dt id="index-jlink-emucom-write">Command: <strong>jlink emucom write</strong> <em>&lt;channel&gt; &lt;data&gt;</em></dt>
+<dd><p>Write data to an EMUCOM channel. The data needs to be encoded as hexadecimal
+pairs.
+</p>
+<p>The following example shows how to write the three bytes 0xaa, 0x0b and 0x23 to
+the EMUCOM channel 0x10:
+</p><div class="example">
+<pre class="example">&gt; jlink emucom write 0x10 aa0b23
+</pre></div>
+</dd></dl>
+<dl>
+<dt id="index-jlink-emucom-read">Command: <strong>jlink emucom read</strong> <em>&lt;channel&gt; &lt;length&gt;</em></dt>
+<dd><p>Read data from an EMUCOM channel. The read data is encoded as hexadecimal
+pairs.
+</p>
+<p>The following example shows how to read 4 bytes from the EMUCOM channel 0x0:
+</p><div class="example">
+<pre class="example">&gt; jlink emucom read 0x0 4
+77a90000
+</pre></div>
+</dd></dl>
+<dl>
+<dt id="index-jlink-usb">Config Command: <strong>jlink usb</strong> <em>&lt;<samp>0</samp> to <samp>3</samp>&gt;</em></dt>
+<dd><p><b>Note:</b> This command is deprecated and will be removed in the future.
+</p>
+<p>Set the USB address of the interface, in case more than one adapter is connected
+to the host. If not specified, USB addresses are not considered. Device
+selection via USB address is not always unambiguous. It is recommended to use
+the serial number instead, if possible.
+</p>
+<p>As a configuration command, it can be used only before &rsquo;init&rsquo;.
+</p></dd></dl>
+</dd></dl>
+
+<dl>
+<dt id="index-kitprog">Interface Driver: <strong>kitprog</strong></dt>
+<dd><p>This driver is for Cypress Semiconductor&rsquo;s KitProg adapters. The KitProg is an
+SWD-only adapter that is designed to be used with Cypress&rsquo;s PSoC and PRoC device
+families, but it is possible to use it with some other devices. If you are using
+this adapter with a PSoC or a PRoC, you may need to add
+<code>kitprog init_acquire_psoc</code> or <code>kitprog acquire_psoc</code> to your
+configuration script.
+</p>
+<p>Note that this driver is for the proprietary KitProg protocol, not the CMSIS-DAP
+mode introduced in firmware 2.14. If the KitProg is in CMSIS-DAP mode, it cannot
+be used with this driver, and must either be used with the cmsis-dap driver or
+switched back to KitProg mode. See the Cypress KitProg User Guide for
+instructions on how to switch KitProg modes.
+</p>
+<p>Known limitations:
+</p><ul>
+<li> The frequency of SWCLK cannot be configured, and varies between 1.6 MHz
+and 2.7 MHz.
+</li><li> For firmware versions below 2.14, &quot;JTAG to SWD&quot; sequences are replaced by
+&quot;SWD line reset&quot; in the driver. This is for two reasons. First, the KitProg does
+not support sending arbitrary SWD sequences, and only firmware 2.14 and later
+implement both &quot;JTAG to SWD&quot; and &quot;SWD line reset&quot; in firmware. Earlier firmware
+versions only implement &quot;SWD line reset&quot;. Second, due to a firmware quirk, an
+SWD sequence must be sent after every target reset in order to re-establish
+communications with the target.
+</li><li> Due in part to the limitation above, KitProg devices with firmware below
+version 2.14 will need to use <code>kitprog init_acquire_psoc</code> in order to
+communicate with PSoC 5LP devices. This is because, assuming debug is not
+disabled on the PSoC, the PSoC 5LP needs its JTAG interface switched to SWD
+mode before communication can begin, but prior to firmware 2.14, &quot;JTAG to SWD&quot;
+could only be sent with an acquisition sequence.
+</li></ul>
+
+<dl>
+<dt id="index-kitprog-init_005facquire_005fpsoc">Config Command: <strong>kitprog init_acquire_psoc</strong></dt>
+<dd><p>Indicate that a PSoC acquisition sequence needs to be run during adapter init.
+Please be aware that the acquisition sequence hard-resets the target.
+</p></dd></dl>
+
+<dl>
+<dt id="index-kitprog-acquire_005fpsoc">Command: <strong>kitprog acquire_psoc</strong></dt>
+<dd><p>Run a PSoC acquisition sequence immediately. Typically, this should not be used
+outside of the target-specific configuration scripts since it hard-resets the
+target as a side-effect.
+This is necessary for &quot;reset halt&quot; on some PSoC 4 series devices.
+</p></dd></dl>
+
+<dl>
+<dt id="index-kitprog-info">Command: <strong>kitprog info</strong></dt>
+<dd><p>Display various adapter information, such as the hardware version, firmware
+version, and target voltage.
+</p></dd></dl>
+</dd></dl>
+
+<dl>
+<dt id="index-parport">Interface Driver: <strong>parport</strong></dt>
+<dd>
+<p>This driver supports PC parallel port bit-banging adapters.
+Only JTAG is supported as transport protocol.
+The driver supports Linux, FreeBSD, and Windows.
+However, the Windows support is untested and unmaintained.
+</p>
+<p>The pin configuration is handled by the generic command <a href="#adapter-gpio"><code>adapter gpio</code></a>.
+In addition to the JTAG signals, the driver also supports the activity LED signal.
+</p>
+<p>The data and status pins of the parallel port are used as output and input pins, respectively.
+The pin direction is given in the following table.
+</p>
+<table>
+<thead><tr><th width="20%">Pin direction</th></tr></thead>
+<tr><td width="20%">Input</td><td width="10%">~11</td><td width="10%">10</td><td width="10%">12</td><td width="10%">13</td><td width="10%">15</td><td width="10%">-</td><td width="10%">-</td><td width="10%">-</td></tr>
+<tr><td width="20%">Output</td><td width="10%">9</td><td width="10%">8</td><td width="10%">7</td><td width="10%">6</td><td width="10%">5</td><td width="10%">4</td><td width="10%">3</td><td width="10%">2</td></tr>
+</table>
+
+<dl>
+<dt id="index-parport-port-2">Config Command: <strong>parport port</strong> <em>file</em></dt>
+<dd><p>Specify the device file of the parallel port device.
+The parallel port device file is usually <samp>/dev/parportX</samp> on Linux and <samp>/dev/ppiX</samp> on FreeBSD.
+</p>
+<p>For legacy reason, the port number <var>X</var> can be specified instead of the device file.
+<b>Note:</b> Using the port number is a deprecated feature and will be removed in the future.
+</p>
+<p>When using direct I/O, the number is the I/O port number.
+The default port number is 0x378 (LTP1).
+<b>Note:</b> Direct I/O support is deprecated and will be removed in the future.
+</p></dd></dl>
+
+<dl>
+<dt id="index-parport-write_005fon_005fexit">Config Command: <strong>parport write_on_exit</strong> <em>(<samp>on</samp>|<samp>off</samp>)</em></dt>
+<dd><p><b>Note:</b> This command is deprecated and will be removed in the future.
+Use the command <code>adapter gpio</code> to configure the pin states before the adapter terminates its operation.
+</p>
+<p>Configure whether the driver sets the value specified by <code>adapter gpio</code> to the output pins on shutdown.
+</p></dd></dl>
+
+<dl>
+<dt id="index-parport-toggling_005ftime">Config Command: <strong>parport toggling_time</strong> <em>time</em></dt>
+<dd><p>Configure how many nanoseconds the hardware needs to toggle TCK.
+The driver uses this value to obey the <code>adapter speed</code> configuration.
+</p>
+<p>The default setting should work reasonably well on commodity PC hardware.
+However, you may want to calibrate for your specific hardware.
+</p>
+<blockquote>
+<p><b>Tip:</b> To measure the toggling time with a logic analyzer or a digital storage
+oscilloscope, follow the procedure below:
+</p><div class="example">
+<pre class="example">&gt; parport toggling_time 1000
+&gt; adapter speed 500
+</pre></div>
+
+<p>This sets the maximum JTAG clock speed of the hardware, but
+the actual speed probably deviates from the requested 500 kHz.
+Now, measure the time between the two closest spaced TCK transitions.
+You can use <code>runtest 1000</code> or something similar to generate a
+large set of samples.
+Update the setting to match your measurement:
+</p>
+<div class="example">
+<pre class="example">&gt; parport toggling_time &lt;measured nanoseconds&gt;
+</pre></div>
+
+<p>Now the clock speed will be a better match for <code>adapter speed</code>
+command given in OpenOCD scripts and event handlers.
+</p>
+<p>You can do something similar with many digital multimeters, but note
+that you&rsquo;ll probably need to run the clock continuously for several
+seconds before it decides what clock rate to show. Adjust the
+toggling time up or down until the measured clock rate is a good
+match with the rate you specified in the <code>adapter speed</code> command;
+be conservative.
+</p></blockquote>
+</dd></dl>
+</dd></dl>
+
+<dl>
+<dt id="index-presto">Interface Driver: <strong>presto</strong></dt>
+<dd><p>ASIX PRESTO USB JTAG programmer.
+</p></dd></dl>
+
+<dl>
+<dt id="index-rlink">Interface Driver: <strong>rlink</strong></dt>
+<dd><p>Raisonance RLink USB adapter
+</p></dd></dl>
+
+<dl>
+<dt id="index-usbprog">Interface Driver: <strong>usbprog</strong></dt>
+<dd><p>usbprog is a freely programmable USB adapter.
+</p></dd></dl>
+
+<dl>
+<dt id="index-vsllink">Interface Driver: <strong>vsllink</strong></dt>
+<dd><p>vsllink is part of Versaloon which is a versatile USB programmer.
+</p>
+<blockquote>
+<p><b>Note:</b> This defines quite a few driver-specific commands,
+which are not currently documented here.
+</p></blockquote>
+</dd></dl>
+
+<span id="hla_005finterface"></span><dl>
+<dt id="index-hla">Interface Driver: <strong>hla</strong></dt>
+<dd><p>This is a driver that supports multiple High Level Adapters.
+This type of adapter does not expose some of the lower level api&rsquo;s
+that OpenOCD would normally use to access the target.
+</p>
+<p>Currently supported adapters include the STMicroelectronics ST-LINK, TI ICDI
+and Nuvoton Nu-Link.
+</p>
+<p>ST-LINK firmware version &gt;= V2.J21.S4 recommended due to issues with earlier
+versions of firmware where serial number is reset after first use.  Suggest
+using ST firmware update utility to upgrade ST-LINK firmware even if current
+version reported is V2.J21.S4.
+The ST-LINK firmware update utility is available for download from
+<a href="https://www.st.com/en/development-tools/stsw-link007.html">ST website</a>.
+</p>
+<dl>
+<dt id="index-hla-device_005fdesc">Config Command: <strong>hla device_desc</strong> <em>description</em></dt>
+<dd><p>Currently Not Supported.
+</p></dd></dl>
+
+<dl>
+<dt id="index-hla-layout">Config Command: <strong>hla layout</strong> <em>(<samp>stlink</samp>|<samp>icdi</samp>|<samp>nulink</samp>)</em></dt>
+<dd><p>Specifies the adapter layout to use.
+</p></dd></dl>
+
+<dl>
+<dt id="index-hla-stlink_005fbackend">Config Command: <strong>hla stlink_backend</strong> <em>(usb | tcp [port])</em></dt>
+<dd><p><em>ST-Link only:</em> Choose between &rsquo;exclusive&rsquo; USB communication (the default backend) or
+&rsquo;shared&rsquo; mode using ST-Link TCP server (the default port is 7184).
+</p>
+<p><em>Note:</em> ST-Link TCP server is a binary application provided by ST
+available from <a href="https://www.st.com/en/development-tools/st-link-server.html">ST-LINK server software module</a>.
+</p></dd></dl>
+
+<dl>
+<dt id="index-hla-command">Command: <strong>hla command</strong> <em>command</em></dt>
+<dd><p>Execute a custom adapter-specific command. The <var>command</var> string is
+passed as is to the underlying adapter layout handler.
+</p></dd></dl>
+</dd></dl>
+
+<span id="st_005flink_005fdap_005finterface"></span><dl>
+<dt id="index-st_002dlink">Interface Driver: <strong>st-link</strong></dt>
+<dd><p>This is a driver that supports STMicroelectronics adapters ST-LINK/V2
+(from 2015 firmware V2J24), STLINK-V3 and STLINK-V3PWR, thanks to a new API that provides
+directly access the arm ADIv5 DAP.
+</p>
+<p>The older API that requires HLA transport is deprecated and will be dropped
+from OpenOCD. In mean time it&rsquo;s still available by using <samp>interface/stlink-hla.cfg</samp>.
+The HLA interface file can be put as first command line argument to
+force using is in place of the default DAP API.
+</p><div class="example">
+<pre class="example">openocd -f interface/stlink-hla.cfg -f board/st_nucleo_f4.cfg
+</pre></div>
+
+<p>The new API provide access to multiple AP on the same DAP, but the
+maximum number of the AP port is limited by the specific firmware version
+(e.g. firmware V2J29 has 3 as maximum AP number, while V2J32 has 8).
+An error is returned for any AP number above the maximum allowed value.
+</p>
+<p><em>Note:</em> Either these same adapters and their older versions are
+also supported by <a href="#hla_005finterface">the hla interface driver</a>.
+</p>
+<dl>
+<dt id="index-st_002dlink-backend">Config Command: <strong>st-link backend</strong> <em>(usb | tcp [port])</em></dt>
+<dd><p>Choose between &rsquo;exclusive&rsquo; USB communication (the default backend) or
+&rsquo;shared&rsquo; mode using ST-Link TCP server (the default port is 7184).
+</p>
+<p><em>Note:</em> ST-Link TCP server is a binary application provided by ST
+available from <a href="https://www.st.com/en/development-tools/st-link-server.html">ST-LINK server software module</a>.
+</p>
+<p><em>Note:</em> ST-Link TCP server does not support the SWIM transport.
+</p></dd></dl>
+
+<dl>
+<dt id="index-st_002dlink-cmd">Command: <strong>st-link cmd</strong> <em>rx_n (tx_byte)+</em></dt>
+<dd><p>Sends an arbitrary command composed by the sequence of bytes <var>tx_byte</var>
+and receives <var>rx_n</var> bytes.
+</p>
+<p>For example, the command to read the target&rsquo;s supply voltage is one byte 0xf7 followed
+by 15 bytes zero. It returns 8 bytes, where the first 4 bytes represent the ADC sampling
+of the reference voltage 1.2V and the last 4 bytes represent the ADC sampling of half
+the target&rsquo;s supply voltage.
+</p><div class="example">
+<pre class="example">&gt; st-link cmd 8 0xf7 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+0xf1 0x05 0x00 0x00 0x0b 0x08 0x00 0x00
+</pre></div>
+<p>The result can be converted to Volts (ignoring the most significant bytes, always zero)
+</p><div class="example">
+<pre class="example">&gt; set a [st-link cmd 8 0xf7 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0]
+&gt; set n [expr {[lindex $a 4] + 256 * [lindex $a 5]}]
+&gt; set d [expr {[lindex $a 0] + 256 * [lindex $a 1]}]
+&gt; echo [expr {2 * 1.2 * $n / $d}]
+3.24891518738
+</pre></div>
+</dd></dl>
+</dd></dl>
+
+<dl>
+<dt id="index-opendous">Interface Driver: <strong>opendous</strong></dt>
+<dd><p>opendous-jtag is a freely programmable USB adapter.
+</p></dd></dl>
+
+<dl>
+<dt id="index-ulink">Interface Driver: <strong>ulink</strong></dt>
+<dd><p>This is the Keil ULINK v1 JTAG debugger.
+</p></dd></dl>
+
+<dl>
+<dt id="index-xds110">Interface Driver: <strong>xds110</strong></dt>
+<dd><p>The XDS110 is included as the embedded debug probe on many Texas Instruments
+LaunchPad evaluation boards. The XDS110 is also available as a stand-alone USB
+debug probe with the added capability to supply power to the target board. The
+following commands are supported by the XDS110 driver:
+</p>
+<dl>
+<dt id="index-xds110-supply">Config Command: <strong>xds110 supply</strong> <em>voltage_in_millivolts</em></dt>
+<dd><p>Available only on the XDS110 stand-alone probe. Sets the voltage level of the
+XDS110 power supply. A value of 0 leaves the supply off. Otherwise, the supply
+can be set to any value in the range 1800 to 3600 millivolts.
+</p></dd></dl>
+
+<dl>
+<dt id="index-xds110-info">Command: <strong>xds110 info</strong></dt>
+<dd><p>Displays information about the connected XDS110 debug probe (e.g. firmware
+version).
+</p></dd></dl>
+</dd></dl>
+
+<dl>
+<dt id="index-xlnx_005fpcie_005fxvc">Interface Driver: <strong>xlnx_pcie_xvc</strong></dt>
+<dd><p>This driver supports the Xilinx Virtual Cable (XVC) over PCI Express.
+It is commonly found in Xilinx based PCI Express designs. It allows debugging
+fabric based JTAG/SWD devices such as Cortex-M1/M3 microcontrollers. Access to this is
+exposed via extended capability registers in the PCI Express configuration space.
+</p>
+<p>For more information see Xilinx PG245 (Section on From_PCIE_to_JTAG mode).
+</p>
+<dl>
+<dt id="index-xlnx_005fpcie_005fxvc-config">Config Command: <strong>xlnx_pcie_xvc config</strong> <em>device</em></dt>
+<dd><p>Specifies the PCI Express device via parameter <var>device</var> to use.
+</p>
+<p>The correct value for <var>device</var> can be obtained by looking at the output
+of lscpi -D (first column) for the corresponding device.
+</p>
+<p>The string will be of the format &quot;DDDD:BB:SS.F&quot; such as &quot;0000:65:00.1&quot;.
+</p>
+</dd></dl>
+</dd></dl>
+
+<dl>
+<dt id="index-xlnx_005faxi_005fxvc">Interface Driver: <strong>xlnx_axi_xvc</strong></dt>
+<dd><p>This driver supports the Xilinx JTAG mapping over AXI using the AXI to JTAG
+Converter or the AXI-to-JTAG mode of the debug bridge.
+It is commonly found in Xilinx MPSoC based designs. It allows debugging
+fabric based JTAG/SWD devices such as Cortex-M1/M3 or RISC-V softcores. Access to this
+is exposed via extended capability registers in the AXI-mapped configuration space.
+</p>
+<dl>
+<dt id="index-xlnx_005faxi_005fxvc-dev_005faddr">Config Command: <strong>xlnx_axi_xvc dev_addr</strong> <em>addr</em></dt>
+<dd><p>Specifies the address of the AXI-mapped registers via parameter <var>addr</var>.
+</p>
+<p>The correct value for <var>addr</var> is specified in the &quot;Address Editor&quot; tab
+in Vivado.
+</p></dd></dl>
+</dd></dl>
+
+<dl>
+<dt id="index-bcm2835gpio">Interface Driver: <strong>bcm2835gpio</strong></dt>
+<dd><p>This GPIO interface is present in Raspberry Pi 0-4 which is a cheap
+single-board computer exposing some GPIOs on its expansion header.
+</p>
+<p><em>Note:</em> for Raspberry Pi 5, use <b>linuxgpiod</b> not this driver.
+</p>
+<p>The driver accesses memory-mapped GPIO peripheral registers directly
+for maximum performance, but the only possible race condition is for
+the pins&rsquo; modes/muxing (which is highly unlikely), so it should be
+able to coexist nicely with both sysfs bitbanging and various
+peripherals&rsquo; kernel drivers. The driver restores the previous
+configuration on exit.
+</p>
+<p>GPIO configuration is handled by the generic command <a href="#adapter-gpio"><code>adapter gpio</code></a>.
+</p>
+<p>See <samp>interface/raspberrypi-native.cfg</samp> for a sample config and
+<samp>interface/raspberrypi-gpio-connector.cfg</samp> for pinout.
+</p>
+<dl>
+<dt id="index-bcm2835gpio-speed_005fcoeffs">Config Command: <strong>bcm2835gpio speed_coeffs</strong> <em><var>speed_coeff</var> <var>speed_offset</var></em></dt>
+<dd><p>Set SPEED_COEFF and SPEED_OFFSET for delay calculations. If unspecified,
+speed_coeff defaults to 113714, and speed_offset defaults to 28.
+</p></dd></dl>
+
+<dl>
+<dt id="index-bcm2835gpio-peripheral_005fmem_005fdev">Config Command: <strong>bcm2835gpio peripheral_mem_dev</strong> <em><var>device</var></em></dt>
+<dd><p>Set the device path for access to the memory mapped GPIO control registers.
+Uses <samp>/dev/gpiomem</samp> by default, this is also the preferred option with
+respect to system security.
+If overridden to <samp>/dev/mem</samp>:
+</p><ul class="no-bullet">
+<li>- OpenOCD needs <code>cap_sys_rawio</code> or run as root to open <samp>/dev/mem</samp>.
+Please be aware of security issues imposed by running OpenOCD with
+elevated user rights and by <samp>/dev/mem</samp> itself.
+</li><li>- correct <code>peripheral_base</code> must be configured.
+</li><li>- GPIO 0-27 pads are set to the limited slew rate
+and drive strength is reduced to 4 mA (2 mA on RPi 4).
+</li></ul>
+
+</dd></dl>
+
+<dl>
+<dt id="index-bcm2835gpio-peripheral_005fbase">Config Command: <strong>bcm2835gpio peripheral_base</strong> <em><var>base</var></em></dt>
+<dd><p>Set the peripheral base register address to access GPIOs.
+Ignored if <samp>/dev/gpiomem</samp> is used. For the RPi1, use
+0x20000000. For RPi2 and RPi3, use 0x3F000000. For RPi4, use 0xFE000000.
+</p></dd></dl>
+
+</dd></dl>
+
+<dl>
+<dt id="index-imx_005fgpio">Interface Driver: <strong>imx_gpio</strong></dt>
+<dd><p>i.MX SoC is present in many community boards. Wandboard is an example
+of the one which is most popular.
+</p>
+<p>This driver is mostly the same as bcm2835gpio.
+</p>
+<p>See <samp>interface/imx-native.cfg</samp> for a sample config and
+pinout.
+</p>
+</dd></dl>
+
+
+<dl>
+<dt id="index-am335xgpio">Interface Driver: <strong>am335xgpio</strong> <em>The AM335x SoC is present in BeagleBone</em></dt>
+<dd><p>Black and BeagleBone Green single-board computers which expose some of the GPIOs
+on the two expansion headers.
+</p>
+<p>For maximum performance the driver accesses memory-mapped GPIO peripheral
+registers directly. The memory mapping requires read and write permission to
+kernel memory; if /dev/gpiomem exists it will be used, otherwise /dev/mem will
+be used. The driver restores the GPIO state on exit.
+</p>
+<p>All four GPIO ports are available. GPIO configuration is handled by the generic
+command <a href="#adapter-gpio"><code>adapter gpio</code></a>.
+</p>
+<dl>
+<dt id="index-am335xgpio-speed_005fcoeffs">Config Command: <strong>am335xgpio speed_coeffs</strong> <em><var>speed_coeff</var> <var>speed_offset</var></em></dt>
+<dd><p>Set SPEED_COEFF and SPEED_OFFSET for delay calculations. If unspecified
+speed_coeff defaults to 600000 and speed_offset defaults to 575.
+</p></dd></dl>
+
+<p>See <samp>interface/beaglebone-swd-native.cfg</samp> for a sample configuration file.
+</p>
+</dd></dl>
+
+<dl>
+<dt id="index-linuxspidev">Interface Driver: <strong>linuxspidev</strong></dt>
+<dd><p>Linux provides userspace access to SPI through spidev. Full duplex SPI
+transactions are used to simultaneously read and write to/from the target to
+emulate the SWD transport.
+</p>
+<dl>
+<dt id="index-spidev-path">Config Command: <strong>spidev path</strong> <em>path</em></dt>
+<dd><p>Specifies the path to the spidev device.
+</p></dd></dl>
+
+<dl>
+<dt id="index-spidev-mode">Config Command: <strong>spidev mode</strong> <em>value</em></dt>
+<dd><p>Set the mode of the spi port with optional bit flags (default=3).
+See /usr/include/linux/spi/spidev.h for all of the SPI mode options.
+</p></dd></dl>
+
+<dl>
+<dt id="index-spidev-queue_005fentries">Config Command: <strong>spidev queue_entries</strong> <em>value</em></dt>
+<dd><p>Set the maximum number of queued transactions per spi exchange (default=64).
+More queued transactions may offer greater performance when the target doesn&rsquo;t
+need to wait. On the contrary higher numbers will reduce performance when the
+target requests a wait as all queued transactions will need to be exchanged
+before spidev can see the wait request.
+</p></dd></dl>
+
+<p>If built with linuxgpiod driver, optional SRST signal can be configured
+with generic command <a href="#adapter-gpio"><code>adapter gpio</code></a>.
+</p>
+<p>See <samp>tcl/interface/spidev_example.cfg</samp> for a sample configuration file.
+</p>
+<p>Electrical connections:
+</p><div class="example">
+<pre class="example">+--------------+                +--------------+
+|              |     1K         |              |
+|          MOSI|---/\/\/\---+   |              |
+|     Host     |            |   |    Target    |
+|          MISO|------------+---|SWDIO         |
+|              |                |              |
+|           SCK|----------------|SWDCLK        |
+|              |                |              |
++--------------+                +--------------+
+</pre></div>
+
+<p>The 1K resistor works well with most MCUs up to 3 MHz. A lower resistance
+could be used to achieve higher speeds granted that the target SWDIO pin has
+enough drive strength to pull the signal high while being pulled low by this
+resistor.
+</p>
+<p>If you are having trouble here are some tips:
+</p>
+<ul>
+<li> <b>Make sure MISO and MOSI are tied together with a 1K resistor.</b>
+MISO should be attached to the target.
+
+</li><li> <b>Make sure that your host and target are using the same I/O voltage</b>
+(for example both are using 3.3 volts).
+
+</li><li> <b>Your host&rsquo;s SPI port may not idle low.</b>
+This will lead to an additional clock edge being sent to the target, causing
+the host and target being 1 clock off from each other. Try setting
+SPI_MOSI_IDLE_LOW in spi_mode. Try using a different spi_mode (0 - 3).
+
+</li><li> <b>Your target may pull SWDIO and/or SWDCLK high.</b>
+This will create an extra edge when the host releases control of the SPI port
+at the end of a transaction. You&rsquo;ll need to confirm this with a scope or meter.
+Try installing 10K resistors on SWDIO and SWDCLK to ground to stop this.
+
+</li></ul>
+</dd></dl>
+
+<dl>
+<dt id="index-linuxgpiod">Interface Driver: <strong>linuxgpiod</strong></dt>
+<dd><p>Linux provides userspace access to GPIO through libgpiod since Linux kernel
+version v4.6. The driver emulates either JTAG or SWD transport through
+bitbanging. There are no driver-specific commands, all GPIO configuration is
+handled by the generic command <a href="#adapter-gpio"><code>adapter gpio</code></a>. This
+driver supports the resistor pull options provided by the <code>adapter gpio</code>
+command but the underlying hardware may not be able to support them.
+</p>
+<p>See <samp>interface/dln-2-gpiod.cfg</samp> for a sample configuration file.
+</p></dd></dl>
+
+
+<dl>
+<dt id="index-sysfsgpio">Interface Driver: <strong>sysfsgpio</strong></dt>
+<dd><p>Linux legacy userspace access to GPIO through sysfs is deprecated from Linux kernel version v5.3.
+Prefer using <b>linuxgpiod</b>, instead.
+</p>
+<p>See <samp>interface/sysfsgpio-raspberrypi.cfg</samp> for a sample config.
+</p></dd></dl>
+
+
+<dl>
+<dt id="index-openjtag">Interface Driver: <strong>openjtag</strong></dt>
+<dd><p>OpenJTAG compatible USB adapter.
+This defines some driver-specific commands:
+</p>
+<dl>
+<dt id="index-openjtag-variant">Config Command: <strong>openjtag variant</strong> <em>variant</em></dt>
+<dd><p>Specifies the variant of the OpenJTAG adapter (see <a href="http://www.openjtag.org/">http://www.openjtag.org/</a>).
+Currently valid <var>variant</var> values include:
+</p>
+<ul class="no-bullet">
+<li>- <b>standard</b> Standard variant (default).
+</li><li>- <b>cy7c65215</b> Cypress CY7C65215 Dual Channel USB-Serial Bridge Controller
+(see <a href="http://www.cypress.com/?rID=82870">http://www.cypress.com/?rID=82870</a>).
+</li></ul>
+</dd></dl>
+</dd></dl>
+
+
+<dl>
+<dt id="index-vdebug">Interface Driver: <strong>vdebug</strong></dt>
+<dd><p>Cadence Virtual Debug Interface driver.
+</p>
+<dl>
+<dt id="index-vdebug-server">Config Command: <strong>vdebug server</strong> <em>host:port</em></dt>
+<dd><p>Specifies the host and TCP port number where the vdebug server runs.
+</p></dd></dl>
+
+<dl>
+<dt id="index-vdebug-batching">Config Command: <strong>vdebug batching</strong> <em>value</em></dt>
+<dd><p>Specifies the batching method for the vdebug request. Possible values are
+0 for no batching
+1 or wr to batch write transactions together (default)
+2 or rw to batch both read and write transactions
+</p></dd></dl>
+
+<dl>
+<dt id="index-vdebug-polling">Config Command: <strong>vdebug polling</strong> <em>min max</em></dt>
+<dd><p>Takes two values, representing the polling interval in ms. Lower values mean faster
+debugger responsiveness, but lower emulation performance. The minimum should be
+around 10, maximum should not exceed 1000, which is the default gdb and keepalive
+timeout value.
+</p></dd></dl>
+
+<dl>
+<dt id="index-vdebug-bfm_005fpath">Config Command: <strong>vdebug bfm_path</strong> <em>path clk_period</em></dt>
+<dd><p>Specifies the hierarchical path and input clk period of the vdebug BFM in the design.
+The hierarchical path uses Verilog notation top.inst.inst
+The clock period must include the unit, for instance 40ns.
+</p></dd></dl>
+
+<dl>
+<dt id="index-vdebug-mem_005fpath">Config Command: <strong>vdebug mem_path</strong> <em>path base size</em></dt>
+<dd><p>Specifies the hierarchical path to the design memory instance for backdoor access.
+Up to 4 memories can be specified. The hierarchical path uses Verilog notation.
+The base specifies start address in the design address space, size its size in bytes.
+Both values can use hexadecimal notation with prefix 0x.
+</p></dd></dl>
+</dd></dl>
+
+<dl>
+<dt id="index-jtag_005fdpi">Interface Driver: <strong>jtag_dpi</strong></dt>
+<dd><p>SystemVerilog Direct Programming Interface (DPI) compatible driver for
+JTAG devices in emulation. The driver acts as a client for the SystemVerilog
+DPI server interface.
+</p>
+<dl>
+<dt id="index-jtag_005fdpi-set_005fport">Config Command: <strong>jtag_dpi set_port</strong> <em>port</em></dt>
+<dd><p>Specifies the TCP/IP port number of the SystemVerilog DPI server interface.
+</p></dd></dl>
+
+<dl>
+<dt id="index-jtag_005fdpi-set_005faddress">Config Command: <strong>jtag_dpi set_address</strong> <em>address</em></dt>
+<dd><p>Specifies the hostname or IP address of the SystemVerilog DPI server interface.
+</p></dd></dl>
+</dd></dl>
+
+<dl>
+<dt id="index-jtag_005fvpi">Interface Driver: <strong>jtag_vpi</strong></dt>
+<dd><p>A JTAG driver acting as a client for the JTAG VPI server interface.
+</p>
+<dl>
+<dt id="index-jtag_005fvpi-set_005faddress">Config Command: <strong>jtag_vpi set_address</strong> <em>address</em></dt>
+<dd><p>Specifies the hostname or IP address of the JTAG VPI server.
+</p></dd></dl>
+
+<dl>
+<dt id="index-jtag_005fvpi-set_005fport">Config Command: <strong>jtag_vpi set_port</strong> <em>port</em></dt>
+<dd><p>Specifies the TCP/IP port number of the JTAG VPI server.
+</p></dd></dl>
+
+<dl>
+<dt id="index-jtag_005fvpi-stop_005fsim_005fon_005fexit">Config Command: <strong>jtag_vpi stop_sim_on_exit</strong> <em>(<samp>on</samp>|<samp>off</samp>)</em></dt>
+<dd><p>Specifies whether simulation stop command shall be sent before OpenOCD exits.
+The default is <samp>off</samp>.
+</p></dd></dl>
+</dd></dl>
+
+
+<dl>
+<dt id="index-buspirate">Interface Driver: <strong>buspirate</strong></dt>
+<dd>
+<p>This driver is for the Bus Pirate (see <a href="http://dangerousprototypes.com/docs/Bus_Pirate">http://dangerousprototypes.com/docs/Bus_Pirate</a>) and compatible devices.
+It uses a simple data protocol over a serial port connection.
+</p>
+<p>Most hardware development boards have a UART, a real serial port, or a virtual USB serial device, so this driver
+allows you to start building your own JTAG adapter without the complexity of a custom USB connection.
+</p>
+<dl>
+<dt id="index-buspirate-port">Config Command: <strong>buspirate port</strong> <em>serial_port</em></dt>
+<dd><p>Specify the serial port&rsquo;s filename. For example:
+</p><div class="example">
+<pre class="example">buspirate port /dev/ttyUSB0
+</pre></div>
+</dd></dl>
+
+<dl>
+<dt id="index-buspirate-speed">Config Command: <strong>buspirate speed</strong> <em>(normal|fast)</em></dt>
+<dd><p>Set the communication speed to 115k (normal) or 1M (fast). For example:
+</p><div class="example">
+<pre class="example">buspirate speed normal
+</pre></div>
+</dd></dl>
+
+<dl>
+<dt id="index-buspirate-mode">Config Command: <strong>buspirate mode</strong> <em>(normal|open-drain)</em></dt>
+<dd><p>Set the Bus Pirate output mode.
+</p><ul class="no-bullet">
+<li>- In normal mode (push/pull), do not enable the pull-ups, and do not connect I/O header pin VPU to JTAG VREF.
+</li><li>- In open drain mode, you will then need to enable the pull-ups.
+</li></ul>
+<p>For example:
+</p><div class="example">
+<pre class="example">buspirate mode normal
+</pre></div>
+</dd></dl>
+
+<dl>
+<dt id="index-buspirate-pullup">Config Command: <strong>buspirate pullup</strong> <em>(0|1)</em></dt>
+<dd><p>Whether to connect (1) or not (0) the I/O header pin VPU (JTAG VREF)
+to the pull-up/pull-down resistors on MOSI (JTAG TDI), CLK (JTAG TCK), MISO (JTAG TDO) and CS (JTAG TMS).
+For example:
+</p><div class="example">
+<pre class="example">buspirate pullup 0
+</pre></div>
+</dd></dl>
+
+<dl>
+<dt id="index-buspirate-vreg">Config Command: <strong>buspirate vreg</strong> <em>(0|1)</em></dt>
+<dd><p>Whether to enable (1) or disable (0) the built-in voltage regulator,
+which can be used to supply power to a test circuit through
+I/O header pins +3V3 and +5V. For example:
+</p><div class="example">
+<pre class="example">buspirate vreg 0
+</pre></div>
+</dd></dl>
+
+<dl>
+<dt id="index-buspirate-led">Command: <strong>buspirate led</strong> <em>(0|1)</em></dt>
+<dd><p>Turns the Bus Pirate&rsquo;s LED on (1) or off (0). For example:
+</p></dd></dl>
+<div class="example">
+<pre class="example">buspirate led 1
+</pre></div>
+
+</dd></dl>
+
+<dl>
+<dt id="index-esp_005fusb_005fjtag">Interface Driver: <strong>esp_usb_jtag</strong></dt>
+<dd><p>Espressif JTAG driver to communicate with ESP32-C3, ESP32-C6, ESP32-H2 and ESP32-S3 chips and ESP USB Bridge board using OpenOCD.
+These chips have built-in JTAG circuitry and can be debugged without any additional hardware.
+Only an USB cable connected to the D+/D- pins is necessary.
+</p>
+<dl>
+<dt id="index-espusbjtag-tdo">Command: <strong>espusbjtag tdo</strong></dt>
+<dd><p>Returns the current state of the TDO line
+</p></dd></dl>
+
+<dl>
+<dt id="index-espusbjtag-setio">Command: <strong>espusbjtag setio</strong> <em>setio</em></dt>
+<dd><p>Manually set the status of the output lines with the order of (tdi tms tck trst srst)
+</p><div class="example">
+<pre class="example">espusbjtag setio 0 1 0 1 0
+</pre></div>
+</dd></dl>
+
+<dl>
+<dt id="index-espusbjtag-caps_005fdescriptor">Config Command: <strong>espusbjtag caps_descriptor</strong> <em>caps_descriptor</em></dt>
+<dd><p>Set the jtag descriptor to read capabilities of ESP usb jtag driver
+</p><div class="example">
+<pre class="example">espusbjtag caps_descriptor 0x2000
+</pre></div>
+</dd></dl>
+
+<dl>
+<dt id="index-espusbjtag-chip_005fid">Config Command: <strong>espusbjtag chip_id</strong> <em>chip_id</em></dt>
+<dd><p>Set chip id to transfer to the ESP USB bridge board
+</p><div class="example">
+<pre class="example">espusbjtag chip_id 1
+</pre></div>
+</dd></dl>
+
+</dd></dl>
+
+<dl>
+<dt id="index-dmem">Interface Driver: <strong>dmem</strong> <em>Direct Memory access debug interface</em></dt>
+<dd>
+<p>The Texas Instruments K3 SoC family provides memory access to DAP
+and coresight control registers. This allows control over the
+microcontrollers directly from one of the processors on the SOC
+itself.
+</p>
+<p>For maximum performance, the driver accesses the debug registers
+directly over the SoC memory map. The memory mapping requires read
+and write permission to kernel memory via &quot;/dev/mem&quot; and assumes that
+the system firewall configurations permit direct access to the debug
+memory space.
+</p>
+<pre class="verbatim">+-----------+
+|  OpenOCD  |   SoC mem map (/dev/mem)
+|    on     +--------------+
+| Cortex-A53|              |
++-----------+              |
+                           |
++-----------+        +-----v-----+
+|Cortex-M4F &lt;--------+           |
++-----------+        |           |
+                     |  DebugSS  |
++-----------+        |           |
+|Cortex-M4F &lt;--------+           |
++-----------+        +-----------+
+</pre>
+<p>NOTE: Firewalls are configurable in K3 SoC and depending on various types of
+device configuration, this function may be blocked out. Typical behavior
+observed in such cases is a firewall exception report on the security
+controller and armv8 processor reporting a system error.
+</p>
+<p>See <samp>tcl/board/ti/am625-self-hosted.cfg</samp> for a sample configuration
+file.
+</p>
+<dl>
+<dt id="index-dmem-info">Command: <strong>dmem info</strong></dt>
+<dd><p>Print the DAPBUS dmem configuration.
+</p></dd></dl>
+
+<dl>
+<dt id="index-dmem-device">Config Command: <strong>dmem device</strong> <em>device_path</em></dt>
+<dd><p>Set the DAPBUS memory access device (default: /dev/mem).
+</p></dd></dl>
+
+<dl>
+<dt id="index-dmem-base_005faddress">Config Command: <strong>dmem base_address</strong> <em>base_address</em></dt>
+<dd><p>Set the DAPBUS base address which is used to access CoreSight
+compliant Access Ports (APs) directly.
+</p></dd></dl>
+
+<dl>
+<dt id="index-dmem-ap_005faddress_005foffset">Config Command: <strong>dmem ap_address_offset</strong> <em>offset_address</em></dt>
+<dd><p>Set the address offset between Access Ports (APs).
+</p></dd></dl>
+
+<dl>
+<dt id="index-dmem-max_005faps">Config Command: <strong>dmem max_aps</strong> <em>n</em></dt>
+<dd><p>Set the maximum number of valid access ports on the SoC.
+</p></dd></dl>
+
+<dl>
+<dt id="index-dmem-emu_005fap_005flist">Config Command: <strong>dmem emu_ap_list</strong> <em>n</em></dt>
+<dd><p>Set the list of Access Ports (APs) that need to be emulated. This
+emulation mode supports software translation of an AP request into an
+address mapped transaction that does not rely on physical AP hardware.
+This maybe needed if the AP is either denied access via memory map or
+protected using other SoC mechanisms.
+</p></dd></dl>
+
+<dl>
+<dt id="index-dmem-emu_005fbase_005faddress_005frange">Config Command: <strong>dmem emu_base_address_range</strong> <em>base_address address_window_size</em></dt>
+<dd><p>Set the emulated address and address window size. Both of these
+parameters must be aligned to page size.
+</p></dd></dl>
+</dd></dl>
+
+<dl>
+<dt id="index-rshim">Interface Driver: <strong>rshim</strong></dt>
+<dd>
+<p>rshim is a user-space host driver and management interface for
+NVIDIA (formerly Mellanox) BlueField DPUs and SoCs.
+It enables direct access to the Arm Debug Access Port (DAP) on BlueField devices.
+</p>
+<dl>
+<dt id="index-rshim-device">Config Command: <strong>rshim device</strong> <em>device_path</em></dt>
+<dd><p>Set the rshim device path (default: /dev/rshim0/rshim).
+</p></dd></dl>
+</dd></dl>
+
+<dl>
+<dt id="index-xvc">Interface Driver: <strong>xvc</strong></dt>
+<dd><p>This driver implements bitbang mode of JTAG devices
+using Xilinx Virtual Cable messages over TCP/IP.
+This implementation is XVC protocol 1.0/1.1 compatible. However, &rsquo;mrd&rsquo; and &rsquo;mwr&rsquo;
+extensions introduced in version 1.1 are not supported. Refer to:
+<a href="https://github.com/Xilinx/XilinxVirtualCable">https://github.com/Xilinx/XilinxVirtualCable</a> for protocol specification.
+</p>
+<p>An implementation of XVC server to gpiod is available in
+<a href="https://pypi.org/project/xvc-gpiod">https://pypi.org/project/xvc-gpiod</a>
+and is suitable for testing this driver.
+</p>
+<p>Example configuration:
+</p>
+<div class="example">
+<pre class="example">xvc host 192.168.3.192
+xvc port 5000
+</pre></div>
+
+<dl>
+<dt id="index-xvc-host">Config Command: <strong>xvc host</strong> <em><var>hostname</var></em></dt>
+<dd><p>Specifies the hostname of the remote debugger or UNIX socket to connect to.
+</p></dd></dl>
+
+<dl>
+<dt id="index-xvc-port">Config Command: <strong>xvc port</strong> <em><var>number</var></em></dt>
+<dd><p>Specifies the port of the remote process to connect to.
+&rsquo;0&rsquo; is a special case where UNIX sockets are used.
+</p></dd></dl>
+
+</dd></dl>
+
+<dl>
+<dt id="index-eud">Interface Driver: <strong>eud</strong></dt>
+<dd><p>The EUD (Embedded USB Debugger) is a multi-function debug IP found on a
+plethora of Qualcomm SoCs. When enabled and put into debug mode (the
+other mode being bypass), it hijacks a USB port of the device and
+exposes a USB hub on it, with a number of debug devices (control,
+ATB trace, JTAG, SWD and COM port).
+</p>
+<p>This OpenOCD driver configures the SWD sub-device to allow debugging
+over that protocol.
+</p>
+</dd></dl>
+
+<span id="Transport-Configuration"></span><h3 class="section">8.3 Transport Configuration</h3>
+<span id="index-Transport"></span>
+<p>As noted earlier, depending on the version of OpenOCD you use,
+and the debug adapter you are using,
+several transports may be available to
+communicate with debug targets (or perhaps to program flash memory).
+</p><dl>
+<dt id="index-transport-list">Command: <strong>transport list</strong></dt>
+<dd><p>displays the names of the transports supported by this
+version of OpenOCD.
+</p></dd></dl>
+
+<dl>
+<dt id="index-transport-select">Command: <strong>transport select</strong> <em>[transport_name]</em></dt>
+<dd><p>Select which of the supported transports to use in this OpenOCD session.
+</p>
+<p>When invoked with <samp>transport_name</samp>, attempts to select the named
+transport. The transport must be supported by the debug adapter
+hardware and by the version of OpenOCD you are using (including the
+adapter&rsquo;s driver).
+When invoked with no transport name:
+</p><ul class="no-bullet">
+<li>- if no transport has been selected yet, it auto-selects the first transport supported by the debug adapter
+</li><li>- it returns the name of the session&rsquo;s selected transport
+</li></ul>
+</dd></dl>
+
+<span id="JTAG-Transport"></span><h4 class="subsection">8.3.1 JTAG Transport</h4>
+<span id="index-JTAG-1"></span>
+<p>JTAG is the original transport supported by OpenOCD, and most
+of the OpenOCD commands support it.
+JTAG transports expose a chain of one or more Test Access Points (TAPs),
+each of which must be explicitly declared.
+JTAG supports both debugging and boundary scan testing.
+Flash programming support is built on top of debug support.
+</p>
+<p>JTAG transport is selected with the command <code>transport select
+jtag</code>. This command has to be used also for <a href="#hla_005finterface">the hla interface
+driver</a> and <a href="#st_005flink_005fdap_005finterface">the st-link interface driver</a>.
+</p>
+<span id="SWD-Transport"></span><h4 class="subsection">8.3.2 SWD Transport</h4>
+<span id="index-SWD"></span>
+<span id="index-Serial-Wire-Debug"></span>
+<p>SWD (Serial Wire Debug) is an ARM-specific transport which exposes one
+Debug Access Point (DAP, which must be explicitly declared.
+(SWD uses fewer signal wires than JTAG.)
+SWD is debug-oriented, and does not support boundary scan testing.
+Flash programming support is built on top of debug support.
+(Some processors support both JTAG and SWD.)
+</p>
+<p>SWD transport is selected with the command <code>transport select
+swd</code>. This command has to be used also for <a href="#hla_005finterface">the hla interface
+driver</a> and <a href="#st_005flink_005fdap_005finterface">the st-link interface driver</a>.
+</p>
+<dl>
+<dt id="index-swd-newdap">Config Command: <strong>swd newdap</strong> <em>...</em></dt>
+<dd><p>Declares a single DAP which uses SWD transport.
+Parameters are currently the same as &quot;jtag newtap&quot; but this is
+expected to change.
+</p></dd></dl>
+
+<span id="index-SWD-multi_002ddrop"></span>
+<p>The newer SWD devices (SW-DP v2 or SWJ-DP v2) support the multi-drop extension
+of SWD protocol: two or more devices can be connected to one SWD adapter.
+SWD transport works in multi-drop mode if <a href="TAP-Declaration.html#dap_005fcreate">DAP</a> is configured
+with both <code>-dp-id</code> and <code>-instance-id</code> parameters regardless how many
+DAPs are created.
+</p>
+<p>Not all adapters and adapter drivers support SWD multi-drop. Only the following
+adapter drivers are SWD multi-drop capable:
+cmsis_dap (use an adapter with CMSIS-DAP version 2.0), ftdi, all bitbang based.
+</p>
+<span id="swimtransport"></span><span id="SWIM-Transport"></span><h4 class="subsection">8.3.3 SWIM Transport</h4>
+<span id="index-SWIM"></span>
+<span id="index-Single-Wire-Interface-Module"></span>
+<p>The Single Wire Interface Module (SWIM) is a low-pin-count debug protocol used
+by the STMicroelectronics MCU family STM8 and documented in the
+<a href="https://www.st.com/resource/en/user_manual/cd00173911.pdf">User Manual UM470</a>.
+</p>
+<p>SWIM does not support boundary scan testing nor multiple cores.
+</p>
+<p>The SWIM transport is selected with the command <code>transport select swim</code>.
+</p>
+<p>The concept of TAPs does not fit in the protocol since SWIM does not implement
+a scan chain. Nevertheless, the current SW model of OpenOCD requires defining a
+virtual SWIM TAP through the command <code>swim newtap basename tap_type</code>.
+The TAP definition must precede the target definition command
+<code>target create target_name stm8 -tap basename.tap_type</code>.
+</p>
+<span id="jtagspeed"></span><span id="JTAG-Speed"></span><h3 class="section">8.4 JTAG Speed</h3>
+<p>JTAG clock setup is part of system setup.
+It <em>does not belong with interface setup</em> since any interface
+only knows a few of the constraints for the JTAG clock speed.
+Sometimes the JTAG speed is
+changed during the target initialization process: (1) slow at
+reset, (2) program the CPU clocks, (3) run fast.
+Both the &quot;slow&quot; and &quot;fast&quot; clock rates are functions of the
+oscillators used, the chip, the board design, and sometimes
+power management software that may be active.
+</p>
+<p>The speed used during reset, and the scan chain verification which
+follows reset, can be adjusted using a <code>reset-start</code>
+target event handler.
+It can then be reconfigured to a faster speed by a
+<code>reset-init</code> target event handler after it reprograms those
+CPU clocks, or manually (if something else, such as a boot loader,
+sets up those clocks).
+See <a href="CPU-Configuration.html#targetevents">Target Events</a>.
+When the initial low JTAG speed is a chip characteristic, perhaps
+because of a required oscillator speed, provide such a handler
+in the target config file.
+When that speed is a function of a board-specific characteristic
+such as which speed oscillator is used, it belongs in the board
+config file instead.
+In both cases it&rsquo;s safest to also set the initial JTAG clock rate
+to that same slow speed, so that OpenOCD never starts up using a
+clock speed that&rsquo;s faster than the scan chain can support.
+</p>
+<div class="example">
+<pre class="example">jtag_rclk 3000
+$_TARGET.cpu configure -event reset-start { jtag_rclk 3000 }
+</pre></div>
+
+<p>If your system supports adaptive clocking (RTCK), configuring
+JTAG to use that is probably the most robust approach.
+However, it introduces delays to synchronize clocks; so it
+may not be the fastest solution.
+</p>
+<p><b>NOTE:</b> Script writers should consider using <code>jtag_rclk</code>
+instead of <code>adapter speed</code>, but only for (ARM) cores and boards
+which support adaptive clocking.
+</p>
+<dl>
+<dt id="index-adapter-speed">Command: <strong>adapter speed</strong> <em>max_speed_kHz</em></dt>
+<dd><p>A non-zero speed is in kHz. Hence: 3000 is 3 MHz.
+The debug adapter usually supports a limited number of
+speeds. The speed actually used won&rsquo;t be faster
+than the speed specified.
+</p>
+<p>Chip data sheets generally include a top debug clock rate.
+It might be further lowered by PCB routing or wiring in case
+of an external adapter.
+</p>
+<p>The actual rate is sometimes a function of a CPU core clock,
+and is normally less than that peak rate.
+For example, the legacy ARM7, ARM9, ARM11 cores accept JTAG clock
+at most one sixth of the CPU clock.
+Note the modern ARM ADI v5+ based debug circuitry is always self-clocked
+and the debug clock frequency can be much higher than CPU clock.
+</p>
+<p>Speed 0 (khz) selects RTCK method.
+See <a href="FAQ.html#faqrtck">FAQ RTCK</a>.
+If your system uses RTCK, you won&rsquo;t need to change the
+JTAG clocking after setup.
+Not all interfaces, boards, or targets support &ldquo;rtck&rdquo;.
+If the interface device can not
+support it, an error is returned when you try to use RTCK.
+</p></dd></dl>
+
+<dl>
+<dt id="index-jtag_005frclk">Function: <strong>jtag_rclk</strong> <em>fallback_speed_kHz</em></dt>
+<dd><span id="index-adaptive-clocking"></span>
+<span id="index-RTCK-1"></span>
+<p>This Tcl proc (defined in <samp>startup.tcl</samp>) attempts to enable RTCK/RCLK.
+If that fails (maybe the interface, board, or target doesn&rsquo;t
+support it), falls back to the specified frequency.
+</p><div class="example">
+<pre class="example"># Fall back to 3 MHz if RTCK is not supported
+jtag_rclk 3000
+</pre></div>
+</dd></dl>
+
+<hr>
+<div class="header">
+<p>
+Next: <a href="Reset-Configuration.html" accesskey="n" rel="next">Reset Configuration</a>, Previous: <a href="Server-Configuration.html" accesskey="p" rel="prev">Server Configuration</a>, Up: <a href="index.html" accesskey="u" rel="up">Top</a> &nbsp; [<a href="index.html#SEC_Contents" title="Table of contents" rel="contents">Contents</a>][<a href="OpenOCD-Concept-Index.html" title="Index" rel="index">Index</a>]</p>
+</div>
+
+
+
+</body>
+</html>

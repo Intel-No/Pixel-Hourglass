@@ -1,0 +1,36 @@
+{
+  "model": "CW32L010F8U6",
+  "board": "C1-0266 Rev A1.4",
+  "probe": "{\"capabilities\": {\"jtag\": true, \"raw\": \"03\", \"swd\": true}, \"firmware\": null, \"interface\": \"C251:F001 MI_02 HID\", \"packet_bytes\": 64, \"packet_count\": 32, \"product\": \"CMSIS-DAP_LU\", \"protocol\": \"1.0\"}",
+  "tool": "Pixel Hourglass CW32 read 1.1 / 100 kHz / 0 retries",
+  "region": "main_flash",
+  "start": 0,
+  "end_inclusive": 65535,
+  "expected_size": 65536,
+  "sram_bytes": 4096,
+  "excluded": [
+    "OTP",
+    "boot",
+    "UID",
+    "other configuration"
+  ],
+  "reads": [
+    {
+      "file": "flash-1.bin",
+      "started": "2026-12-15T00:02:21.144835+09:00",
+      "size": 65536,
+      "sha256": "0f92f36672594320223d3a23815bd04f864b1163875ef61d41a2460bd0c80c71",
+      "ended": "2026-12-15T00:02:52.648900+09:00"
+    },
+    {
+      "file": "flash-2.bin",
+      "started": "2026-12-15T00:02:52.649472+09:00",
+      "size": 65536,
+      "sha256": "0f92f36672594320223d3a23815bd04f864b1163875ef61d41a2460bd0c80c71",
+      "ended": "2026-12-15T00:03:24.152273+09:00"
+    }
+  ],
+  "byte_equal": true,
+  "sha256_equal": true,
+  "verified": true
+}

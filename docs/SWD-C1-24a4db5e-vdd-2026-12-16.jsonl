@@ -1,0 +1,13 @@
+{"time": "2026-12-16T21:50:30.660163+09:00", "event": "probe", "info": {"product": "CMSIS-DAP_LU", "interface": "C251:F001 MI_02 HID", "protocol": "1.0", "capabilities": {"raw": "03", "swd": true, "jtag": true}, "packet_bytes": 64, "packet_count": 32, "firmware": null}, "requested_hz": 100000, "retries": 0}
+{"time": "2026-12-16T21:50:30.674837+09:00", "event": "dp_id", "value": "0xbc11477"}
+{"time": "2026-12-16T21:50:30.682825+09:00", "event": "dp_status", "value": "0x40"}
+{"time": "2026-12-16T21:50:30.687811+09:00", "event": "power_requested"}
+{"time": "2026-12-16T21:50:30.704867+09:00", "event": "ap_idr", "value": "0x4770031"}
+{"time": "2026-12-16T21:50:30.709971+09:00", "event": "ap_cfg", "value": "0x0"}
+{"time": "2026-12-16T21:50:35.723017+09:00", "event": "matched", "model": "CW32L010F8U6", "load": "da2bb7543e5cf8431945319f55a04a5c9748510722942c772fe575927b9005be"}
+{"time": "2026-12-16T21:50:35.845856+09:00", "event": "adc_bgr_mv", "mv": 1211}
+{"time": "2026-12-16T21:50:36.025841+09:00", "event": "before", "values": [0, 0, 0, 0, 0, 0, 0, 0]}
+{"time": "2026-12-16T21:50:36.403846+09:00", "event": "adc_config_restored"}
+{"time": "2026-12-16T21:50:36.439829+09:00", "event": "apben1_restored"}
+{"time": "2026-12-16T21:50:36.444874+09:00", "event": "power_request_released"}
+{"time": "2026-12-16T21:50:36.446846+09:00", "event": "stopped", "error": "TransferError"}

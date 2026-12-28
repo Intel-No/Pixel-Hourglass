@@ -1,0 +1,12 @@
+{"time": "2026-12-17T22:36:05.166348+09:00", "event": "probe", "info": {"product": "CMSIS-DAP_LU", "interface": "C251:F001 MI_02 HID", "protocol": "1.0", "capabilities": {"raw": "03", "swd": true, "jtag": true}, "packet_bytes": 64, "packet_count": 32, "firmware": null}, "requested_hz": 100000, "retries": 0}
+{"time": "2026-12-17T22:36:05.181123+09:00", "event": "dp_id", "value": "0xbc11477"}
+{"time": "2026-12-17T22:36:05.189038+09:00", "event": "dp_status", "value": "0x40"}
+{"time": "2026-12-17T22:36:05.194073+09:00", "event": "power_requested"}
+{"time": "2026-12-17T22:36:05.211045+09:00", "event": "ap_idr", "value": "0x4770031"}
+{"time": "2026-12-17T22:36:05.216072+09:00", "event": "ap_cfg", "value": "0x0"}
+{"time": "2026-12-17T22:36:10.714181+09:00", "event": "image", "sha256": "bc622c3a7900cb835c2e8de8ee96e64170b5be3b1950ff3d6a4607f95d26d1cd"}
+{"time": "2026-12-17T22:36:11.370370+09:00", "event": "resume", "diag": 5, "editor": "0x0", "pending_key": 0, "save": 0, "mode": 2, "failure_count": 3, "failed_stage": 6, "attempts": 2, "phase": 0, "stage": 6, "visible": 0, "elapsed": 788712, "tick": 4000, "sys": ["0x0", "0x11", "0xc00", "0x1c0a24", "0x30", "0x102", "0x0"], "last_success": [2026, 12, 17, 21, 27], "pending": [2026, 12, 17, 21, 29], "state": 4, "fault": 2, "since_ms": 356469, "keys": 12, "pins": "0x0", "clock": ["0x8b", "0x0", "0x40", "0x3fff"], "rtc": "2026-12-17T21:36:11+08:00"}
+{"time": "2026-12-17T22:36:11.478173+09:00", "event": "time_check", "before": "2026-12-17T21:36:11.370597+08:00", "device": "2026-12-17T21:36:11+08:00", "after": "2026-12-17T21:36:11.478093+08:00"}
+{"time": "2026-12-17T22:36:11.946437+09:00", "event": "stop_config", "sys": [0, 17, 3072, 1837604, 48, 258, 0, 513], "A": [387, 385, 392], "B": [115, 140], "ram": [5, 4000, 0, 0, 0, 0, 0, 6, 356495, 0, 16777471, 0, 0]}
+{"time": "2026-12-17T22:36:11.951124+09:00", "event": "power_request_released"}
+{"time": "2026-12-17T22:36:11.953132+09:00", "event": "disconnected"}

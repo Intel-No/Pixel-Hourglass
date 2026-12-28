@@ -1,0 +1,43 @@
+{"beijing": "2026-12-27T14:47:17.867763+08:00", "event": "probe", "info": {"product": "CMSIS-DAP_LU", "interface": "C251:F001 MI_02 HID", "protocol": "1.0", "capabilities": {"raw": "03", "swd": true, "jtag": true}, "packet_bytes": 64, "packet_count": 32, "firmware": null}, "requested_hz": 100000, "retries": 0}
+{"beijing": "2026-12-27T14:47:17.882304+08:00", "event": "dp_id", "value": "0xbc11477"}
+{"beijing": "2026-12-27T14:47:17.890261+08:00", "event": "dp_status", "value": "0x40"}
+{"beijing": "2026-12-27T14:47:17.895331+08:00", "event": "power_requested"}
+{"beijing": "2026-12-27T14:47:17.908299+08:00", "event": "ap_idr", "value": "0x4770031"}
+{"beijing": "2026-12-27T14:47:17.913272+08:00", "event": "ap_cfg", "value": "0x0"}
+{"beijing": "2026-12-27T14:47:17.943636+08:00", "event": "files", "previous": "d66ca292e4d34fc994feb9ff7abaadda8ed34ce4d182535f0f63ffba4746b0a2", "elf": "268c2265f5507fe64804ac1664e6f7b87a7d8d80a438faa0179c94faef6b34a5", "writer": "5cc1fe0c44986b09f12da5c60ab88a945c3bc0eb5ad1a945f402a58c0a76556f", "expected": "49a055e9a4d456877db96d2355c2368bf741fe57474f54930971d5f292bfae85", "plan": [10, 9]}
+{"beijing": "2026-12-27T14:47:18.062262+08:00", "event": "identity", "model": "CW32L010F8U6"}
+{"beijing": "2026-12-27T14:47:18.160313+08:00", "event": "SYSCTRL", "CR0": "0x0", "CR1": "0x11", "CR2": "0xc00", "AHBEN": "0x30", "APBEN2": "0x102", "APBEN1": "0x0"}
+{"beijing": "2026-12-27T14:47:18.251323+08:00", "event": "GPIOA", "DIR": "0x183", "PUR": "0x0", "AFRL": "0x3300000", "ANALOG": "0x181", "IDR": "0x188"}
+{"beijing": "2026-12-27T14:47:18.342278+08:00", "event": "GPIOB", "DIR": "0xff", "PUR": "0x8c", "AFRL": "0x0", "ANALOG": "0x73", "IDR": "0x8c"}
+{"beijing": "2026-12-27T14:47:18.407244+08:00", "event": "RTC", "CR0": "0x0", "CR1": "0x0", "PSC": "0x3fff"}
+{"beijing": "2026-12-27T14:47:18.407318+08:00", "event": "SPI", "skipped": "clock off"}
+{"beijing": "2026-12-27T14:47:18.459224+08:00", "event": "debug", "SYSCTRL_DEBUG": "0x7e7", "DHCSR": "0x1000000", "DEMCR": "0x0", "VTOR": "0x0"}
+{"beijing": "2026-12-27T14:47:49.523321+08:00", "event": "prior_complete", "sha256": "d66ca292e4d34fc994feb9ff7abaadda8ed34ce4d182535f0f63ffba4746b0a2", "full_bytes": 65536}
+{"beijing": "2026-12-27T14:47:49.892269+08:00", "event": "lvd", "cr0": "0x121"}
+{"beijing": "2026-12-27T14:47:50.659244+08:00", "event": "vdd_check", "phase": "isolated", "count": 128, "low": 0}
+{"beijing": "2026-12-27T14:47:50.989264+08:00", "event": "halted"}
+{"beijing": "2026-12-27T14:47:51.266374+08:00", "event": "ahben_before", "value": "0x30"}
+{"beijing": "2026-12-27T14:47:51.348210+08:00", "event": "ahben_enable_verified", "value": "0x32"}
+{"beijing": "2026-12-27T14:47:53.966289+08:00", "event": "prior_match", "pc": "0x254", "level": 0, "old_pages": "5e06945190884930a6c070bffc23dda189544e70b8dde2a22a6edfd1f138ff7f"}
+{"beijing": "2026-12-27T14:47:55.700238+08:00", "event": "writer_stop", "page": 11, "pc": "0x20000100", "result": 165}
+{"beijing": "2026-12-27T14:47:55.817211+08:00", "event": "handshake_verified"}
+{"beijing": "2026-12-27T14:47:55.974257+08:00", "event": "vdd_check", "phase": "before_10", "count": 16, "low": 0}
+{"beijing": "2026-12-27T14:47:56.940212+08:00", "event": "page_submit", "page": 10, "sha256": "86c85eb3d05d5323e19a22af9028251a821925679c8780f78ba5375d34f8cf71"}
+{"beijing": "2026-12-27T14:47:57.122231+08:00", "event": "writer_stop", "page": 10, "pc": "0x20000100", "result": 165}
+{"beijing": "2026-12-27T14:47:57.501233+08:00", "event": "page_verified", "page": 10, "locked": true}
+{"beijing": "2026-12-27T14:47:57.623200+08:00", "event": "vdd_check", "phase": "after_10", "count": 8, "low": 0}
+{"beijing": "2026-12-27T14:47:57.780246+08:00", "event": "vdd_check", "phase": "before_9", "count": 16, "low": 0}
+{"beijing": "2026-12-27T14:47:58.746331+08:00", "event": "page_submit", "page": 9, "sha256": "e2b673c454c15d02ac88795174615770e51740b6c137c22fda4dca436e78bdec"}
+{"beijing": "2026-12-27T14:47:58.928246+08:00", "event": "writer_stop", "page": 9, "pc": "0x20000100", "result": 165}
+{"beijing": "2026-12-27T14:47:59.307288+08:00", "event": "page_verified", "page": 9, "locked": true}
+{"beijing": "2026-12-27T14:47:59.429205+08:00", "event": "vdd_check", "phase": "after_9", "count": 8, "low": 0}
+{"beijing": "2026-12-27T14:48:07.362351+08:00", "event": "readback", "size": 16384}
+{"beijing": "2026-12-27T14:48:15.122204+08:00", "event": "readback", "size": 32768}
+{"beijing": "2026-12-27T14:48:22.882213+08:00", "event": "readback", "size": 49152}
+{"beijing": "2026-12-27T14:48:30.642322+08:00", "event": "readback", "size": 65536}
+{"beijing": "2026-12-27T14:48:30.642507+08:00", "event": "image_verified", "sha256": "49a055e9a4d456877db96d2355c2368bf741fe57474f54930971d5f292bfae85", "unchanged_outside_pages": 64512}
+{"beijing": "2026-12-27T14:48:30.864233+08:00", "event": "ahben_restore_verified", "value": "0x30"}
+{"beijing": "2026-12-27T14:48:31.185270+08:00", "event": "lvd", "cr0": "0x0"}
+{"beijing": "2026-12-27T14:48:31.413228+08:00", "event": "configuration", "cr0": "0x0", "cr1": "0x0", "prescale": "0x3fff", "ier": "0x0", "lse": "0x1c0a24", "sys1": "0x11", "sys2": "0xc00"}
+{"beijing": "2026-12-27T14:48:31.418278+08:00", "event": "power_request_released"}
+{"beijing": "2026-12-27T14:48:31.420228+08:00", "event": "stopped", "error": "Unexpected RTC configuration"}

@@ -1,0 +1,19 @@
+{"time": "2026-12-16T21:22:44.890470+09:00", "event": "probe", "info": {"product": "CMSIS-DAP_LU", "interface": "C251:F001 MI_02 HID", "protocol": "1.0", "capabilities": {"raw": "03", "swd": true, "jtag": true}, "packet_bytes": 64, "packet_count": 32, "firmware": null}, "requested_hz": 100000, "retries": 0}
+{"time": "2026-12-16T21:22:44.905851+09:00", "event": "dp_id", "value": "0xbc11477"}
+{"time": "2026-12-16T21:22:44.913808+09:00", "event": "dp_status", "value": "0x40"}
+{"time": "2026-12-16T21:22:44.918831+09:00", "event": "power_requested"}
+{"time": "2026-12-16T21:22:44.931838+09:00", "event": "ap_idr", "value": "0x4770031"}
+{"time": "2026-12-16T21:22:44.936816+09:00", "event": "ap_cfg", "value": "0x0"}
+{"time": "2026-12-16T21:22:48.979969+09:00", "event": "matched", "model": "CW32L010F8U6", "flash8192": "de350ca4491b2bd1c4f06d3633ef0d4dc41df6f29604f79f17bf59fa15e6dd13"}
+{"time": "2026-12-16T21:22:49.192887+09:00", "event": "startup", "diag": 2, "tick": 1, "elapsed": 2000, "minute": 0, "editor": "0x0", "edge": 0, "queued": 0, "first": 2, "last": 2, "saving": 0, "hz": 4000000}
+{"time": "2026-12-16T21:22:49.336795+09:00", "event": "clocks", "sys0": "0x0", "sys1": "0x1", "sys2": "0xc00", "LSE": "0xa22", "AHBEN": "0x30", "APBEN2": "0x102", "APBEN1": "0x0", "resetflag": "0x1"}
+{"time": "2026-12-16T21:22:49.498926+09:00", "event": "rtc", "cr0": "0x0", "cr1": "0x0", "psc": "0x3fff", "ier": "0x0", "date": "0x1000", "rtc_time": "0x120000", "time2": "0x120000", "date2": "0x1000"}
+{"time": "2026-12-16T21:22:49.624833+09:00", "event": "buttons", "dir": "0xff", "pull": "0x80", "analog": "0x7f", "rise": "0x0", "fall": "0x0", "idr": "0x80"}
+{"time": "2026-12-16T21:22:49.725837+09:00", "event": "display", "last_success": [0, 0, 0, 0, 0], "pending": [0, 0, 0, 0, 0], "state": 0, "fault": 0, "since_ms": 0, "stage": 0, "mode": 0}
+{"time": "2026-12-16T21:22:52.023855+09:00", "event": "startup", "diag": 2, "tick": 1, "elapsed": 2000, "minute": 0, "editor": "0x0", "edge": 0, "queued": 0, "first": 2, "last": 2, "saving": 0, "hz": 4000000}
+{"time": "2026-12-16T21:22:52.167850+09:00", "event": "clocks", "sys0": "0x0", "sys1": "0x1", "sys2": "0xc00", "LSE": "0xa22", "AHBEN": "0x30", "APBEN2": "0x102", "APBEN1": "0x0", "resetflag": "0x1"}
+{"time": "2026-12-16T21:22:52.329909+09:00", "event": "rtc", "cr0": "0x0", "cr1": "0x0", "psc": "0x3fff", "ier": "0x0", "date": "0x1000", "rtc_time": "0x120000", "time2": "0x120000", "date2": "0x1000"}
+{"time": "2026-12-16T21:22:52.455804+09:00", "event": "buttons", "dir": "0xff", "pull": "0x80", "analog": "0x7f", "rise": "0x0", "fall": "0x0", "idr": "0x80"}
+{"time": "2026-12-16T21:22:52.556813+09:00", "event": "display", "last_success": [0, 0, 0, 0, 0], "pending": [0, 0, 0, 0, 0], "state": 0, "fault": 0, "since_ms": 0, "stage": 0, "mode": 0}
+{"time": "2026-12-16T21:22:52.561889+09:00", "event": "power_request_released"}
+{"time": "2026-12-16T21:22:52.563825+09:00", "event": "disconnected"}

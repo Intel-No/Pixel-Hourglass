@@ -1,0 +1,11 @@
+{"beijing": "2026-12-15T19:52:38.675340+08:00", "event": "dp_id", "value": "0xbc11477", "hz": 100000, "retries": 0}
+{"beijing": "2026-12-15T19:52:38.683328+08:00", "event": "dp_status", "value": "0x40"}
+{"beijing": "2026-12-15T19:52:38.688439+08:00", "event": "power_requested"}
+{"beijing": "2026-12-15T19:52:38.701429+08:00", "event": "ap_idr", "value": "0x4770031"}
+{"beijing": "2026-12-15T19:52:38.706315+08:00", "event": "ap_cfg", "value": "0x0"}
+{"beijing": "2026-12-15T19:52:42.749594+08:00", "event": "matched", "model": "CW32L010F8U6", "flash8192": "f197c835a540e9608ea0d3247986f4eb40dfdc24ac71554d914cea09a6f383db"}
+{"beijing": "2026-12-15T19:52:42.913410+08:00", "event": "configuration", "cr0": "0x8b", "cr1": "0x0", "prescale": "0x3fff", "ier": "0x40", "lse": "0x1c0a24", "sys1": "0x11", "sys2": "0xc00"}
+{"beijing": "2026-12-15T19:52:43.211452+08:00", "event": "display", "rtc": "2027-01-01T21:26:42+08:00", "last_success": [2027, 1, 1, 21, 26], "pending": [2027, 1, 1, 21, 26], "state": 0, "fault": 0, "since_ms": 2562804, "diag": 3, "minute_event": 0, "tick": 4000, "elapsed_ms": 2603638, "armed": 1, "valid": 1, "mode": 1, "stage": 17, "spi": false}
+{"beijing": "2026-12-15T19:52:45.810464+08:00", "event": "display", "rtc": "2027-01-01T21:26:44+08:00", "last_success": [2027, 1, 1, 21, 26], "pending": [2027, 1, 1, 21, 26], "state": 0, "fault": 0, "since_ms": 2562804, "diag": 3, "minute_event": 0, "tick": 4000, "elapsed_ms": 2603638, "armed": 1, "valid": 1, "mode": 1, "stage": 17, "spi": false}
+{"beijing": "2026-12-15T19:52:45.815400+08:00", "event": "power_request_released"}
+{"beijing": "2026-12-15T19:52:45.817507+08:00", "event": "disconnected"}

@@ -1,0 +1,33 @@
+In file included from build\cw32\sdk\Libraries\inc/cw32l010_rtc.h:37,
+                 from build\cw32\sdk\Libraries\src\cw32l010_rtc.c:28:
+build\cw32\sdk\Libraries\src\cw32l010_rtc.c: In function 'RTC_AWT_PSC_set':
+build\cw32\sdk\Libraries\inc/cw32l010_rtc.h:227:66: warning: comparison is always true due to limited range of data type [-Wtype-limits]
+  227 | #define IS_RTC_AWT_PSC1(val)                    ((uint32_t)(val) <= 0x000000FFUL)
+      |                                                                  ^~
+build\cw32\sdk\Libraries\inc/base_types.h:121:34: note: in definition of macro 'assert_param'
+  121 |     #define assert_param(expr) ((expr) ? (void)0U : assert_failed((uint8_t *)__FILE__, __LINE__))
+      |                                  ^~~~
+build\cw32\sdk\Libraries\src\cw32l010_rtc.c:765:18: note: in expansion of macro 'IS_RTC_AWT_PSC1'
+  765 |     assert_param(IS_RTC_AWT_PSC1(PSC1A));
+      |                  ^~~~~~~~~~~~~~~
+arm-none-eabi-gcc.exe (Arm GNU Toolchain 14.3.Rel1 (Build arm-14.174)) 14.3.1 20250623
+Application objects only (bytes, before linking)
+text	   data	    bss	    dec	    hex	filename
+    464	      0	      0	    464	    1d0	core.o
+    426	      0	      0	    426	    1aa	font.o
+    386	      0	      0	    386	    182	hourglass.o
+    778	      0	      0	    778	    30a	refresh.o
+   1055	      0	      0	   1055	    41f	ui.o
+    484	      0	      0	    484	    1e4	app.o
+CW32 header layout and HAL include check passed
+C1-0266 Rev A1.4 input routines
+text	   data	    bss	    dec	    hex	filename
+    332	      0	      0	    332	    14c	c1_0266.o
+CW32L010 library compile checks: digitalsign, gpio, spi, rtc, pwr, sysctrl
+Relocatable link passed. Runtime symbols: __aeabi_idiv, __aeabi_idivmod, memcpy, memset
+text	   data	    bss	    dec	    hex	filename
+   3593	      0	      0	   3593	    e09	check_app.rel
+Verified Arm v6S-M / Thumb-1 archive: libpixel_hourglass.a
+text	   data	    bss	    dec	    hex	filename
+   3925	      0	      0	   3925	    f55	check_c1_0266.rel
+No boot image, no USB or device access.

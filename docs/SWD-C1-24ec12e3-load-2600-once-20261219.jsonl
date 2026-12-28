@@ -1,0 +1,55 @@
+{"beijing": "2026-12-19T20:53:18.045754+08:00", "event": "probe", "info": {"product": "CMSIS-DAP_LU", "interface": "C251:F001 MI_02 HID", "protocol": "1.0", "capabilities": {"raw": "03", "swd": true, "jtag": true}, "packet_bytes": 64, "packet_count": 32, "firmware": null}, "requested_hz": 100000, "retries": 0}
+{"beijing": "2026-12-19T20:53:18.061170+08:00", "event": "dp_id", "value": "0xbc11477"}
+{"beijing": "2026-12-19T20:53:18.069118+08:00", "event": "dp_status", "value": "0x40"}
+{"beijing": "2026-12-19T20:53:18.074054+08:00", "event": "power_requested"}
+{"beijing": "2026-12-19T20:53:18.091094+08:00", "event": "ap_idr", "value": "0x4770031"}
+{"beijing": "2026-12-19T20:53:18.096062+08:00", "event": "ap_cfg", "value": "0x0"}
+{"beijing": "2026-12-19T20:53:18.363105+08:00", "event": "early", "model": "CW32L010F8U6", "raw": [5, 4000, 422344, 0], "reset": "0x1", "apben2": "0x102"}
+{"beijing": "2026-12-19T20:53:23.703077+08:00", "event": "image", "sha256": "8475e146bfcd3eb72926602d107ddc6e4dc2e28aa27e82d9575d1d17cbe4bbbe"}
+{"beijing": "2026-12-19T20:53:23.736058+08:00", "event": "initial_debug", "value": "0x3000000"}
+{"beijing": "2026-12-19T20:53:30.304065+08:00", "event": "sample", "last_success": [0, 0, 0, 0, 0], "pending": [2026, 12, 19, 20, 45], "state": 3, "fault": 2, "since_ms": 281, "diag": 5, "tick": 4000, "elapsed_ms": 434344, "minute": 0, "reset": "0x1", "lse": "0x1c0a24", "editor": "0x106", "saving": 0, "rtc_check": 0, "spi": false, "stage": 6, "mode": 2, "command": "0x4", "wait_ms": 344, "failures": 1, "failed_stage": 6, "recoveries": 0, "failed_at": 10344, "reset_phase": 0, "clock": ["0x0", "0x0", "0x0", "0x3fff"], "stopped_calendar": ["0x6261219", "0x284502", "0x6261219", "0x284502"]}
+{"beijing": "2026-12-19T20:53:35.332104+08:00", "event": "baseline", "cr0": 0, "cr1": 0, "sr": 0}
+{"beijing": "2026-12-19T20:53:35.386061+08:00", "event": "lvd", "requested": "0x121", "cr0": "0x121", "cr1": "0x0"}
+{"beijing": "2026-12-19T20:53:35.609046+08:00", "event": "rest", "samples": 32, "low": 0}
+{"beijing": "2026-12-19T20:53:36.051095+08:00", "event": "screen_request", "queued": 4, "edge": 1}
+{"beijing": "2026-12-19T20:53:36.311067+08:00", "event": "load", "start_ms": 29, "end_ms": 242, "stage": 6, "state": 2, "samples": 40, "low": 34, "first_low": 6}
+{"beijing": "2026-12-19T20:53:36.596098+08:00", "event": "load", "start_ms": 314, "end_ms": 527, "stage": 6, "state": 2, "samples": 40, "low": 40, "first_low": 0}
+{"beijing": "2026-12-19T20:53:36.881050+08:00", "event": "load", "start_ms": 599, "end_ms": 812, "stage": 6, "state": 2, "samples": 40, "low": 40, "first_low": 0}
+{"beijing": "2026-12-19T20:53:37.166050+08:00", "event": "load", "start_ms": 884, "end_ms": 1097, "stage": 6, "state": 2, "samples": 40, "low": 40, "first_low": 0}
+{"beijing": "2026-12-19T20:53:37.451051+08:00", "event": "load", "start_ms": 1169, "end_ms": 1382, "stage": 6, "state": 2, "samples": 40, "low": 40, "first_low": 0}
+{"beijing": "2026-12-19T20:53:37.736058+08:00", "event": "load", "start_ms": 1454, "end_ms": 1667, "stage": 6, "state": 2, "samples": 40, "low": 40, "first_low": 0}
+{"beijing": "2026-12-19T20:53:38.021057+08:00", "event": "load", "start_ms": 1739, "end_ms": 1952, "stage": 6, "state": 2, "samples": 40, "low": 40, "first_low": 0}
+{"beijing": "2026-12-19T20:53:38.306050+08:00", "event": "load", "start_ms": 2024, "end_ms": 2237, "stage": 6, "state": 2, "samples": 40, "low": 40, "first_low": 0}
+{"beijing": "2026-12-19T20:53:38.591052+08:00", "event": "load", "start_ms": 2309, "end_ms": 2522, "stage": 6, "state": 2, "samples": 40, "low": 40, "first_low": 0}
+{"beijing": "2026-12-19T20:53:38.876049+08:00", "event": "load", "start_ms": 2594, "end_ms": 2807, "stage": 6, "state": 2, "samples": 40, "low": 40, "first_low": 0}
+{"beijing": "2026-12-19T20:53:39.161059+08:00", "event": "load", "start_ms": 2879, "end_ms": 3092, "stage": 6, "state": 2, "samples": 40, "low": 40, "first_low": 0}
+{"beijing": "2026-12-19T20:53:39.446077+08:00", "event": "load", "start_ms": 3164, "end_ms": 3377, "stage": 6, "state": 2, "samples": 40, "low": 40, "first_low": 0}
+{"beijing": "2026-12-19T20:53:39.731066+08:00", "event": "load", "start_ms": 3449, "end_ms": 3662, "stage": 6, "state": 2, "samples": 40, "low": 40, "first_low": 0}
+{"beijing": "2026-12-19T20:53:40.016051+08:00", "event": "load", "start_ms": 3734, "end_ms": 3947, "stage": 6, "state": 2, "samples": 40, "low": 40, "first_low": 0}
+{"beijing": "2026-12-19T20:53:40.301049+08:00", "event": "load", "start_ms": 4019, "end_ms": 4232, "stage": 6, "state": 2, "samples": 40, "low": 40, "first_low": 0}
+{"beijing": "2026-12-19T20:53:40.586055+08:00", "event": "load", "start_ms": 4304, "end_ms": 4517, "stage": 6, "state": 2, "samples": 40, "low": 40, "first_low": 0}
+{"beijing": "2026-12-19T20:53:40.871069+08:00", "event": "load", "start_ms": 4589, "end_ms": 4802, "stage": 6, "state": 2, "samples": 40, "low": 40, "first_low": 0}
+{"beijing": "2026-12-19T20:53:41.156064+08:00", "event": "load", "start_ms": 4874, "end_ms": 5087, "stage": 6, "state": 2, "samples": 40, "low": 40, "first_low": 0}
+{"beijing": "2026-12-19T20:53:41.441057+08:00", "event": "load", "start_ms": 5159, "end_ms": 5372, "stage": 6, "state": 2, "samples": 40, "low": 40, "first_low": 0}
+{"beijing": "2026-12-19T20:53:41.726057+08:00", "event": "load", "start_ms": 5444, "end_ms": 5657, "stage": 6, "state": 2, "samples": 40, "low": 40, "first_low": 0}
+{"beijing": "2026-12-19T20:53:42.011054+08:00", "event": "load", "start_ms": 5729, "end_ms": 5942, "stage": 6, "state": 2, "samples": 40, "low": 40, "first_low": 0}
+{"beijing": "2026-12-19T20:53:42.296059+08:00", "event": "load", "start_ms": 6014, "end_ms": 6227, "stage": 6, "state": 2, "samples": 40, "low": 40, "first_low": 0}
+{"beijing": "2026-12-19T20:53:42.581086+08:00", "event": "load", "start_ms": 6299, "end_ms": 6512, "stage": 6, "state": 2, "samples": 40, "low": 40, "first_low": 0}
+{"beijing": "2026-12-19T20:53:42.866060+08:00", "event": "load", "start_ms": 6584, "end_ms": 6797, "stage": 6, "state": 2, "samples": 40, "low": 40, "first_low": 0}
+{"beijing": "2026-12-19T20:53:43.151054+08:00", "event": "load", "start_ms": 6869, "end_ms": 7082, "stage": 6, "state": 2, "samples": 40, "low": 40, "first_low": 0}
+{"beijing": "2026-12-19T20:53:43.436069+08:00", "event": "load", "start_ms": 7154, "end_ms": 7367, "stage": 6, "state": 2, "samples": 40, "low": 40, "first_low": 0}
+{"beijing": "2026-12-19T20:53:43.721070+08:00", "event": "load", "start_ms": 7439, "end_ms": 7652, "stage": 6, "state": 2, "samples": 40, "low": 40, "first_low": 0}
+{"beijing": "2026-12-19T20:53:44.006066+08:00", "event": "load", "start_ms": 7724, "end_ms": 7937, "stage": 6, "state": 2, "samples": 40, "low": 40, "first_low": 0}
+{"beijing": "2026-12-19T20:53:44.291054+08:00", "event": "load", "start_ms": 8009, "end_ms": 8222, "stage": 6, "state": 2, "samples": 40, "low": 40, "first_low": 0}
+{"beijing": "2026-12-19T20:53:44.576059+08:00", "event": "load", "start_ms": 8294, "end_ms": 8507, "stage": 6, "state": 2, "samples": 40, "low": 40, "first_low": 0}
+{"beijing": "2026-12-19T20:53:44.861053+08:00", "event": "load", "start_ms": 8579, "end_ms": 8792, "stage": 6, "state": 2, "samples": 40, "low": 40, "first_low": 0}
+{"beijing": "2026-12-19T20:53:45.146056+08:00", "event": "load", "start_ms": 8864, "end_ms": 9077, "stage": 6, "state": 2, "samples": 40, "low": 40, "first_low": 0}
+{"beijing": "2026-12-19T20:53:45.431105+08:00", "event": "load", "start_ms": 9149, "end_ms": 9362, "stage": 6, "state": 2, "samples": 40, "low": 40, "first_low": 0}
+{"beijing": "2026-12-19T20:53:45.716072+08:00", "event": "load", "start_ms": 9434, "end_ms": 9647, "stage": 6, "state": 2, "samples": 40, "low": 40, "first_low": 0}
+{"beijing": "2026-12-19T20:53:46.001057+08:00", "event": "load", "start_ms": 9719, "end_ms": 9932, "stage": 6, "state": 2, "samples": 40, "low": 40, "first_low": 0}
+{"beijing": "2026-12-19T20:53:46.286051+08:00", "event": "load", "start_ms": 10004, "end_ms": 10217, "stage": 6, "state": 4, "samples": 40, "low": 0, "first_low": null}
+{"beijing": "2026-12-19T20:53:46.394049+08:00", "event": "lvd", "requested": "0x0", "cr0": "0x0", "cr1": "0x0"}
+{"beijing": "2026-12-19T20:53:46.394168+08:00", "event": "lvd_restored"}
+{"beijing": "2026-12-19T20:53:46.962053+08:00", "event": "sample", "last_success": [0, 0, 0, 0, 0], "pending": [2026, 12, 19, 20, 45], "state": 4, "fault": 2, "since_ms": 441305, "diag": 5, "tick": 4000, "elapsed_ms": 451327, "minute": 0, "reset": "0x1", "lse": "0x1c0a24", "editor": "0x106", "saving": 0, "rtc_check": 0, "spi": false, "stage": 6, "mode": 2, "command": "0x4", "wait_ms": 441327, "failures": 2, "failed_stage": 6, "recoveries": 1, "failed_at": 451327, "reset_phase": 0, "clock": ["0x0", "0x0", "0x0", "0x3fff"], "stopped_calendar": ["0x6261219", "0x284502", "0x6261219", "0x284502"]}
+{"beijing": "2026-12-19T20:53:46.967048+08:00", "event": "power_request_released"}
+{"beijing": "2026-12-19T20:53:46.969061+08:00", "event": "disconnected"}

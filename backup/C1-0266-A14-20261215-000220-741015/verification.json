@@ -1,0 +1,43 @@
+{
+  "time": "2026-12-15T00:04:41.368760+09:00",
+  "operation": "Local verification of two independent main Flash readouts only",
+  "board": "C1-0266 Rev A1.4",
+  "model": "CW32L010F8U6",
+  "range_inclusive": [
+    "0x00000000",
+    "0x0000FFFF"
+  ],
+  "excluded": [
+    "OTP",
+    "boot",
+    "UID",
+    "other configuration"
+  ],
+  "restore_tested": false,
+  "fc_binary_exit": 0,
+  "bytes_equal": true,
+  "main_flash_sha256": "0f92f36672594320223d3a23815bd04f864b1163875ef61d41a2460bd0c80c71",
+  "clock_readbacks": [
+    "0x30",
+    "0x32",
+    "0x30"
+  ],
+  "dp_id": "0x0bc11477",
+  "clock_request_hz": 100000,
+  "source_sha256": {
+    "cw32_memap.py": "a17661c0c910c9947e1248f2aed230226d634ef95f2c9be9274c6abe6cf4ebd2",
+    "cw32_session.py": "b221971c3c05d40b4a6908575c642fbf1450566fc47664b25fda8c24e66de5c5",
+    "swd_id.py": "64f8e49c2533541eb1f2545eac71169530987b268781618ed35e17911a3389fd",
+    "flash_archive.py": "d7a9261920251253bd60799bc6ff85b20bd2a1b01d7d2dbefba3159f9cb0a535",
+    "dap_info_windows.py": "07386fc3979ab94d707a40df67a9c8213f4c43d93ab01afbedf8a5365b4965c9"
+  },
+  "sha256": {
+    "C1-0266-A14-20261214-235923-773798/transport.jsonl": "0ecfddb0ec385713f67e19d385c808a2b2e06c534a9979e3a04a573b1b8b1f08",
+    "C1-0266-A14-20261214-235923-773798/target/session.jsonl": "3c702bab544f5dfecbee9fe14d3732608daaad43f1a40547350cc8e0b56df106",
+    "C1-0266-A14-20261215-000220-741015/transport.jsonl": "3685af07e4fc3fe231332ef1563158b38a6bb808890a61efebb4d97148232e55",
+    "C1-0266-A14-20261215-000220-741015/target/session.jsonl": "c856818ad69decc6c345a4ca7169ceed3e02fc52842faff69f77672b892aede6",
+    "C1-0266-A14-20261215-000220-741015/target/main/manifest.json": "6d6ac6e8d613a2b0cb683f956aeaf4d318ff5ba41b0cd70b913064c6c92b9ce3",
+    "C1-0266-A14-20261215-000220-741015/target/main/flash-1.bin": "0f92f36672594320223d3a23815bd04f864b1163875ef61d41a2460bd0c80c71",
+    "C1-0266-A14-20261215-000220-741015/target/main/flash-2.bin": "0f92f36672594320223d3a23815bd04f864b1163875ef61d41a2460bd0c80c71"
+  }
+}

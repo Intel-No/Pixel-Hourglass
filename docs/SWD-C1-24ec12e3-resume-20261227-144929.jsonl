@@ -1,0 +1,9 @@
+{"beijing": "2026-12-27T14:49:29.540720+08:00", "event": "probe", "info": {"product": "CMSIS-DAP_LU", "interface": "C251:F001 MI_02 HID", "protocol": "1.0", "capabilities": {"raw": "03", "swd": true, "jtag": true}, "packet_bytes": 64, "packet_count": 32, "firmware": null}, "requested_hz": 100000, "retries": 0}
+{"beijing": "2026-12-27T14:49:29.555182+08:00", "event": "dp_id", "value": "0xbc11477"}
+{"beijing": "2026-12-27T14:49:29.563168+08:00", "event": "dp_status", "value": "0x40"}
+{"beijing": "2026-12-27T14:49:29.568141+08:00", "event": "power_requested"}
+{"beijing": "2026-12-27T14:49:29.582234+08:00", "event": "ap_idr", "value": "0x4770031"}
+{"beijing": "2026-12-27T14:49:29.587160+08:00", "event": "ap_cfg", "value": "0x0"}
+{"beijing": "2026-12-27T14:49:29.854191+08:00", "event": "early", "model": "CW32L010F8U6", "raw": [1118323648, 755749146, 1755437080, 3507824988], "reset": "0x1", "apben2": "0x102"}
+{"beijing": "2026-12-27T14:49:35.199125+08:00", "event": "power_request_released"}
+{"beijing": "2026-12-27T14:49:35.201175+08:00", "event": "stopped", "error": "Installed build changed"}

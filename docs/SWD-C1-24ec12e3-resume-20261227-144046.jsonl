@@ -1,0 +1,10 @@
+{"beijing": "2026-12-27T14:40:46.868055+08:00", "event": "probe", "info": {"product": "CMSIS-DAP_LU", "interface": "C251:F001 MI_02 HID", "protocol": "1.0", "capabilities": {"raw": "03", "swd": true, "jtag": true}, "packet_bytes": 64, "packet_count": 32, "firmware": null}, "requested_hz": 100000, "retries": 0}
+{"beijing": "2026-12-27T14:40:46.882551+08:00", "event": "dp_id", "value": "0xbc11477"}
+{"beijing": "2026-12-27T14:40:46.890550+08:00", "event": "dp_status", "value": "0x40"}
+{"beijing": "2026-12-27T14:40:46.895538+08:00", "event": "power_requested"}
+{"beijing": "2026-12-27T14:40:46.909580+08:00", "event": "ap_idr", "value": "0x4770031"}
+{"beijing": "2026-12-27T14:40:46.914600+08:00", "event": "ap_cfg", "value": "0x0"}
+{"beijing": "2026-12-27T14:40:47.181615+08:00", "event": "early", "model": "CW32L010F8U6", "raw": [0, 1, 252, 0], "reset": "0x1", "apben2": "0x102"}
+{"beijing": "2026-12-27T14:40:52.521608+08:00", "event": "image", "sha256": "8475e146bfcd3eb72926602d107ddc6e4dc2e28aa27e82d9575d1d17cbe4bbbe"}
+{"beijing": "2026-12-27T14:40:52.703619+08:00", "event": "power_request_released"}
+{"beijing": "2026-12-27T14:40:52.705608+08:00", "event": "stopped", "error": "Clock or reset changed"}

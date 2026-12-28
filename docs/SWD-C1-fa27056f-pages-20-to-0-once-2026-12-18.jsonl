@@ -1,0 +1,23 @@
+{"beijing": "2026-12-18T20:45:56.600090+08:00", "event": "probe", "info": {"product": "CMSIS-DAP_LU", "interface": "C251:F001 MI_02 HID", "protocol": "1.0", "capabilities": {"raw": "03", "swd": true, "jtag": true}, "packet_bytes": 64, "packet_count": 32, "firmware": null}, "requested_hz": 100000, "retries": 0}
+{"beijing": "2026-12-18T20:45:56.614499+08:00", "event": "dp_id", "value": "0xbc11477"}
+{"beijing": "2026-12-18T20:45:56.622525+08:00", "event": "dp_status", "value": "0x40"}
+{"beijing": "2026-12-18T20:45:56.627502+08:00", "event": "power_requested"}
+{"beijing": "2026-12-18T20:45:56.641507+08:00", "event": "ap_idr", "value": "0x4770031"}
+{"beijing": "2026-12-18T20:45:56.646509+08:00", "event": "ap_cfg", "value": "0x0"}
+{"beijing": "2026-12-18T20:45:56.659529+08:00", "event": "files", "previous": "0afb7c8ceb386f081e332362e0b1a1913aaf3cecdedab591aa7ad397e5a79cb2", "elf": "fa27056f9e95a79c2708875dc3102a54f86545c35b129749328ff0a68d2d0721", "writer": "a47ce28fe94c74c96d55fcadb966f0192a52e2810b556f5aa1cc0b95e2b93239", "expected": "ed25eaca4f71dd71cebf44d26d71ca5926de146f79f4d47077289658293fc46a"}
+{"beijing": "2026-12-18T20:45:56.783528+08:00", "event": "identity", "model": "CW32L010F8U6"}
+{"beijing": "2026-12-18T20:45:56.881552+08:00", "event": "SYSCTRL", "CR0": "0x0", "CR1": "0x11", "CR2": "0xc00", "AHBEN": "0x30", "APBEN2": "0x102", "APBEN1": "0x4"}
+{"beijing": "2026-12-18T20:45:56.972603+08:00", "event": "GPIOA", "DIR": "0x183", "PUR": "0x0", "AFRL": "0x3300000", "ANALOG": "0x181", "IDR": "0x18c"}
+{"beijing": "2026-12-18T20:45:57.064146+08:00", "event": "GPIOB", "DIR": "0xff", "PUR": "0x8c", "AFRL": "0x0", "ANALOG": "0x73", "IDR": "0x8c"}
+{"beijing": "2026-12-18T20:45:57.128555+08:00", "event": "RTC", "CR0": "0x0", "CR1": "0x0", "PSC": "0x3fff"}
+{"beijing": "2026-12-18T20:45:57.180548+08:00", "event": "SPI", "CR1": "0x110703", "CR2": "0x1"}
+{"beijing": "2026-12-18T20:45:57.232504+08:00", "event": "debug", "SYSCTRL_DEBUG": "0x7e7", "DHCSR": "0x3000000", "DEMCR": "0x0", "VTOR": "0x0"}
+{"beijing": "2026-12-18T20:45:57.301520+08:00", "event": "continuity", "elapsed_ms": 667, "dhcsr": "0x1000000"}
+{"beijing": "2026-12-18T20:46:05.129563+08:00", "event": "continuity", "elapsed_ms": 8530, "dhcsr": "0x1000000"}
+{"beijing": "2026-12-18T20:46:12.955553+08:00", "event": "continuity", "elapsed_ms": 14324, "dhcsr": "0x1000000"}
+{"beijing": "2026-12-18T20:46:20.781546+08:00", "event": "continuity", "elapsed_ms": 22324, "dhcsr": "0x1000000"}
+{"beijing": "2026-12-18T20:46:28.607592+08:00", "event": "continuity", "elapsed_ms": 30324, "dhcsr": "0x1000000"}
+{"beijing": "2026-12-18T20:46:28.607895+08:00", "event": "prior_complete", "sha256": "0afb7c8ceb386f081e332362e0b1a1913aaf3cecdedab591aa7ad397e5a79cb2", "full_bytes": 65536}
+{"beijing": "2026-12-18T20:46:28.942534+08:00", "event": "prior_status", "profile": [5, 262, 6, 1], "draft": [2026, 12, 15, 0, 0], "rtc": ["0x0", "0x0", "0x2041108", "0x120002", "0x0", "0x3fff"], "scheduler": {"last_success": [0, 0, 0, 0, 0], "pending": [2026, 12, 15, 0, 0], "state": 3, "fault": 2, "since_ms": 261}}
+{"beijing": "2026-12-18T20:46:28.947515+08:00", "event": "power_request_released"}
+{"beijing": "2026-12-18T20:46:28.949617+08:00", "event": "stopped", "error": "Cold restart coincides with SWD again and first panel power-up failed"}

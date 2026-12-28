@@ -1,0 +1,15 @@
+{"time": "2026-12-15T00:02:20.778033+09:00", "event": "probe", "info": {"product": "CMSIS-DAP_LU", "interface": "C251:F001 MI_02 HID", "protocol": "1.0", "capabilities": {"raw": "03", "swd": true, "jtag": true}, "packet_bytes": 64, "packet_count": 32, "firmware": null}, "backup": true, "temporary_clock": true}
+{"time": "2026-12-15T00:02:20.801437+09:00", "event": "dp_status", "value": "0x40"}
+{"time": "2026-12-15T00:02:20.806481+09:00", "event": "power_requested"}
+{"time": "2026-12-15T00:02:20.819408+09:00", "event": "ap_idr", "value": "0x4770031"}
+{"time": "2026-12-15T00:02:20.824456+09:00", "event": "ap_cfg", "value": "0x0"}
+{"time": "2026-12-15T00:02:20.983485+09:00", "event": "ahben_before", "value": "0x30"}
+{"time": "2026-12-15T00:02:21.065493+09:00", "event": "ahben_enable_verified", "value": "0x32"}
+{"time": "2026-12-15T00:02:21.143467+09:00", "event": "vtor", "value": "0x0"}
+{"time": "2026-12-15T00:02:21.372456+09:00", "event": "vtor", "value": "0x0"}
+{"time": "2026-12-15T00:02:52.643433+09:00", "event": "vtor", "value": "0x0"}
+{"time": "2026-12-15T00:02:52.877460+09:00", "event": "vtor", "value": "0x0"}
+{"time": "2026-12-15T00:03:24.145523+09:00", "event": "vtor", "value": "0x0"}
+{"time": "2026-12-15T00:03:24.235391+09:00", "event": "ahben_restore_verified", "value": "0x30"}
+{"time": "2026-12-15T00:03:24.240447+09:00", "event": "power_request_released"}
+{"time": "2026-12-15T00:03:24.242434+09:00", "event": "disconnected"}

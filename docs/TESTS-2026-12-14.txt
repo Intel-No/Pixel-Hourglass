@@ -1,0 +1,65 @@
+Pixel Hourglass V10.1 | 2026-12-14 UTC+09:00 | Offline only
+No target, no programming, no Flash dump. HID and Windows results are in SWD-2026-12-14.md.
+
+node tests/run.cjs
+node tests/run.cjs --optimized
+python -B -m unittest discover -s tests -p "test_*.py" -v
+calendar passed: 36525 dates and midnight boundaries, invalid inputs, range limits
+drawing passed: 168 frames, grains, 144 <= 153 date width, 1/7-row bands
+core tests passed
+schedule passed: 1440 minutes, 288 full, 1152 partial, midnight merged
+async passed: commit snapshot, time edit, invalid RTC, delayed wake and rewind
+faults passed: BUSY, wraparound, timeout, bounded retry, unsupported mode, halt
+V10.1 comparison passed: 1510 frames, 0 differing pixels
+calendar passed: 36525 dates and midnight boundaries, invalid inputs, range limits
+drawing passed: 168 frames, grains, 144 <= 153 date width, 1/7-row bands
+core tests passed
+schedule passed: 1440 minutes, 288 full, 1152 partial, midnight merged
+async passed: commit snapshot, time edit, invalid RTC, delayed wake and rewind
+faults passed: BUSY, wraparound, timeout, bounded retry, unsupported mode, halt
+V10.1 comparison passed: 1510 frames, 0 differing pixels
+test_capability_flags (test_dap_info.DapInfoTest.test_capability_flags) ... ok
+test_invalid_response (test_dap_info.DapInfoTest.test_invalid_response) ... ok
+test_limits (test_dap_info.DapInfoTest.test_limits) ... ok
+test_request_allowlist (test_dap_info.DapInfoTest.test_request_allowlist) ... ok
+test_version_and_optional_firmware (test_dap_info.DapInfoTest.test_version_and_optional_firmware) ... ok
+test_first_read_short (test_swd_offline.Backup.test_first_read_short) ... ok
+test_guards_before_any_read (test_swd_offline.Backup.test_guards_before_any_read) ... ok
+test_invalid_image (test_swd_offline.Backup.test_invalid_image) ... ok
+test_mismatch_keeps_both (test_swd_offline.Backup.test_mismatch_keeps_both) ... ok
+test_two_reads_and_no_overwrite (test_swd_offline.Backup.test_two_reads_and_no_overwrite) ... ok
+test_cli_info_does_not_enable_swd (test_swd_offline.Link.test_cli_info_does_not_enable_swd) ... ok
+test_negative_acks_and_malformed_replies (test_swd_offline.Link.test_negative_acks_and_malformed_replies) ... ok
+test_only_one_dp_read (test_swd_offline.Link.test_only_one_dp_read) ... ok
+test_timeout_no_retry (test_swd_offline.Link.test_timeout_no_retry) ... ok
+
+----------------------------------------------------------------------
+Ran 14 tests in 0.018s
+
+OK
+
+python -B tools/build_arm.py
+Vendor RTC: -Wno-error=type-limits only for this file. Earlier -Werror stopped at the same comparison.
+In file included from build\cw32\sdk\Libraries\inc/cw32l010_rtc.h:37,
+                 from build\cw32\sdk\Libraries\src\cw32l010_rtc.c:28:
+build\cw32\sdk\Libraries\src\cw32l010_rtc.c: In function 'RTC_AWT_PSC_set':
+build\cw32\sdk\Libraries\inc/cw32l010_rtc.h:227:66: warning: comparison is always true due to limited range of data type [-Wtype-limits]
+  227 | #define IS_RTC_AWT_PSC1(val)                    ((uint32_t)(val) <= 0x000000FFUL)
+      |                                                                  ^~
+build\cw32\sdk\Libraries\inc/base_types.h:121:34: note: in definition of macro 'assert_param'
+  121 |     #define assert_param(expr) ((expr) ? (void)0U : assert_failed((uint8_t *)__FILE__, __LINE__))
+      |                                  ^~~~
+build\cw32\sdk\Libraries\src\cw32l010_rtc.c:765:18: note: in expansion of macro 'IS_RTC_AWT_PSC1'
+  765 |     assert_param(IS_RTC_AWT_PSC1(PSC1A));
+      |                  ^~~~~~~~~~~~~~~
+arm-none-eabi-gcc.exe (Arm GNU Toolchain 14.3.Rel1 (Build arm-14.174)) 14.3.1 20250623
+Application objects only (bytes, before linking)
+text	   data	    bss	    dec	    hex	filename
+    464	      0	      0	    464	    1d0	core.o
+    426	      0	      0	    426	    1aa	font.o
+    386	      0	      0	    386	    182	hourglass.o
+    754	      0	      0	    754	    2f2	refresh.o
+    759	      0	      0	    759	    2f7	ui.o
+CW32 header layout and HAL include check passed
+CW32L010 library compile checks: digitalsign, gpio, spi, rtc, pwr, sysctrl
+Verified Arm v6S-M / Thumb-1. No linked image, no USB or device access.

@@ -1,0 +1,9 @@
+{"beijing": "2026-12-27T14:09:47.512358+08:00", "event": "probe", "info": {"product": "CMSIS-DAP_LU", "interface": "C251:F001 MI_02 HID", "protocol": "1.0", "capabilities": {"raw": "03", "swd": true, "jtag": true}, "packet_bytes": 64, "packet_count": 32, "firmware": null}}
+{"beijing": "2026-12-27T14:09:47.535094+08:00", "event": "dp_status", "value": "0xf0000040"}
+{"beijing": "2026-12-27T14:09:47.548123+08:00", "event": "ap_idr", "value": "0x4770031"}
+{"beijing": "2026-12-27T14:09:47.553064+08:00", "event": "ap_cfg", "value": "0x0"}
+{"beijing": "2026-12-27T14:09:47.821091+08:00", "event": "early", "model": "CW32L010F8U6", "raw": [5, 4000, 1798324, 0], "reset": "0x1", "apben2": "0x102"}
+{"beijing": "2026-12-27T14:09:53.162111+08:00", "event": "image", "sha256": "8475e146bfcd3eb72926602d107ddc6e4dc2e28aa27e82d9575d1d17cbe4bbbe"}
+{"beijing": "2026-12-27T14:09:53.609077+08:00", "event": "idle_terms", "sys": [0, 17, 3072, 1837604, 48, 258, 0, 1], "rtc": [0, 0, 0, 16383], "ram": [4000, 0, 0, 0, 0, 0, 0, 0], "key": "0x8c", "dhcsr": "0x1000000", "demcr": "0x0", "vtor": "0x0"}
+{"beijing": "2026-12-27T14:09:53.609197+08:00", "event": "idle_checks", "sys_ok": true, "rtc_ok": true, "ram_ok": true, "key_ok": true, "dbg_ok": true}
+{"beijing": "2026-12-27T14:09:53.611062+08:00", "event": "disconnected"}
