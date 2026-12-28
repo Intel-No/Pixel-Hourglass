@@ -1,5 +1,7 @@
 # Pixel Hourglass
 
+语言：**中文** | [English](README.en.md) | [日本語](README.ja.md)
+
 用一块 **CW32L010F8U6** 单片机 + 2.66 寸黑白墨水屏，做一个「像素沙漏」时钟：左侧是随小时变化的像素沙漏，右侧显示北京时间、星期日期和年内进度
 
 ![示例效果](Photos/示例效果.jpeg)
