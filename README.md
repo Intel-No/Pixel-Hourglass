@@ -119,16 +119,16 @@ python -B -m unittest discover -s tests -p "test_*.py" -v
 克隆仓库后，把下面这段直接发给 DeepSeek / Codex 之类的 AI：
 
 ```
-我克隆了 Pixel-Hourglass 仓库到 <你的路径>。
+我克隆了 Pixel-Hourglass 仓库到 <你的路径>
 请阅读 AGENTS.md、docs/HANDOFF-DSH.md、docs/PROGRESS.md、docs/DECISIONS.md、
 docs/hardware.md、docs/SOURCES.md 和 prototype/day-progress-v10.1.html，
 然后帮我：
-1. 核对工具链是否齐全（build/cw32）。
-2. 用 python -B tools/build_arm.py --bringup --minute 构建。
-3. 接好三线（GND→GND、SCK→CLK、SWD→DIO，其余留空），装新 CR2032。
-4. 按 AGENTS.md 的授权边界，先只读识别芯片并双读备份原厂 Flash。
-5. 我单独授权后，再烧录分钟版并校准时间。
-每一步动手前先跟我说清楚要做什么、风险和成功现象，等我确认。
+1. 核对工具链是否齐全（build/cw32）
+2. 用 python -B tools/build_arm.py --bringup --minute 构建
+3. 接好三线（GND→GND、SCK→CLK、SWD→DIO，其余留空），装新 CR2032
+4. 按 AGENTS.md 的授权边界，先只读识别芯片并双读备份原厂 Flash
+5. 我单独授权后，再烧录分钟版并校准时间
+每一步动手前先跟我说清楚要做什么、风险和成功现象，等我确认
 ```
 
 AI 会按项目文档一步步来，**你只需要在关键步骤回复「授权」**
