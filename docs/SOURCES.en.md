@@ -8,11 +8,6 @@
 
 The [archive directory](sources/2026-12-14/) contains 5 PDFs and 11 raw snapshots of material pages; the web pages are saved as .html.txt for read-only reference. In the [verification manifest](sources/2026-12-14/sources.tsv), the columns are, in order, file name, byte count, SHA-256, request URL, and final URL. The hashes are used to check the integrity of local copies, not as manufacturer digital signatures. Page numbers refer to the printed pages within the document.
 
-| Original | SHA-256 |
-| --- | --- |
-| [Photo of the actual clock](references/IMG_5993.JPG) | `6d0e3801ef0dbcef5dccef3c8970a424fa01fefd3779dbb89b7952fa57368ad0` |
-| [Photo of the actual debug probe](references/IMG_5994.JPG) | `9f0f5afb7ad57317b0cb6eeec7f407c853827c3f13b6f47666bca32f7968f36c` |
-
 ## Xinyuan CW32L010
 
 - [Official candidate-part information page](https://www.whxy.com/index.php/anquandigonghaoMCU/CW32L010F8U6.html?act=doc) · [Datasheet V1.3](https://www.whxy.com/uploads/files/20260416/CW32L010_DataSheet_CN_V1.3.pdf) · [local PDF](sources/2026-12-14/CW32L010_DataSheet_CN_V1.3.pdf). Page 7, Table 3-1 lists the model, package, and capacity. Pages 23–24, Tables 5-2 through 5-4, map GPIO and alternate functions. Pages 30–31 and 44 are the basis for voltage, injection current, and I/O thresholds.

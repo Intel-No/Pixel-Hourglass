@@ -6,11 +6,6 @@
 
 [归档目录](sources/2026-12-14/) 包含 5 份 PDF 和 11 份资料页原始快照，网页按 .html.txt 保存供只读查阅。[校验清单](sources/2026-12-14/sources.tsv) 各列依次为文件名、字节数、SHA-256、请求网址、最终网址。哈希用于检查本地副本完整性，非厂商数字签名。页码指文档内印刷页
 
-| 原件 | SHA-256 |
-| --- | --- |
-| [时钟实物照片](references/IMG_5993.JPG) | `6d0e3801ef0dbcef5dccef3c8970a424fa01fefd3779dbb89b7952fa57368ad0` |
-| [调试器实物照片](references/IMG_5994.JPG) | `9f0f5afb7ad57317b0cb6eeec7f407c853827c3f13b6f47666bca32f7968f36c` |
-
 ## 芯源 CW32L010
 
 - [官方候选料号资料页](https://www.whxy.com/index.php/anquandigonghaoMCU/CW32L010F8U6.html?act=doc) · [数据手册 V1.3](https://www.whxy.com/uploads/files/20260416/CW32L010_DataSheet_CN_V1.3.pdf) · [本地 PDF](sources/2026-12-14/CW32L010_DataSheet_CN_V1.3.pdf)。第 7 页表 3-1 列型号、封装和容量。第 23–24 页表 5-2 至 5-4 对照 GPIO 和复用。第 30–31、44 页是电压、注入电流和 I/O 阈值依据

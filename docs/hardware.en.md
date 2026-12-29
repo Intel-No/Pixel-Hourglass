@@ -42,9 +42,7 @@ The connection history is in the [full log](SWD-2026-12-14.md). The user once co
 
 ## 1. Evidence and Direction
 
-- [IMG_5993.JPG](references/IMG_5993.JPG) is the user's clock board. Take the upright text, the display flex cable on the left, the battery holder on the right, and the 5P at the lower right as the reference orientation. The phone portrait photo must be rotated 90° counterclockwise. The battery holder state in the photo cannot show whether a battery is installed now; the current state follows the latest user confirmation and the records above.
-- [IMG_5994.JPG](references/IMG_5994.JPG) is the user's DAPLink, with the component side facing the observer, Type-C on the left, and the five pins on the right. The header has jumper wires, and the far ends are outside the frame. The black wire appears to be off the marked center of the five pins; continuity cannot be inferred from wire color, connector adjacency, or the photo. The user disconnected all of these connectors before the first USB insertion.
-- Both original images were checked byte by byte and keep their EXIF, for local reference only. Hashes are in the [source index](SOURCES.md). The button functions in this file come from the factory manual as relayed by the user; the existing [PDF](dap_manual.pdf) in the project is the debug probe manual.
+- Real-device photos are kept together in `Photos/`. The button functions in this file come from the factory manual as relayed by the user; the existing [PDF](dap_manual.pdf) in the project is the debug probe manual.
 
 ## 2. Clock PCB
 
@@ -61,7 +59,7 @@ The CW32L010 series listed by ChipSource is Cortex-M0+, up to 48 MHz. The bench 
 
 ### 2.1 Silkscreen Cross-Check Against the ChipSource Pin Table
 
-The table below lists MCU pin numbers by the QFN20 package of CW32L010F8U6 and must not be read as flex-cable pin order. The GPIO labels are photo evidence; electrical continuity and alternate-function registers were not tested.
+The table below lists MCU pin numbers by the QFN20 package of CW32L010F8U6 and must not be read as flex-cable pin order. The GPIO labels come from the board silkscreen; electrical continuity and alternate-function registers were not tested.
 
 | MCU | QFN20 pin | Board marking or use | Assessment |
 | --- | ---: | --- | --- |
@@ -73,10 +71,10 @@ The table below lists MCU pin numbers by the QFN20 package of CW32L010F8U6 and m
 | PA06 | 13 | EPD_SPI_MOSI | SPI_MOSI, bench AFRL is AF3 |
 | PA07 | 14 | SWDIO | ChipSource default debug function, expected to DIO |
 | PA08 | 15 | SWCLK | ChipSource default debug function, expected to CLK |
-| PB03 | 17 | Up key, right key in the original portrait photo | Up key measured as PB03, active low, SET |
-| PB02 | 16 | Down key, left key in the original portrait photo | Down key measured as PB02, active low, BACK |
+| PB03 | 17 | Up key | Up key measured as PB03, active low, SET |
+| PB02 | 16 | Down key | Down key measured as PB02, active low, BACK |
 
-The factory firmware uses hardware SPI. The AF3 configuration of PA05/06 was checked, and the capture was taken with the clock disabled. PB03 and PB02 both measured as pulled-up digital inputs sampled high. Aligning with the original photo against the [case reference image](references/clock_rear_pcb_and_5pad_header.jpeg), the up key is SET and the down key is BACK, cross-checked against the [measured order](C1-DISPLAY-FIX.md); debounce timing is verified separately. See [sampling](SWD-BOARD-2026-12-15.jsonl) and the [display development record](C1-DISPLAY.md).
+The factory firmware uses hardware SPI. The AF3 configuration of PA05/06 was checked, and the capture was taken with the clock disabled. PB03 and PB02 both measured as pulled-up digital inputs sampled high. With the case front orientation as reference, the up key is SET and the down key is BACK, cross-checked against the [measured order](C1-DISPLAY-FIX.md); debounce timing is verified separately. See [sampling](SWD-BOARD-2026-12-15.jsonl) and the [display development record](C1-DISPLAY.md).
 
 The factory manual as relayed by the user: SET long-press edits, short-press moves up; BACK long-press forces a refresh, short-press moves down. The user confirmed that during editing, long-pressing SET switches, saving happens after the minute, and long-pressing BACK cancels. The button version has read back PB02/03 pull-ups, digital input, and both-edge interrupt enable.
 
@@ -122,4 +120,4 @@ Initially the user reported GND to the clock's second GND, SCK to CLK, SWD to DI
 
 ## 5. Retained Older Material
 
-[Vendor pinout image](references/daplink_pinout_reference.jpeg), [clock front](references/clock_front_reference.jpeg), [case rear](references/clock_rear_pcb_and_5pad_header.jpeg), plus the probe vendor reply and two purchase screenshots under local references. The vendor reply confirmed CMSIS-DAP/SWD but gave no electrical specifications. The purchase screenshots contain personal information; the originals are not distributed.
+Board pinouts and connector positions are no longer shown as photos; confirm them against your own board and the official documentation. The local probe vendor reply confirmed CMSIS-DAP/SWD but gave no electrical specifications. The purchase screenshots contain personal information; the originals are not distributed.

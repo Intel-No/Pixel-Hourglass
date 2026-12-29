@@ -6,4 +6,4 @@
 
 注意：这不是已经可以直接烧录的完整 MCU 固件工程。`firmware/core.c` 与 `core.h` 是应用层核心逻辑起始代码；实际 MCU 启动工程、芯片 SDK、GPIO、RTC、墨水屏驱动和低功耗驱动，必须等硬件型号及原厂资料确认后再实现
 
-硬件参考图片位于 `docs/references/`
+硬件与实拍图片位于 `Photos/`

@@ -8,11 +8,6 @@
 
 [アーカイブディレクトリ](sources/2026-12-14/)には 5 件の PDF と 11 件の資料ページの原始スナップショットが含まれ、ウェブページは .html.txt として読み取り専用参照用に保存されている。[照合清单](sources/2026-12-14/sources.tsv)の各列は順にファイル名、バイト数、SHA-256、要求 URL、最終 URL である。ハッシュはローカルコピーの完全性確認に用いられるもので、メーカーのデジタル署名ではない。ページ番号は文書内の印刷ページを指す。
 
-| 原件 | SHA-256 |
-| --- | --- |
-| [時計の実物写真](references/IMG_5993.JPG) | `6d0e3801ef0dbcef5dccef3c8970a424fa01fefd3779dbb89b7952fa57368ad0` |
-| [デバッガの実物写真](references/IMG_5994.JPG) | `9f0f5afb7ad57317b0cb6eeec7f407c853827c3f13b6f47666bca32f7968f36c` |
-
 ## 芯源 CW32L010
 
 - [公式候補品番資料ページ](https://www.whxy.com/index.php/anquandigonghaoMCU/CW32L010F8U6.html?act=doc) · [データシート V1.3](https://www.whxy.com/uploads/files/20260416/CW32L010_DataSheet_CN_V1.3.pdf) · [ローカル PDF](sources/2026-12-14/CW32L010_DataSheet_CN_V1.3.pdf)。7ページの表 3-1 は型番、パッケージ、容量を記載する。23–24ページの表 5-2〜5-4 は GPIO と代替機能を対応付ける。30–31、44ページは電圧、注入電流、I/O しきい値の根拠である。

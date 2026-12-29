@@ -24,10 +24,7 @@ Desktop.ini
 .DS_Store
 
 # ---- 敏感/隐私（不上传） ----
-# 含个人信息的购买截图、商家回复截图
-docs/references/*purchase*.png
-docs/references/*vendor*.png
-docs/references/*buy*.png
+# 含个人信息的购买截图、商家回复截图（仅本地保存，不上传）
 
 # ---- 保留 ----
 # firmware/ tools/ tests/ prototype/ docs/ Photos/ backup/README.md

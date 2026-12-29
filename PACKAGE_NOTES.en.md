@@ -8,4 +8,4 @@ Please read `AGENTS.md`, `README.md`, `docs/requirements.md`, `docs/hardware.md`
 
 Note: this is not a complete MCU firmware project that can be flashed directly. `firmware/core.c` and `core.h` are the starting code for the application-layer core logic. The actual MCU startup project, chip SDK, GPIO, RTC, e-paper driver, and low-power driver must be implemented after the hardware model and factory materials are confirmed.
 
-Hardware reference images are in `docs/references/`.
+Hardware and real-device photos are in `Photos/`.
